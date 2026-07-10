@@ -1,39 +1,556 @@
 [
   {
-    "id": "july-lake-afterglow",
-    "title": "湖面收下最后一束光",
-    "date": "2025-07-08",
-    "album": "盛夏序章",
-    "place": "九江",
-    "coordinates": [
-      115.9928,
-      29.712
-    ],
+    "id": "asukayama-castle",
+    "title": "飞鸟山的白色城堡",
+    "album": "霓虹以东",
     "categories": [
-      "自然",
+      "旅行",
+      "城市",
+      "人文"
+    ],
+    "moods": [
+      "城市",
+      "宁静"
+    ],
+    "place": "飞鸟山公园",
+    "coordinates": [
+      139.7387,
+      35.7496
+    ],
+    "date": "2025-08-06",
+    "type": "photo",
+    "src": "/media/asukayama-castle-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/asukayama-castle-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/asukayama-castle-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/asukayama-castle-2400.webp"
+      }
+    ],
+    "blur": "/media/asukayama-castle-blur.webp",
+    "width": 5712,
+    "height": 4284,
+    "palette": [
+      "#9e9e8e",
+      "#c8c8b8",
+      "#f6f6e6"
+    ],
+    "exif": {
+      "camera": "Apple iPhone 16 Pro",
+      "lens": "—",
+      "focalLength": "—",
+      "aperture": "—",
+      "shutter": "—",
+      "iso": "—"
+    }
+  },
+  {
+    "id": "asukayama-rain",
+    "title": "雨滴停在东京上空",
+    "album": "霓虹以东",
+    "categories": [
+      "旅行",
+      "城市",
+      "人文"
+    ],
+    "moods": [
+      "城市",
+      "宁静"
+    ],
+    "place": "飞鸟山公园",
+    "coordinates": [
+      139.7387,
+      35.7496
+    ],
+    "date": "2025-08-06",
+    "type": "photo",
+    "src": "/media/asukayama-rain-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/asukayama-rain-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/asukayama-rain-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/asukayama-rain-2400.webp"
+      }
+    ],
+    "blur": "/media/asukayama-rain-blur.webp",
+    "width": 4032,
+    "height": 3024,
+    "palette": [
+      "#2e3e3e",
+      "#586868",
+      "#869696"
+    ],
+    "exif": {
+      "camera": "Apple iPhone 16 Pro",
+      "lens": "—",
+      "focalLength": "—",
+      "aperture": "—",
+      "shutter": "—",
+      "iso": "—"
+    }
+  },
+  {
+    "id": "sunshine-aquarium",
+    "title": "鲸从蓝色天顶游过",
+    "album": "霓虹以东",
+    "categories": [
+      "旅行",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "池袋阳光水族馆",
+    "coordinates": [
+      139.7196,
+      35.729
+    ],
+    "date": "2025-08-07",
+    "type": "photo",
+    "src": "/media/sunshine-aquarium-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/sunshine-aquarium-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/sunshine-aquarium-1280.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/media/sunshine-aquarium-2400.webp"
+      }
+    ],
+    "blur": "/media/sunshine-aquarium-blur.webp",
+    "width": 1920,
+    "height": 1080,
+    "palette": [
+      "#9ebebe",
+      "#c8e8e8",
+      "#f6ffff"
+    ],
+    "exif": {
+      "camera": "MIZUSAWA ARCHIVE",
+      "lens": "—",
+      "focalLength": "—",
+      "aperture": "—",
+      "shutter": "—",
+      "iso": "—"
+    }
+  },
+  {
+    "id": "tokyo-tower-night",
+    "title": "东京塔点亮夜色",
+    "album": "霓虹以东",
+    "categories": [
+      "旅行",
+      "城市",
+      "建筑",
       "夜色"
+    ],
+    "moods": [
+      "霓虹",
+      "城市"
+    ],
+    "place": "东京塔",
+    "coordinates": [
+      139.7454,
+      35.6586
+    ],
+    "date": "2025-08-07",
+    "type": "photo",
+    "src": "/media/tokyo-tower-night-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/tokyo-tower-night-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/tokyo-tower-night-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/tokyo-tower-night-2400.webp"
+      }
+    ],
+    "blur": "/media/tokyo-tower-night-blur.webp",
+    "width": 3024,
+    "height": 4032,
+    "palette": [
+      "#000000",
+      "#181818",
+      "#464646"
+    ],
+    "exif": {
+      "camera": "Apple iPhone 16 Pro",
+      "lens": "—",
+      "focalLength": "—",
+      "aperture": "—",
+      "shutter": "—",
+      "iso": "—"
+    }
+  },
+  {
+    "id": "shibuya-sky",
+    "title": "涩谷上空，光穿过云",
+    "album": "霓虹以东",
+    "categories": [
+      "旅行",
+      "城市",
+      "建筑"
+    ],
+    "moods": [
+      "城市",
+      "热烈"
+    ],
+    "place": "涩谷 SKY",
+    "coordinates": [
+      139.7022,
+      35.6585
+    ],
+    "date": "2025-08-09",
+    "type": "photo",
+    "src": "/media/shibuya-sky-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/shibuya-sky-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/shibuya-sky-1280.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/media/shibuya-sky-2400.webp"
+      }
+    ],
+    "blur": "/media/shibuya-sky-blur.webp",
+    "width": 1920,
+    "height": 1080,
+    "palette": [
+      "#2e4e6e",
+      "#587898",
+      "#86a6c6"
+    ],
+    "exif": {
+      "camera": "MIZUSAWA ARCHIVE",
+      "lens": "—",
+      "focalLength": "—",
+      "aperture": "—",
+      "shutter": "—",
+      "iso": "—"
+    }
+  },
+  {
+    "id": "umeda-after-rain",
+    "title": "梅田雨后的奔跑",
+    "album": "霓虹以东",
+    "categories": [
+      "旅行",
+      "城市",
+      "建筑",
+      "人文"
+    ],
+    "moods": [
+      "城市",
+      "霓虹"
+    ],
+    "place": "梅田蓝天大厦",
+    "coordinates": [
+      135.4897,
+      34.7053
+    ],
+    "date": "2025-08-11",
+    "type": "photo",
+    "src": "/media/umeda-after-rain-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/umeda-after-rain-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/umeda-after-rain-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/umeda-after-rain-2400.webp"
+      }
+    ],
+    "blur": "/media/umeda-after-rain-blur.webp",
+    "width": 5712,
+    "height": 4284,
+    "palette": [
+      "#9eaebe",
+      "#c8d8e8",
+      "#f6ffff"
+    ],
+    "exif": {
+      "camera": "Apple iPhone 16 Pro",
+      "lens": "—",
+      "focalLength": "—",
+      "aperture": "—",
+      "shutter": "—",
+      "iso": "—"
+    }
+  },
+  {
+    "id": "rinku-afterglow",
+    "title": "海岸把晚霞铺开",
+    "album": "霓虹以东",
+    "categories": [
+      "旅行",
+      "自然"
     ],
     "moods": [
       "宁静",
       "热烈"
     ],
+    "place": "临空城",
+    "coordinates": [
+      135.290878,
+      34.404743
+    ],
+    "date": "2025-08-14",
     "type": "photo",
-    "src": "/media/july-lake-afterglow-2400.webp",
+    "src": "/media/rinku-afterglow-2400.webp",
     "srcSet": [
       {
         "width": 640,
-        "src": "/media/july-lake-afterglow-640.webp"
+        "src": "/media/rinku-afterglow-640.webp"
       },
       {
         "width": 1280,
-        "src": "/media/july-lake-afterglow-1280.webp"
+        "src": "/media/rinku-afterglow-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/rinku-afterglow-2400.webp"
+      }
+    ],
+    "blur": "/media/rinku-afterglow-blur.webp",
+    "width": 6688,
+    "height": 3954,
+    "palette": [
+      "#1e0000",
+      "#482818",
+      "#765646"
+    ],
+    "exif": {
+      "camera": "iPhone 16 Pro",
+      "lens": "iPhone 16 Pro back camera 6.765mm f/1.78",
+      "focalLength": "—",
+      "aperture": "f/1.8",
+      "shutter": "1/121 s",
+      "iso": "ISO 125"
+    }
+  },
+  {
+    "id": "rinku-orange-sea",
+    "title": "临空城的橙色海面",
+    "album": "霓虹以东",
+    "categories": [
+      "旅行",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "热烈"
+    ],
+    "place": "临空城",
+    "coordinates": [
+      135.290878,
+      34.404743
+    ],
+    "date": "2025-08-14",
+    "type": "photo",
+    "src": "/media/rinku-orange-sea-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/rinku-orange-sea-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/rinku-orange-sea-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/rinku-orange-sea-2400.webp"
+      }
+    ],
+    "blur": "/media/rinku-orange-sea-blur.webp",
+    "width": 4032,
+    "height": 3024,
+    "palette": [
+      "#be6e1e",
+      "#e89848",
+      "#ffc676"
+    ],
+    "exif": {
+      "camera": "Apple iPhone 16 Pro",
+      "lens": "iPhone 16 Pro back camera 6.765mm f/1.78",
+      "focalLength": "7 mm",
+      "aperture": "f/1.8",
+      "shutter": "1/60 s",
+      "iso": "ISO 400"
+    }
+  },
+  {
+    "id": "jiabei-color-tower",
+    "title": "彩色塔尖越过稻田",
+    "album": "嘉北郊野公园",
+    "categories": [
+      "自然",
+      "建筑"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "嘉北郊野公园",
+    "coordinates": [
+      121.208236,
+      31.355711
+    ],
+    "date": "2025-09-20",
+    "type": "photo",
+    "src": "/media/jiabei-color-tower-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jiabei-color-tower-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jiabei-color-tower-1280.webp"
       },
       {
         "width": 1920,
-        "src": "/media/july-lake-afterglow-2400.webp"
+        "src": "/media/jiabei-color-tower-2400.webp"
       }
     ],
-    "blur": "/media/july-lake-afterglow-blur.webp",
+    "blur": "/media/jiabei-color-tower-blur.webp",
+    "width": 1920,
+    "height": 1080,
+    "palette": [
+      "#bebebe",
+      "#e8e8e8",
+      "#ffffff"
+    ],
+    "exif": {
+      "camera": "MIZUSAWA ARCHIVE",
+      "lens": "—",
+      "focalLength": "—",
+      "aperture": "—",
+      "shutter": "—",
+      "iso": "—"
+    }
+  },
+  {
+    "id": "jiabei-eaves",
+    "title": "屋檐切开一方白昼",
+    "album": "嘉北郊野公园",
+    "categories": [
+      "建筑",
+      "人文"
+    ],
+    "moods": [
+      "孤独",
+      "城市"
+    ],
+    "place": "嘉北郊野公园",
+    "coordinates": [
+      121.208236,
+      31.355711
+    ],
+    "date": "2025-09-20",
+    "type": "photo",
+    "src": "/media/jiabei-eaves-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jiabei-eaves-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jiabei-eaves-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jiabei-eaves-2400.webp"
+      }
+    ],
+    "blur": "/media/jiabei-eaves-blur.webp",
+    "width": 3024,
+    "height": 4032,
+    "palette": [
+      "#000000",
+      "#080808",
+      "#363636"
+    ],
+    "exif": {
+      "camera": "Apple iPhone 16 Pro",
+      "lens": "iPhone 16 Pro back triple camera 15.66mm f/2.8",
+      "focalLength": "16 mm",
+      "aperture": "f/2.8",
+      "shutter": "1/414 s",
+      "iso": "ISO 50"
+    }
+  },
+  {
+    "id": "jiabei-green-stair",
+    "title": "楼梯在绿窗前转弯",
+    "album": "嘉北郊野公园",
+    "categories": [
+      "建筑",
+      "人文"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "嘉北郊野公园",
+    "coordinates": [
+      121.208236,
+      31.355711
+    ],
+    "date": "2025-09-20",
+    "type": "photo",
+    "src": "/media/jiabei-green-stair-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jiabei-green-stair-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jiabei-green-stair-1280.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/media/jiabei-green-stair-2400.webp"
+      }
+    ],
+    "blur": "/media/jiabei-green-stair-blur.webp",
     "width": 1920,
     "height": 1080,
     "palette": [
@@ -51,97 +568,46 @@
     }
   },
   {
-    "id": "july-rooftop-clouds",
-    "title": "屋顶上方，云在燃烧",
-    "date": "2025-07-08",
-    "album": "盛夏序章",
-    "place": "九江",
-    "coordinates": [
-      115.9928,
-      29.712
-    ],
+    "id": "jiabei-hydrangea",
+    "title": "紫色绣球从黑白里醒来",
+    "album": "嘉北郊野公园",
     "categories": [
-      "城市",
-      "自然"
-    ],
-    "moods": [
-      "热烈",
-      "孤独"
-    ],
-    "type": "photo",
-    "src": "/media/july-rooftop-clouds-2400.webp",
-    "srcSet": [
-      {
-        "width": 640,
-        "src": "/media/july-rooftop-clouds-640.webp"
-      },
-      {
-        "width": 1280,
-        "src": "/media/july-rooftop-clouds-1280.webp"
-      },
-      {
-        "width": 2400,
-        "src": "/media/july-rooftop-clouds-2400.webp"
-      }
-    ],
-    "blur": "/media/july-rooftop-clouds-blur.webp",
-    "width": 3840,
-    "height": 2160,
-    "palette": [
-      "#000000",
-      "#281818",
-      "#564646"
-    ],
-    "exif": {
-      "camera": "MIZUSAWA ARCHIVE",
-      "lens": "—",
-      "focalLength": "—",
-      "aperture": "—",
-      "shutter": "—",
-      "iso": "—"
-    }
-  },
-  {
-    "id": "tokyo-sky-tree",
-    "title": "抵达之后的第一座塔",
-    "date": "2025-08-06",
-    "album": "霓虹以东",
-    "place": "东京",
-    "coordinates": [
-      139.6917,
-      35.6895
-    ],
-    "categories": [
-      "城市",
+      "自然",
       "旅行"
     ],
     "moods": [
-      "城市",
-      "宁静"
+      "宁静",
+      "自然"
     ],
+    "place": "嘉北郊野公园",
+    "coordinates": [
+      121.208236,
+      31.355711
+    ],
+    "date": "2025-09-20",
     "type": "photo",
-    "src": "/media/tokyo-sky-tree-2400.webp",
+    "src": "/media/jiabei-hydrangea-2400.webp",
     "srcSet": [
       {
         "width": 640,
-        "src": "/media/tokyo-sky-tree-640.webp"
+        "src": "/media/jiabei-hydrangea-640.webp"
       },
       {
         "width": 1280,
-        "src": "/media/tokyo-sky-tree-1280.webp"
+        "src": "/media/jiabei-hydrangea-1280.webp"
       },
       {
         "width": 1920,
-        "src": "/media/tokyo-sky-tree-2400.webp"
+        "src": "/media/jiabei-hydrangea-2400.webp"
       }
     ],
-    "blur": "/media/tokyo-sky-tree-blur.webp",
+    "blur": "/media/jiabei-hydrangea-blur.webp",
     "width": 1920,
     "height": 1080,
     "palette": [
-      "#1e1e1e",
-      "#484848",
-      "#767676"
+      "#000000",
+      "#080808",
+      "#363636"
     ],
     "exif": {
       "camera": "MIZUSAWA ARCHIVE",
@@ -153,42 +619,195 @@
     }
   },
   {
-    "id": "tokyo-above-the-grid",
-    "title": "云层把城市压低",
-    "date": "2025-08-08",
-    "album": "霓虹以东",
-    "place": "东京",
-    "coordinates": [
-      139.7016,
-      35.658
-    ],
+    "id": "jiabei-lotus",
+    "title": "荷叶间只亮着一朵花",
+    "album": "嘉北郊野公园",
     "categories": [
-      "城市",
+      "自然",
       "旅行"
     ],
     "moods": [
-      "城市",
-      "孤独"
+      "宁静",
+      "自然"
     ],
+    "place": "嘉北郊野公园",
+    "coordinates": [
+      121.208236,
+      31.355711
+    ],
+    "date": "2025-09-20",
     "type": "photo",
-    "src": "/media/tokyo-above-the-grid-2400.webp",
+    "src": "/media/jiabei-lotus-2400.webp",
     "srcSet": [
       {
         "width": 640,
-        "src": "/media/tokyo-above-the-grid-640.webp"
+        "src": "/media/jiabei-lotus-640.webp"
       },
       {
         "width": 1280,
-        "src": "/media/tokyo-above-the-grid-1280.webp"
+        "src": "/media/jiabei-lotus-1280.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/media/jiabei-lotus-2400.webp"
+      }
+    ],
+    "blur": "/media/jiabei-lotus-blur.webp",
+    "width": 1920,
+    "height": 1080,
+    "palette": [
+      "#000000",
+      "#080808",
+      "#363636"
+    ],
+    "exif": {
+      "camera": "MIZUSAWA ARCHIVE",
+      "lens": "—",
+      "focalLength": "—",
+      "aperture": "—",
+      "shutter": "—",
+      "iso": "—"
+    }
+  },
+  {
+    "id": "jiabei-orange-branch",
+    "title": "秋色停在一根枝条上",
+    "album": "嘉北郊野公园",
+    "categories": [
+      "自然",
+      "旅行"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "嘉北郊野公园",
+    "coordinates": [
+      121.208236,
+      31.355711
+    ],
+    "date": "2025-09-20",
+    "type": "photo",
+    "src": "/media/jiabei-orange-branch-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jiabei-orange-branch-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jiabei-orange-branch-1280.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/media/jiabei-orange-branch-2400.webp"
+      }
+    ],
+    "blur": "/media/jiabei-orange-branch-blur.webp",
+    "width": 1920,
+    "height": 1080,
+    "palette": [
+      "#000000",
+      "#080808",
+      "#363636"
+    ],
+    "exif": {
+      "camera": "MIZUSAWA ARCHIVE",
+      "lens": "—",
+      "focalLength": "—",
+      "aperture": "—",
+      "shutter": "—",
+      "iso": "—"
+    }
+  },
+  {
+    "id": "jiabei-pole-grey",
+    "title": "电线杆划开阴天",
+    "album": "嘉北郊野公园",
+    "categories": [
+      "人文",
+      "建筑"
+    ],
+    "moods": [
+      "孤独",
+      "城市"
+    ],
+    "place": "嘉北郊野公园",
+    "coordinates": [
+      121.208236,
+      31.355711
+    ],
+    "date": "2025-09-20",
+    "type": "photo",
+    "src": "/media/jiabei-pole-grey-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jiabei-pole-grey-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jiabei-pole-grey-1280.webp"
       },
       {
         "width": 2400,
-        "src": "/media/tokyo-above-the-grid-2400.webp"
+        "src": "/media/jiabei-pole-grey-2400.webp"
       }
     ],
-    "blur": "/media/tokyo-above-the-grid-blur.webp",
-    "width": 4032,
-    "height": 3024,
+    "blur": "/media/jiabei-pole-grey-blur.webp",
+    "width": 4284,
+    "height": 5712,
+    "palette": [
+      "#bebebe",
+      "#e8e8e8",
+      "#ffffff"
+    ],
+    "exif": {
+      "camera": "Apple iPhone 16 Pro",
+      "lens": "iPhone 16 Pro back triple camera 6.765mm f/1.78",
+      "focalLength": "7 mm",
+      "aperture": "f/1.8",
+      "shutter": "1/8130 s",
+      "iso": "ISO 80"
+    }
+  },
+  {
+    "id": "jiabei-pole-lines",
+    "title": "电线沿天空向上",
+    "album": "嘉北郊野公园",
+    "categories": [
+      "人文",
+      "建筑"
+    ],
+    "moods": [
+      "孤独",
+      "城市"
+    ],
+    "place": "嘉北郊野公园",
+    "coordinates": [
+      121.208236,
+      31.355711
+    ],
+    "date": "2025-09-20",
+    "type": "photo",
+    "src": "/media/jiabei-pole-lines-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jiabei-pole-lines-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jiabei-pole-lines-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jiabei-pole-lines-2400.webp"
+      }
+    ],
+    "blur": "/media/jiabei-pole-lines-blur.webp",
+    "width": 3024,
+    "height": 4032,
     "palette": [
       "#7e7e7e",
       "#a8a8a8",
@@ -199,453 +818,353 @@
       "lens": "iPhone 16 Pro back triple camera 6.765mm f/1.78",
       "focalLength": "7 mm",
       "aperture": "f/1.8",
-      "shutter": "1/62 s",
-      "iso": "ISO 200"
-    }
-  },
-  {
-    "id": "kyoto-window",
-    "title": "向关西移动",
-    "date": "2025-08-10",
-    "album": "霓虹以东",
-    "place": "京都",
-    "coordinates": [
-      135.7681,
-      35.0116
-    ],
-    "categories": [
-      "旅行",
-      "城市"
-    ],
-    "moods": [
-      "孤独",
-      "宁静"
-    ],
-    "type": "photo",
-    "src": "/media/kyoto-window-2400.webp",
-    "srcSet": [
-      {
-        "width": 640,
-        "src": "/media/kyoto-window-640.webp"
-      },
-      {
-        "width": 1280,
-        "src": "/media/kyoto-window-1280.webp"
-      },
-      {
-        "width": 2160,
-        "src": "/media/kyoto-window-2400.webp"
-      }
-    ],
-    "blur": "/media/kyoto-window-blur.webp",
-    "width": 2160,
-    "height": 3840,
-    "palette": [
-      "#8e8e6e",
-      "#b8b898",
-      "#e6e6c6"
-    ],
-    "exif": {
-      "camera": "iPhone 16 Pro",
-      "lens": "—",
-      "focalLength": "—",
-      "aperture": "f/1.8",
-      "shutter": "1/2801 s",
+      "shutter": "1/4587 s",
       "iso": "ISO 80"
     }
   },
   {
-    "id": "rinkū-morning",
-    "title": "旅程在海边收束",
-    "date": "2025-08-14",
-    "album": "霓虹以东",
-    "place": "大阪",
-    "coordinates": [
-      135.439,
-      34.406
-    ],
+    "id": "jiabei-purple-flower",
+    "title": "一朵紫花望向稻田",
+    "album": "嘉北郊野公园",
     "categories": [
-      "旅行",
-      "自然"
+      "自然",
+      "旅行"
     ],
     "moods": [
       "宁静",
-      "孤独"
+      "自然"
     ],
+    "place": "嘉北郊野公园",
+    "coordinates": [
+      121.208236,
+      31.355711
+    ],
+    "date": "2025-09-20",
     "type": "photo",
-    "src": "/media/rinkū-morning-2400.webp",
+    "src": "/media/jiabei-purple-flower-2400.webp",
     "srcSet": [
       {
         "width": 640,
-        "src": "/media/rinkū-morning-640.webp"
+        "src": "/media/jiabei-purple-flower-640.webp"
       },
       {
         "width": 1280,
-        "src": "/media/rinkū-morning-1280.webp"
+        "src": "/media/jiabei-purple-flower-1280.webp"
       },
       {
-        "width": 2400,
-        "src": "/media/rinkū-morning-2400.webp"
+        "width": 1920,
+        "src": "/media/jiabei-purple-flower-2400.webp"
       }
     ],
-    "blur": "/media/rinkū-morning-blur.webp",
-    "width": 6080,
-    "height": 3040,
+    "blur": "/media/jiabei-purple-flower-blur.webp",
+    "width": 1920,
+    "height": 1080,
     "palette": [
-      "#3e4e0e",
-      "#687838",
-      "#96a666"
+      "#7e7e7e",
+      "#a8a8a8",
+      "#d6d6d6"
     ],
     "exif": {
-      "camera": "iPhone 16 Pro",
-      "lens": "iPhone 16 Pro back camera 2.22mm f/2.2",
+      "camera": "MIZUSAWA ARCHIVE",
+      "lens": "—",
       "focalLength": "—",
-      "aperture": "f/2.2",
-      "shutter": "1/48 s",
-      "iso": "ISO 250"
+      "aperture": "—",
+      "shutter": "—",
+      "iso": "—"
     }
   },
   {
-    "id": "jiabei-geometry",
-    "title": "结构向天空生长",
-    "date": "2025-09-20",
-    "album": "城市切片",
-    "place": "嘉北郊野公园",
-    "coordinates": [
-      121.203,
-      31.426
-    ],
+    "id": "jiabei-red-vending",
+    "title": "红色售货机站在田边",
+    "album": "嘉北郊野公园",
     "categories": [
-      "城市",
-      "旅行"
+      "人文",
+      "自然"
     ],
     "moods": [
       "孤独",
       "城市"
     ],
+    "place": "嘉北郊野公园",
+    "coordinates": [
+      121.208236,
+      31.355711
+    ],
+    "date": "2025-09-20",
     "type": "photo",
-    "src": "/media/jiabei-geometry-2400.webp",
+    "src": "/media/jiabei-red-vending-2400.webp",
     "srcSet": [
       {
         "width": 640,
-        "src": "/media/jiabei-geometry-640.webp"
+        "src": "/media/jiabei-red-vending-640.webp"
       },
       {
         "width": 1280,
-        "src": "/media/jiabei-geometry-1280.webp"
+        "src": "/media/jiabei-red-vending-1280.webp"
       },
       {
-        "width": 2400,
-        "src": "/media/jiabei-geometry-2400.webp"
+        "width": 1920,
+        "src": "/media/jiabei-red-vending-2400.webp"
       }
     ],
-    "blur": "/media/jiabei-geometry-blur.webp",
-    "width": 3024,
-    "height": 4032,
+    "blur": "/media/jiabei-red-vending-blur.webp",
+    "width": 1920,
+    "height": 1080,
     "palette": [
       "#000000",
       "#080808",
       "#363636"
     ],
     "exif": {
-      "camera": "Apple iPhone 16 Pro",
-      "lens": "iPhone 16 Pro back triple camera 6.765mm f/1.78",
-      "focalLength": "7 mm",
-      "aperture": "f/1.8",
-      "shutter": "1/895 s",
-      "iso": "ISO 64"
+      "camera": "MIZUSAWA ARCHIVE",
+      "lens": "—",
+      "focalLength": "—",
+      "aperture": "—",
+      "shutter": "—",
+      "iso": "—"
     }
   },
   {
-    "id": "jiabei-pumpkins",
-    "title": "秋天被摆成一列",
-    "date": "2025-09-20",
-    "album": "城市切片",
+    "id": "jiabei-speed-five",
+    "title": "限速五公里",
+    "album": "嘉北郊野公园",
+    "categories": [
+      "人文",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
     "place": "嘉北郊野公园",
     "coordinates": [
-      121.203,
-      31.426
+      121.208236,
+      31.355711
     ],
+    "date": "2025-09-20",
+    "type": "photo",
+    "src": "/media/jiabei-speed-five-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jiabei-speed-five-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jiabei-speed-five-1280.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/media/jiabei-speed-five-2400.webp"
+      }
+    ],
+    "blur": "/media/jiabei-speed-five-blur.webp",
+    "width": 1920,
+    "height": 1080,
+    "palette": [
+      "#000000",
+      "#080808",
+      "#363636"
+    ],
+    "exif": {
+      "camera": "MIZUSAWA ARCHIVE",
+      "lens": "—",
+      "focalLength": "—",
+      "aperture": "—",
+      "shutter": "—",
+      "iso": "—"
+    }
+  },
+  {
+    "id": "jiabei-yellow-road",
+    "title": "黄色道路伸向树林",
+    "album": "嘉北郊野公园",
     "categories": [
       "自然",
-      "旅行"
+      "人文"
     ],
     "moods": [
       "宁静",
+      "自然"
+    ],
+    "place": "嘉北郊野公园",
+    "coordinates": [
+      121.208236,
+      31.355711
+    ],
+    "date": "2025-09-20",
+    "type": "photo",
+    "src": "/media/jiabei-yellow-road-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jiabei-yellow-road-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jiabei-yellow-road-1280.webp"
+      },
+      {
+        "width": 1920,
+        "src": "/media/jiabei-yellow-road-2400.webp"
+      }
+    ],
+    "blur": "/media/jiabei-yellow-road-blur.webp",
+    "width": 1920,
+    "height": 1080,
+    "palette": [
+      "#000000",
+      "#080808",
+      "#363636"
+    ],
+    "exif": {
+      "camera": "MIZUSAWA ARCHIVE",
+      "lens": "—",
+      "focalLength": "—",
+      "aperture": "—",
+      "shutter": "—",
+      "iso": "—"
+    }
+  },
+  {
+    "id": "tongji-white-car",
+    "title": "白色车身掠过夜色",
+    "album": "浦东、海昌与美兰湖",
+    "categories": [
+      "城市",
+      "人文"
+    ],
+    "moods": [
+      "城市",
       "热烈"
     ],
-    "type": "photo",
-    "src": "/media/jiabei-pumpkins-2400.webp",
-    "srcSet": [
-      {
-        "width": 640,
-        "src": "/media/jiabei-pumpkins-640.webp"
-      },
-      {
-        "width": 1280,
-        "src": "/media/jiabei-pumpkins-1280.webp"
-      },
-      {
-        "width": 2400,
-        "src": "/media/jiabei-pumpkins-2400.webp"
-      }
-    ],
-    "blur": "/media/jiabei-pumpkins-blur.webp",
-    "width": 4284,
-    "height": 5712,
-    "palette": [
-      "#8e9ebe",
-      "#b8c8e8",
-      "#e6f6ff"
-    ],
-    "exif": {
-      "camera": "Apple iPhone 16 Pro",
-      "lens": "iPhone 16 Pro back triple camera 6.765mm f/1.78",
-      "focalLength": "7 mm",
-      "aperture": "f/1.8",
-      "shutter": "1/1091 s",
-      "iso": "ISO 100"
-    }
-  },
-  {
-    "id": "october-glass-tower",
-    "title": "云与玻璃的比例",
-    "date": "2025-10-19",
-    "album": "十月散步",
-    "place": "上海",
+    "place": "同济大学嘉定校区",
     "coordinates": [
-      121.4737,
-      31.2304
+      121.2145,
+      31.2855
     ],
-    "categories": [
-      "城市"
-    ],
-    "moods": [
-      "城市",
-      "宁静"
-    ],
+    "date": "2025-10-23",
     "type": "photo",
-    "src": "/media/october-glass-tower-2400.webp",
+    "src": "/media/tongji-white-car-2400.webp",
     "srcSet": [
       {
         "width": 640,
-        "src": "/media/october-glass-tower-640.webp"
+        "src": "/media/tongji-white-car-640.webp"
       },
       {
         "width": 1280,
-        "src": "/media/october-glass-tower-1280.webp"
+        "src": "/media/tongji-white-car-1280.webp"
       },
       {
         "width": 2400,
-        "src": "/media/october-glass-tower-2400.webp"
+        "src": "/media/tongji-white-car-2400.webp"
       }
     ],
-    "blur": "/media/october-glass-tower-blur.webp",
-    "width": 6224,
-    "height": 4672,
-    "palette": [
-      "#bebece",
-      "#e8e8f8",
-      "#ffffff"
-    ],
-    "exif": {
-      "camera": "SONY ILCE-7CM2",
-      "lens": "FE 20-70mm F4 G",
-      "focalLength": "29 mm",
-      "aperture": "f/10.0",
-      "shutter": "1/160 s",
-      "iso": "ISO 100"
-    }
-  },
-  {
-    "id": "auto-park-yellow",
-    "title": "水岸的一点秋黄",
-    "date": "2025-10-21",
-    "album": "汽车博览公园",
-    "place": "上海汽车博览公园",
-    "coordinates": [
-      121.181,
-      31.285
-    ],
-    "categories": [
-      "城市",
-      "自然"
-    ],
-    "moods": [
-      "宁静",
-      "城市"
-    ],
-    "type": "photo",
-    "src": "/media/auto-park-yellow-2400.webp",
-    "srcSet": [
-      {
-        "width": 640,
-        "src": "/media/auto-park-yellow-640.webp"
-      },
-      {
-        "width": 1280,
-        "src": "/media/auto-park-yellow-1280.webp"
-      },
-      {
-        "width": 2400,
-        "src": "/media/auto-park-yellow-2400.webp"
-      }
-    ],
-    "blur": "/media/auto-park-yellow-blur.webp",
+    "blur": "/media/tongji-white-car-blur.webp",
     "width": 7008,
     "height": 4672,
     "palette": [
-      "#bebece",
-      "#e8e8f8",
-      "#ffffff"
-    ],
-    "exif": {
-      "camera": "SONY ILCE-7CM2",
-      "lens": "FE 20-70mm F4 G",
-      "focalLength": "51 mm",
-      "aperture": "f/4.0",
-      "shutter": "1/250 s",
-      "iso": "ISO 400"
-    }
-  },
-  {
-    "id": "auto-park-tree",
-    "title": "一棵树站成一座岛",
-    "date": "2025-10-21",
-    "album": "汽车博览公园",
-    "place": "上海汽车博览公园",
-    "coordinates": [
-      121.181,
-      31.285
-    ],
-    "categories": [
-      "自然"
-    ],
-    "moods": [
-      "孤独",
-      "宁静"
-    ],
-    "type": "photo",
-    "src": "/media/auto-park-tree-2400.webp",
-    "srcSet": [
-      {
-        "width": 640,
-        "src": "/media/auto-park-tree-640.webp"
-      },
-      {
-        "width": 1280,
-        "src": "/media/auto-park-tree-1280.webp"
-      },
-      {
-        "width": 2400,
-        "src": "/media/auto-park-tree-2400.webp"
-      }
-    ],
-    "blur": "/media/auto-park-tree-blur.webp",
-    "width": 7008,
-    "height": 4672,
-    "palette": [
-      "#aebece",
-      "#d8e8f8",
-      "#ffffff"
-    ],
-    "exif": {
-      "camera": "SONY ILCE-7CM2",
-      "lens": "FE 20-70mm F4 G",
-      "focalLength": "28 mm",
-      "aperture": "f/4.0",
-      "shutter": "1/100 s",
-      "iso": "ISO 320"
-    }
-  },
-  {
-    "id": "haichang-blue-whale",
-    "title": "蓝色里的呼吸",
-    "date": "2025-10-25",
-    "album": "浦东以南",
-    "place": "上海海昌海洋公园",
-    "coordinates": [
-      121.913,
-      30.913
-    ],
-    "categories": [
-      "自然",
-      "旅行"
-    ],
-    "moods": [
-      "宁静",
-      "孤独"
-    ],
-    "type": "photo",
-    "src": "/media/haichang-blue-whale-2400.webp",
-    "srcSet": [
-      {
-        "width": 640,
-        "src": "/media/haichang-blue-whale-640.webp"
-      },
-      {
-        "width": 1280,
-        "src": "/media/haichang-blue-whale-1280.webp"
-      },
-      {
-        "width": 2400,
-        "src": "/media/haichang-blue-whale-2400.webp"
-      }
-    ],
-    "blur": "/media/haichang-blue-whale-blur.webp",
-    "width": 7008,
-    "height": 4672,
-    "palette": [
-      "#00004e",
-      "#081878",
-      "#3646a6"
+      "#4e3e2e",
+      "#786858",
+      "#a69686"
     ],
     "exif": {
       "camera": "SONY ILCE-7CM2",
       "lens": "FE 20-70mm F4 G",
       "focalLength": "50 mm",
-      "aperture": "f/4.0",
-      "shutter": "1/50 s",
-      "iso": "ISO 320"
+      "aperture": "f/8.0",
+      "shutter": "1/10 s",
+      "iso": "ISO 5000"
     }
   },
   {
-    "id": "haichang-stage",
-    "title": "聚光灯落在水面",
-    "date": "2025-10-25",
-    "album": "浦东以南",
-    "place": "上海海昌海洋公园",
-    "coordinates": [
-      121.913,
-      30.913
-    ],
+    "id": "pudong-blue-sky",
+    "title": "城市在晴空下对齐",
+    "album": "浦东、海昌与美兰湖",
     "categories": [
-      "旅行",
-      "城市"
+      "城市",
+      "建筑"
     ],
     "moods": [
-      "热烈",
-      "城市"
+      "城市",
+      "宁静"
     ],
+    "place": "浦东",
+    "coordinates": [
+      121.5025,
+      31.2397
+    ],
+    "date": "2025-10-24",
     "type": "photo",
-    "src": "/media/haichang-stage-2400.webp",
+    "src": "/media/pudong-blue-sky-2400.webp",
     "srcSet": [
       {
         "width": 640,
-        "src": "/media/haichang-stage-640.webp"
+        "src": "/media/pudong-blue-sky-640.webp"
       },
       {
         "width": 1280,
-        "src": "/media/haichang-stage-1280.webp"
+        "src": "/media/pudong-blue-sky-1280.webp"
       },
       {
         "width": 2400,
-        "src": "/media/haichang-stage-2400.webp"
+        "src": "/media/pudong-blue-sky-2400.webp"
       }
     ],
-    "blur": "/media/haichang-stage-blur.webp",
-    "width": 4608,
-    "height": 3072,
+    "blur": "/media/pudong-blue-sky-blur.webp",
+    "width": 4672,
+    "height": 7008,
+    "palette": [
+      "#6e9ece",
+      "#98c8f8",
+      "#c6f6ff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "28 mm",
+      "aperture": "f/11.0",
+      "shutter": "1/400 s",
+      "iso": "ISO 400"
+    }
+  },
+  {
+    "id": "pudong-fountain",
+    "title": "喷泉托起东方明珠",
+    "album": "浦东、海昌与美兰湖",
+    "categories": [
+      "城市",
+      "建筑"
+    ],
+    "moods": [
+      "城市",
+      "宁静"
+    ],
+    "place": "浦东",
+    "coordinates": [
+      121.5025,
+      31.2397
+    ],
+    "date": "2025-10-24",
+    "type": "photo",
+    "src": "/media/pudong-fountain-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/pudong-fountain-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/pudong-fountain-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/pudong-fountain-2400.webp"
+      }
+    ],
+    "blur": "/media/pudong-fountain-blur.webp",
+    "width": 4672,
+    "height": 7008,
     "palette": [
       "#cecece",
       "#f8f8f8",
@@ -654,49 +1173,362 @@
     "exif": {
       "camera": "SONY ILCE-7CM2",
       "lens": "FE 20-70mm F4 G",
-      "focalLength": "70 mm",
-      "aperture": "f/4.0",
-      "shutter": "1/60 s",
-      "iso": "ISO 320"
+      "focalLength": "23 mm",
+      "aperture": "f/8.0",
+      "shutter": "1/200 s",
+      "iso": "ISO 125"
     }
   },
   {
-    "id": "meilan-lake",
-    "title": "湖边的低饱和午后",
-    "date": "2025-10-28",
-    "album": "浦东以南",
+    "id": "haichang-orcas",
+    "title": "虎鲸跃出水花",
+    "album": "浦东、海昌与美兰湖",
+    "categories": [
+      "旅行",
+      "建筑",
+      "自然"
+    ],
+    "moods": [
+      "热烈",
+      "自然"
+    ],
+    "place": "上海海昌海洋公园",
+    "coordinates": [
+      121.913,
+      30.913
+    ],
+    "date": "2025-10-25",
+    "type": "photo",
+    "src": "/media/haichang-orcas-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/haichang-orcas-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/haichang-orcas-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/haichang-orcas-2400.webp"
+      }
+    ],
+    "blur": "/media/haichang-orcas-blur.webp",
+    "width": 7008,
+    "height": 4672,
+    "palette": [
+      "#cecece",
+      "#f8f8f8",
+      "#ffffff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "33 mm",
+      "aperture": "f/8.0",
+      "shutter": "1/400 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "pudong-no-entry",
+    "title": "禁止通行以外是蓝天",
+    "album": "浦东、海昌与美兰湖",
+    "categories": [
+      "城市",
+      "建筑"
+    ],
+    "moods": [
+      "城市",
+      "宁静"
+    ],
+    "place": "浦东",
+    "coordinates": [
+      121.5025,
+      31.2397
+    ],
+    "date": "2025-10-25",
+    "type": "photo",
+    "src": "/media/pudong-no-entry-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/pudong-no-entry-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/pudong-no-entry-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/pudong-no-entry-2400.webp"
+      }
+    ],
+    "blur": "/media/pudong-no-entry-blur.webp",
+    "width": 7008,
+    "height": 4672,
+    "palette": [
+      "#2e5e9e",
+      "#5888c8",
+      "#86b6f6"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "44 mm",
+      "aperture": "f/8.0",
+      "shutter": "1/400 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "tongji-night-rider",
+    "title": "骑手穿过光的隧道",
+    "album": "浦东、海昌与美兰湖",
+    "categories": [
+      "城市",
+      "人文"
+    ],
+    "moods": [
+      "城市",
+      "热烈"
+    ],
+    "place": "同济大学嘉定校区",
+    "coordinates": [
+      121.2145,
+      31.2855
+    ],
+    "date": "2025-10-26",
+    "type": "photo",
+    "src": "/media/tongji-night-rider-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/tongji-night-rider-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/tongji-night-rider-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/tongji-night-rider-2400.webp"
+      }
+    ],
+    "blur": "/media/tongji-night-rider-blur.webp",
+    "width": 7008,
+    "height": 4672,
+    "palette": [
+      "#7e5e3e",
+      "#a88868",
+      "#d6b696"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/8.0",
+      "shutter": "1/8 s",
+      "iso": "ISO 10000"
+    }
+  },
+  {
+    "id": "meilan-yellow-bike",
+    "title": "一辆黄车停在秋天",
+    "album": "浦东、海昌与美兰湖",
+    "categories": [
+      "城市",
+      "自然",
+      "人文"
+    ],
+    "moods": [
+      "宁静",
+      "城市"
+    ],
     "place": "美兰湖",
     "coordinates": [
       121.35,
       31.402
     ],
-    "categories": [
-      "自然",
-      "城市"
-    ],
-    "moods": [
-      "宁静",
-      "孤独"
-    ],
+    "date": "2025-10-31",
     "type": "photo",
-    "src": "/media/meilan-lake-2400.webp",
+    "src": "/media/meilan-yellow-bike-2400.webp",
     "srcSet": [
       {
         "width": 640,
-        "src": "/media/meilan-lake-640.webp"
+        "src": "/media/meilan-yellow-bike-640.webp"
       },
       {
         "width": 1280,
-        "src": "/media/meilan-lake-1280.webp"
+        "src": "/media/meilan-yellow-bike-1280.webp"
       },
       {
         "width": 2400,
-        "src": "/media/meilan-lake-2400.webp"
+        "src": "/media/meilan-yellow-bike-2400.webp"
       }
     ],
-    "blur": "/media/meilan-lake-blur.webp",
+    "blur": "/media/meilan-yellow-bike-blur.webp",
+    "width": 7008,
+    "height": 4672,
+    "palette": [
+      "#8e8e7e",
+      "#b8b8a8",
+      "#e6e6d6"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "58 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/80 s",
+      "iso": "ISO 200"
+    }
+  },
+  {
+    "id": "dishui-autumn-path",
+    "title": "小径绕进深秋",
+    "album": "滴水湖",
+    "categories": [
+      "自然",
+      "旅行"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "滴水湖",
+    "coordinates": [
+      121.927,
+      30.891
+    ],
+    "date": "2025-11-09",
+    "type": "photo",
+    "src": "/media/dishui-autumn-path-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/dishui-autumn-path-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/dishui-autumn-path-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/dishui-autumn-path-2400.webp"
+      }
+    ],
+    "blur": "/media/dishui-autumn-path-blur.webp",
+    "width": 7008,
+    "height": 4672,
+    "palette": [
+      "#cecece",
+      "#f8f8f8",
+      "#ffffff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "45 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/2000 s",
+      "iso": "ISO 400"
+    }
+  },
+  {
+    "id": "dishui-egret",
+    "title": "白鹭掠过滴水湖岸",
+    "album": "滴水湖",
+    "categories": [
+      "自然",
+      "旅行"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "滴水湖",
+    "coordinates": [
+      121.927,
+      30.891
+    ],
+    "date": "2025-11-09",
+    "type": "photo",
+    "src": "/media/dishui-egret-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/dishui-egret-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/dishui-egret-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/dishui-egret-2400.webp"
+      }
+    ],
+    "blur": "/media/dishui-egret-blur.webp",
+    "hero": {
+      "desktopSrc": "/media/dishui-egret-hero-desktop.webp",
+      "mobileSrc": "/media/dishui-egret-hero-mobile.webp"
+    },
     "width": 4608,
     "height": 3072,
+    "palette": [
+      "#6e6e6e",
+      "#989898",
+      "#c6c6c6"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/2000 s",
+      "iso": "ISO 640"
+    }
+  },
+  {
+    "id": "dishui-moon-gate",
+    "title": "园窗框住湖岸",
+    "album": "滴水湖",
+    "categories": [
+      "建筑",
+      "自然",
+      "旅行"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "滴水湖",
+    "coordinates": [
+      121.927,
+      30.891
+    ],
+    "date": "2025-11-09",
+    "type": "photo",
+    "src": "/media/dishui-moon-gate-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/dishui-moon-gate-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/dishui-moon-gate-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/dishui-moon-gate-2400.webp"
+      }
+    ],
+    "blur": "/media/dishui-moon-gate-blur.webp",
+    "width": 7008,
+    "height": 4672,
     "palette": [
       "#000000",
       "#080808",
@@ -707,122 +1539,14 @@
       "lens": "FE 20-70mm F4 G",
       "focalLength": "70 mm",
       "aperture": "f/4.0",
-      "shutter": "1/60 s",
-      "iso": "ISO 6400"
-    }
-  },
-  {
-    "id": "dishui-fireworks",
-    "title": "雨夜上空的焰火",
-    "date": "2025-11-08",
-    "album": "滴水湖",
-    "place": "滴水湖",
-    "coordinates": [
-      121.927,
-      30.891
-    ],
-    "categories": [
-      "夜色",
-      "城市"
-    ],
-    "moods": [
-      "热烈",
-      "霓虹"
-    ],
-    "type": "photo",
-    "src": "/media/dishui-fireworks-2400.webp",
-    "srcSet": [
-      {
-        "width": 640,
-        "src": "/media/dishui-fireworks-640.webp"
-      },
-      {
-        "width": 1280,
-        "src": "/media/dishui-fireworks-1280.webp"
-      },
-      {
-        "width": 2400,
-        "src": "/media/dishui-fireworks-2400.webp"
-      }
-    ],
-    "blur": "/media/dishui-fireworks-blur.webp",
-    "width": 4608,
-    "height": 3072,
-    "palette": [
-      "#5e3e1e",
-      "#886848",
-      "#b69676"
-    ],
-    "exif": {
-      "camera": "SONY ILCE-7CM2",
-      "lens": "FE 20-70mm F4 G",
-      "focalLength": "70 mm",
-      "aperture": "f/4.0",
-      "shutter": "1/5 s",
-      "iso": "ISO 800"
-    }
-  },
-  {
-    "id": "dishui-flight",
-    "title": "穿过云层的远行",
-    "date": "2025-11-09",
-    "album": "滴水湖",
-    "place": "滴水湖",
-    "coordinates": [
-      121.927,
-      30.891
-    ],
-    "categories": [
-      "城市",
-      "旅行"
-    ],
-    "moods": [
-      "孤独",
-      "宁静"
-    ],
-    "type": "photo",
-    "src": "/media/dishui-flight-2400.webp",
-    "srcSet": [
-      {
-        "width": 640,
-        "src": "/media/dishui-flight-640.webp"
-      },
-      {
-        "width": 1280,
-        "src": "/media/dishui-flight-1280.webp"
-      },
-      {
-        "width": 2400,
-        "src": "/media/dishui-flight-2400.webp"
-      }
-    ],
-    "blur": "/media/dishui-flight-blur.webp",
-    "width": 4608,
-    "height": 3072,
-    "palette": [
-      "#8e9eae",
-      "#b8c8d8",
-      "#e6f6ff"
-    ],
-    "exif": {
-      "camera": "SONY ILCE-7CM2",
-      "lens": "FE 20-70mm F4 G",
-      "focalLength": "70 mm",
-      "aperture": "f/4.0",
       "shutter": "1/2000 s",
-      "iso": "ISO 100"
+      "iso": "ISO 400"
     }
   },
   {
-    "id": "hongqiao-overhead",
-    "title": "航线从头顶掠过",
-    "date": "2025-11-29",
-    "album": "机场与庭园",
-    "place": "虹桥机场",
-    "coordinates": [
-      121.336,
-      31.197
-    ],
+    "id": "hongqiao-approach",
+    "title": "枝影接住进近的航班",
+    "album": "虹桥机场音乐公园",
     "categories": [
       "城市",
       "旅行"
@@ -831,6 +1555,63 @@
       "城市",
       "热烈"
     ],
+    "place": "虹桥机场音乐公园",
+    "coordinates": [
+      121.336,
+      31.197
+    ],
+    "date": "2025-11-23",
+    "type": "photo",
+    "src": "/media/hongqiao-approach-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/hongqiao-approach-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/hongqiao-approach-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/hongqiao-approach-2400.webp"
+      }
+    ],
+    "blur": "/media/hongqiao-approach-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#bebebe",
+      "#e8e8e8",
+      "#ffffff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/1250 s",
+      "iso": "ISO 320"
+    }
+  },
+  {
+    "id": "hongqiao-overhead",
+    "title": "航班从正上方经过",
+    "album": "虹桥机场音乐公园",
+    "categories": [
+      "城市",
+      "旅行"
+    ],
+    "moods": [
+      "城市",
+      "热烈"
+    ],
+    "place": "虹桥机场音乐公园",
+    "coordinates": [
+      121.336,
+      31.197
+    ],
+    "date": "2025-11-23",
     "type": "photo",
     "src": "/media/hongqiao-overhead-2400.webp",
     "srcSet": [
@@ -848,8 +1629,679 @@
       }
     ],
     "blur": "/media/hongqiao-overhead-blur.webp",
+    "width": 3072,
+    "height": 4608,
+    "palette": [
+      "#5e8eae",
+      "#88b8d8",
+      "#b6e6ff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/2000 s",
+      "iso": "ISO 250"
+    }
+  },
+  {
+    "id": "hongqiao-ginkgo",
+    "title": "一片银杏留在蓝天",
+    "album": "虹桥机场音乐公园",
+    "categories": [
+      "自然",
+      "城市"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "虹桥机场音乐公园",
+    "coordinates": [
+      121.336,
+      31.197
+    ],
+    "date": "2025-11-29",
+    "type": "photo",
+    "src": "/media/hongqiao-ginkgo-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/hongqiao-ginkgo-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/hongqiao-ginkgo-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/hongqiao-ginkgo-2400.webp"
+      }
+    ],
+    "blur": "/media/hongqiao-ginkgo-blur.webp",
     "width": 7008,
     "height": 4672,
+    "palette": [
+      "#5e8ebe",
+      "#88b8e8",
+      "#b6e6ff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/2000 s",
+      "iso": "ISO 320"
+    }
+  },
+  {
+    "id": "jiabei-winter-bench",
+    "title": "长椅收下冬日斜阳",
+    "album": "嘉北郊野公园",
+    "categories": [
+      "自然",
+      "人文"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "嘉北郊野公园",
+    "coordinates": [
+      121.208236,
+      31.355711
+    ],
+    "date": "2025-12-16",
+    "type": "photo",
+    "src": "/media/jiabei-winter-bench-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jiabei-winter-bench-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jiabei-winter-bench-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jiabei-winter-bench-2400.webp"
+      }
+    ],
+    "blur": "/media/jiabei-winter-bench-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#000000",
+      "#281808",
+      "#564636"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "28 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/200 s",
+      "iso": "ISO 125"
+    }
+  },
+  {
+    "id": "jiabei-winter-reflection",
+    "title": "夕阳在树林间完成倒影",
+    "album": "嘉北郊野公园",
+    "categories": [
+      "自然",
+      "人文"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "嘉北郊野公园",
+    "coordinates": [
+      121.208236,
+      31.355711
+    ],
+    "date": "2025-12-16",
+    "type": "photo",
+    "src": "/media/jiabei-winter-reflection-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jiabei-winter-reflection-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jiabei-winter-reflection-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jiabei-winter-reflection-2400.webp"
+      }
+    ],
+    "blur": "/media/jiabei-winter-reflection-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#000000",
+      "#080808",
+      "#363636"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "63 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/3200 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "gucun-waterfront",
+    "title": "水岸倒映顾村秋色",
+    "album": "顾村公园",
+    "categories": [
+      "城市",
+      "自然",
+      "人文"
+    ],
+    "moods": [
+      "宁静",
+      "城市"
+    ],
+    "place": "顾村公园",
+    "coordinates": [
+      121.373,
+      31.344
+    ],
+    "date": "2026-01-03",
+    "type": "photo",
+    "src": "/media/gucun-waterfront-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/gucun-waterfront-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/gucun-waterfront-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/gucun-waterfront-2400.webp"
+      }
+    ],
+    "blur": "/media/gucun-waterfront-blur.webp",
+    "width": 7008,
+    "height": 4672,
+    "palette": [
+      "#0e0e00",
+      "#383828",
+      "#666656"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/320 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "gucun-ferris-wheel",
+    "title": "城市上空缓慢转动",
+    "album": "顾村公园",
+    "categories": [
+      "城市",
+      "建筑",
+      "旅行"
+    ],
+    "moods": [
+      "城市",
+      "热烈"
+    ],
+    "place": "顾村公园",
+    "coordinates": [
+      121.373,
+      31.344
+    ],
+    "date": "2026-01-13",
+    "type": "photo",
+    "src": "/media/gucun-ferris-wheel-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/gucun-ferris-wheel-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/gucun-ferris-wheel-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/gucun-ferris-wheel-2400.webp"
+      }
+    ],
+    "blur": "/media/gucun-ferris-wheel-blur.webp",
+    "hero": {
+      "desktopSrc": "/media/gucun-ferris-wheel-hero-desktop.webp",
+      "mobileSrc": "/media/gucun-ferris-wheel-hero-mobile.webp"
+    },
+    "width": 3072,
+    "height": 4608,
+    "palette": [
+      "#2e6e8e",
+      "#5898b8",
+      "#86c6e6"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "35 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/3200 s",
+      "iso": "ISO 160"
+    }
+  },
+  {
+    "id": "xunyang-overhead-road",
+    "title": "两辆车在高处交错",
+    "album": "九江浔阳区",
+    "categories": [
+      "城市",
+      "人文"
+    ],
+    "moods": [
+      "城市",
+      "孤独"
+    ],
+    "place": "九江浔阳区",
+    "coordinates": [
+      115.9928,
+      29.712
+    ],
+    "date": "2026-01-20",
+    "type": "photo",
+    "src": "/media/xunyang-overhead-road-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/xunyang-overhead-road-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/xunyang-overhead-road-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/xunyang-overhead-road-2400.webp"
+      }
+    ],
+    "blur": "/media/xunyang-overhead-road-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#1e2e3e",
+      "#485868",
+      "#768696"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "wuzhen-sign",
+    "title": "乌镇的灯在藤蔓间亮起",
+    "album": "乌镇",
+    "categories": [
+      "旅行",
+      "建筑",
+      "人文"
+    ],
+    "moods": [
+      "宁静",
+      "城市"
+    ],
+    "place": "乌镇",
+    "coordinates": [
+      120.487,
+      30.746
+    ],
+    "date": "2026-02-27",
+    "type": "photo",
+    "src": "/media/wuzhen-sign-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/wuzhen-sign-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/wuzhen-sign-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/wuzhen-sign-2400.webp"
+      }
+    ],
+    "blur": "/media/wuzhen-sign-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#aeaeae",
+      "#d8d8d8",
+      "#ffffff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "40 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/80 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "jeju-doll-overlook",
+    "title": "旅行玩偶望向海岸",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "人文"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-20",
+    "type": "photo",
+    "src": "/media/jeju-doll-overlook-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-doll-overlook-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-doll-overlook-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-doll-overlook-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-doll-overlook-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#8e9e9e",
+      "#b8c8c8",
+      "#e6f6f6"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "29 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/250 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "jeju-doll-rocks",
+    "title": "玩偶躲进黑色礁石",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "人文",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-20",
+    "type": "photo",
+    "src": "/media/jeju-doll-rocks-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-doll-rocks-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-doll-rocks-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-doll-rocks-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-doll-rocks-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#9eaeae",
+      "#c8d8d8",
+      "#f6ffff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "37 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 250"
+    }
+  },
+  {
+    "id": "jeju-hillside-town",
+    "title": "山坡上摊开海边小城",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "城市"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-20",
+    "type": "photo",
+    "src": "/media/jeju-hillside-town-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-hillside-town-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-hillside-town-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-hillside-town-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-hillside-town-blur.webp",
+    "width": 7008,
+    "height": 4672,
+    "palette": [
+      "#aebebe",
+      "#d8e8e8",
+      "#ffffff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "60 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/100 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "jeju-old-piano",
+    "title": "海风吹过一架旧钢琴",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "人文"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-20",
+    "type": "photo",
+    "src": "/media/jeju-old-piano-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-old-piano-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-old-piano-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-old-piano-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-old-piano-blur.webp",
+    "width": 7008,
+    "height": 4672,
+    "palette": [
+      "#3e6e7e",
+      "#6898a8",
+      "#96c6d6"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "38 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 250"
+    }
+  },
+  {
+    "id": "jeju-quiet-cove",
+    "title": "海岸弯成安静的弧线",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-20",
+    "type": "photo",
+    "src": "/media/jeju-quiet-cove-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-quiet-cove-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-quiet-cove-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-quiet-cove-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-quiet-cove-blur.webp",
+    "width": 7008,
+    "height": 4672,
+    "palette": [
+      "#8e9eae",
+      "#b8c8d8",
+      "#e6f6ff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/320 s",
+      "iso": "ISO 125"
+    }
+  },
+  {
+    "id": "jeju-red-church",
+    "title": "红色屋顶举起十字架",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "建筑"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-20",
+    "type": "photo",
+    "src": "/media/jeju-red-church-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-red-church-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-red-church-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-red-church-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-red-church-blur.webp",
+    "width": 3072,
+    "height": 4608,
     "palette": [
       "#4e7eae",
       "#78a8d8",
@@ -858,100 +2310,102 @@
     "exif": {
       "camera": "SONY ILCE-7CM2",
       "lens": "FE 20-70mm F4 G",
-      "focalLength": "54 mm",
+      "focalLength": "70 mm",
       "aperture": "f/4.0",
-      "shutter": "1/2000 s",
-      "iso": "ISO 250"
+      "shutter": "1/250 s",
+      "iso": "ISO 100"
     }
   },
   {
-    "id": "hongqiao-grey-flight",
-    "title": "灰色天空下的进近",
-    "date": "2025-12-06",
-    "album": "机场与庭园",
-    "place": "虹桥机场",
-    "coordinates": [
-      121.336,
-      31.197
-    ],
+    "id": "jeju-sea-mirror-one",
+    "title": "路镜只映出海面",
+    "album": "济州岛",
     "categories": [
-      "城市",
-      "旅行"
+      "旅行",
+      "建筑",
+      "自然"
     ],
     "moods": [
-      "孤独",
-      "城市"
+      "宁静",
+      "自然"
     ],
-    "type": "photo",
-    "src": "/media/hongqiao-grey-flight-2400.webp",
-    "srcSet": [
-      {
-        "width": 640,
-        "src": "/media/hongqiao-grey-flight-640.webp"
-      },
-      {
-        "width": 1280,
-        "src": "/media/hongqiao-grey-flight-1280.webp"
-      },
-      {
-        "width": 2400,
-        "src": "/media/hongqiao-grey-flight-2400.webp"
-      }
-    ],
-    "blur": "/media/hongqiao-grey-flight-blur.webp",
-    "width": 7008,
-    "height": 4672,
-    "palette": [
-      "#bebebe",
-      "#e8e8e8",
-      "#ffffff"
-    ],
-    "exif": {
-      "camera": "SONY ILCE-7CM2",
-      "lens": "FE 20-70mm F4 G",
-      "focalLength": "60 mm",
-      "aperture": "f/4.0",
-      "shutter": "1/800 s",
-      "iso": "ISO 200"
-    }
-  },
-  {
-    "id": "jeju-mirror",
-    "title": "镜子里也有海风",
-    "date": "2026-03-19",
-    "album": "济州岛",
     "place": "济州岛",
     "coordinates": [
       126.5312,
       33.4996
     ],
+    "date": "2026-03-20",
+    "type": "photo",
+    "src": "/media/jeju-sea-mirror-one-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-sea-mirror-one-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-sea-mirror-one-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-sea-mirror-one-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-sea-mirror-one-blur.webp",
+    "width": 3072,
+    "height": 4608,
+    "palette": [
+      "#9eaebe",
+      "#c8d8e8",
+      "#f6ffff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 125"
+    }
+  },
+  {
+    "id": "jeju-sea-mirror-two",
+    "title": "另一面海留在镜中",
+    "album": "济州岛",
     "categories": [
       "旅行",
+      "建筑",
       "自然"
     ],
     "moods": [
       "宁静",
-      "孤独"
+      "自然"
     ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-20",
     "type": "photo",
-    "src": "/media/jeju-mirror-2400.webp",
+    "src": "/media/jeju-sea-mirror-two-2400.webp",
     "srcSet": [
       {
         "width": 640,
-        "src": "/media/jeju-mirror-640.webp"
+        "src": "/media/jeju-sea-mirror-two-640.webp"
       },
       {
         "width": 1280,
-        "src": "/media/jeju-mirror-1280.webp"
+        "src": "/media/jeju-sea-mirror-two-1280.webp"
       },
       {
         "width": 2400,
-        "src": "/media/jeju-mirror-2400.webp"
+        "src": "/media/jeju-sea-mirror-two-2400.webp"
       }
     ],
-    "blur": "/media/jeju-mirror-blur.webp",
-    "width": 4608,
-    "height": 3072,
+    "blur": "/media/jeju-sea-mirror-two-blur.webp",
+    "width": 3072,
+    "height": 4608,
     "palette": [
       "#aebece",
       "#d8e8f8",
@@ -967,40 +2421,774 @@
     }
   },
   {
-    "id": "jeju-wave",
-    "title": "浪花越过黑色礁石",
-    "date": "2026-03-20",
+    "id": "jeju-stone-horizon",
+    "title": "石塔与海平线",
     "album": "济州岛",
+    "categories": [
+      "旅行",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
     "place": "济州岛",
     "coordinates": [
       126.5312,
       33.4996
     ],
-    "categories": [
-      "自然",
-      "旅行"
-    ],
-    "moods": [
-      "热烈",
-      "宁静"
-    ],
+    "date": "2026-03-20",
     "type": "photo",
-    "src": "/media/jeju-wave-2400.webp",
+    "src": "/media/jeju-stone-horizon-2400.webp",
     "srcSet": [
       {
         "width": 640,
-        "src": "/media/jeju-wave-640.webp"
+        "src": "/media/jeju-stone-horizon-640.webp"
       },
       {
         "width": 1280,
-        "src": "/media/jeju-wave-1280.webp"
+        "src": "/media/jeju-stone-horizon-1280.webp"
       },
       {
         "width": 2400,
-        "src": "/media/jeju-wave-2400.webp"
+        "src": "/media/jeju-stone-horizon-2400.webp"
       }
     ],
-    "blur": "/media/jeju-wave-blur.webp",
+    "blur": "/media/jeju-stone-horizon-blur.webp",
+    "width": 4672,
+    "height": 7008,
+    "palette": [
+      "#9eaebe",
+      "#c8d8e8",
+      "#f6ffff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "63 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 160"
+    }
+  },
+  {
+    "id": "jeju-stone-marker",
+    "title": "海风把石头叠成路标",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-20",
+    "type": "photo",
+    "src": "/media/jeju-stone-marker-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-stone-marker-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-stone-marker-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-stone-marker-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-stone-marker-blur.webp",
+    "hero": {
+      "desktopSrc": "/media/jeju-stone-marker-hero-desktop.webp",
+      "mobileSrc": "/media/jeju-stone-marker-hero-mobile.webp"
+    },
+    "width": 7008,
+    "height": 4672,
+    "palette": [
+      "#7e9eae",
+      "#a8c8d8",
+      "#d6f6ff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "49 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 160"
+    }
+  },
+  {
+    "id": "jeju-town-coast",
+    "title": "海岸线从城镇旁展开",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "城市",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-20",
+    "type": "photo",
+    "src": "/media/jeju-town-coast-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-town-coast-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-town-coast-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-town-coast-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-town-coast-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#9eaeae",
+      "#c8d8d8",
+      "#f6ffff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "31 mm",
+      "aperture": "f/11.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 160"
+    }
+  },
+  {
+    "id": "jeju-volcanic-coast",
+    "title": "火山岩伸进蓝色海面",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-20",
+    "type": "photo",
+    "src": "/media/jeju-volcanic-coast-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-volcanic-coast-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-volcanic-coast-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-volcanic-coast-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-volcanic-coast-blur.webp",
+    "width": 7008,
+    "height": 4672,
+    "palette": [
+      "#becece",
+      "#e8f8f8",
+      "#ffffff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "48 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "jeju-volcanic-trail",
+    "title": "小径穿过火山海岸",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-20",
+    "type": "photo",
+    "src": "/media/jeju-volcanic-trail-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-volcanic-trail-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-volcanic-trail-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-volcanic-trail-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-volcanic-trail-blur.webp",
+    "width": 4672,
+    "height": 7008,
+    "palette": [
+      "#1e0e00",
+      "#483828",
+      "#766656"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "24 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/100 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "jeju-cap-blue",
+    "title": "帽檐前是一块碧海",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "人文",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-21",
+    "type": "photo",
+    "src": "/media/jeju-cap-blue-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-cap-blue-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-cap-blue-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-cap-blue-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-cap-blue-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#0e5e4e",
+      "#388878",
+      "#66b6a6"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 125"
+    }
+  },
+  {
+    "id": "jeju-cap-doll",
+    "title": "帽子和玩偶晒着海风",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "人文"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-21",
+    "type": "photo",
+    "src": "/media/jeju-cap-doll-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-cap-doll-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-cap-doll-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-cap-doll-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-cap-doll-blur.webp",
+    "width": 7008,
+    "height": 4672,
+    "palette": [
+      "#0e0e00",
+      "#383828",
+      "#666656"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "44 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "jeju-cap-rocks",
+    "title": "帽子落在礁石之间",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "人文",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-21",
+    "type": "photo",
+    "src": "/media/jeju-cap-rocks-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-cap-rocks-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-cap-rocks-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-cap-rocks-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-cap-rocks-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#beae8e",
+      "#e8d8b8",
+      "#ffffe6"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 160"
+    }
+  },
+  {
+    "id": "jeju-copper-sea",
+    "title": "暮色把海面染成铜色",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "自然",
+      "夜色"
+    ],
+    "moods": [
+      "热烈",
+      "孤独"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-21",
+    "type": "photo",
+    "src": "/media/jeju-copper-sea-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-copper-sea-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-copper-sea-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-copper-sea-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-copper-sea-blur.webp",
+    "hero": {
+      "desktopSrc": "/media/jeju-copper-sea-hero-desktop.webp",
+      "mobileSrc": "/media/jeju-copper-sea-hero-mobile.webp"
+    },
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#000000",
+      "#080808",
+      "#363636"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/8.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 640"
+    }
+  },
+  {
+    "id": "jeju-golden-tide",
+    "title": "栏杆外的金色潮汐",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "人文",
+      "夜色"
+    ],
+    "moods": [
+      "热烈",
+      "城市"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-21",
+    "type": "photo",
+    "src": "/media/jeju-golden-tide-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-golden-tide-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-golden-tide-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-golden-tide-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-golden-tide-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#000000",
+      "#180808",
+      "#463636"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "jeju-low-tide",
+    "title": "潮水退去以后",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "人文",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-21",
+    "type": "photo",
+    "src": "/media/jeju-low-tide-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-low-tide-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-low-tide-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-low-tide-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-low-tide-blur.webp",
+    "hero": {
+      "desktopSrc": "/media/jeju-low-tide-hero-desktop.webp",
+      "mobileSrc": "/media/jeju-low-tide-hero-mobile.webp"
+    },
+    "width": 7008,
+    "height": 4672,
+    "palette": [
+      "#ae9e7e",
+      "#d8c8a8",
+      "#fff6d6"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 125"
+    }
+  },
+  {
+    "id": "jeju-piano-memory",
+    "title": "旧钢琴收下旅途纪念",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "人文"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-21",
+    "type": "photo",
+    "src": "/media/jeju-piano-memory-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-piano-memory-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-piano-memory-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-piano-memory-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-piano-memory-blur.webp",
+    "width": 7008,
+    "height": 4672,
+    "palette": [
+      "#5e7e8e",
+      "#88a8b8",
+      "#b6d6e6"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "44 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "jeju-sand-number",
+    "title": "沙滩写下三七七三",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "人文",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-21",
+    "type": "photo",
+    "src": "/media/jeju-sand-number-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-sand-number-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-sand-number-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-sand-number-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-sand-number-blur.webp",
+    "width": 7008,
+    "height": 4672,
+    "palette": [
+      "#8e7e5e",
+      "#b8a888",
+      "#e6d6b6"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "35 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 125"
+    }
+  },
+  {
+    "id": "jeju-sunset-crowd",
+    "title": "夕阳在人群之间落海",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "人文",
+      "夜色"
+    ],
+    "moods": [
+      "热烈",
+      "城市"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-21",
+    "type": "photo",
+    "src": "/media/jeju-sunset-crowd-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-sunset-crowd-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-sunset-crowd-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-sunset-crowd-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-sunset-crowd-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#beae7e",
+      "#e8d8a8",
+      "#ffffd6"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "jeju-wave-burst",
+    "title": "海浪在岩壁前炸开",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "自然"
+    ],
+    "moods": [
+      "热烈",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-21",
+    "type": "photo",
+    "src": "/media/jeju-wave-burst-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-wave-burst-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-wave-burst-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-wave-burst-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-wave-burst-blur.webp",
     "width": 4608,
     "height": 3072,
     "palette": [
@@ -1018,23 +3206,330 @@
     }
   },
   {
-    "id": "jeju-white-horse",
-    "title": "松林里的白马",
-    "date": "2026-03-21",
+    "id": "jeju-wave-rise",
+    "title": "浪花越过黑色礁石",
     "album": "济州岛",
+    "categories": [
+      "旅行",
+      "自然"
+    ],
+    "moods": [
+      "热烈",
+      "自然"
+    ],
     "place": "济州岛",
     "coordinates": [
       126.5312,
       33.4996
     ],
+    "date": "2026-03-21",
+    "type": "photo",
+    "src": "/media/jeju-wave-rise-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-wave-rise-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-wave-rise-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-wave-rise-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-wave-rise-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#6e8e9e",
+      "#98b8c8",
+      "#c6e6f6"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 250"
+    }
+  },
+  {
+    "id": "jeju-wave-white",
+    "title": "白浪把礁石淹没",
+    "album": "济州岛",
     "categories": [
-      "自然",
-      "旅行"
+      "旅行",
+      "自然"
+    ],
+    "moods": [
+      "热烈",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-21",
+    "type": "photo",
+    "src": "/media/jeju-wave-white-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-wave-white-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-wave-white-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-wave-white-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-wave-white-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#000000",
+      "#282828",
+      "#565656"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "47 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 250"
+    }
+  },
+  {
+    "id": "jeju-doll-coast",
+    "title": "旅途纪念望向海岸",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "人文"
     ],
     "moods": [
       "宁静",
-      "孤独"
+      "自然"
     ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-22",
+    "type": "photo",
+    "src": "/media/jeju-doll-coast-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-doll-coast-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-doll-coast-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-doll-coast-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-doll-coast-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#9e9e9e",
+      "#c8c8c8",
+      "#f6f6f6"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "56 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 160"
+    }
+  },
+  {
+    "id": "jeju-lone-pine",
+    "title": "孤松站在旷野里",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "自然"
+    ],
+    "moods": [
+      "孤独",
+      "宁静"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-22",
+    "type": "photo",
+    "src": "/media/jeju-lone-pine-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-lone-pine-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-lone-pine-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-lone-pine-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-lone-pine-blur.webp",
+    "width": 4672,
+    "height": 7008,
+    "palette": [
+      "#9e9eae",
+      "#c8c8d8",
+      "#f6f6ff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "59 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "jeju-stone-sunset",
+    "title": "落日藏在石塔背后",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "建筑",
+      "夜色"
+    ],
+    "moods": [
+      "孤独",
+      "热烈"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-22",
+    "type": "photo",
+    "src": "/media/jeju-stone-sunset-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-stone-sunset-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-stone-sunset-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-stone-sunset-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-stone-sunset-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#000000",
+      "#180808",
+      "#463636"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "jeju-twin-rocks",
+    "title": "双生礁石守着蓝海",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-22",
+    "type": "photo",
+    "src": "/media/jeju-twin-rocks-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-twin-rocks-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-twin-rocks-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-twin-rocks-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-twin-rocks-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
+      "#aeaeae",
+      "#d8d8d8",
+      "#ffffff"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "jeju-white-horse",
+    "title": "松林里的白马",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-22",
     "type": "photo",
     "src": "/media/jeju-white-horse-2400.webp",
     "srcSet": [
@@ -1055,6 +3550,57 @@
     "width": 4608,
     "height": 3072,
     "palette": [
+      "#1e1e0e",
+      "#484838",
+      "#767666"
+    ],
+    "exif": {
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 100"
+    }
+  },
+  {
+    "id": "jeju-white-horse-graze",
+    "title": "白马低头寻找春草",
+    "album": "济州岛",
+    "categories": [
+      "旅行",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
+    "place": "济州岛",
+    "coordinates": [
+      126.5312,
+      33.4996
+    ],
+    "date": "2026-03-22",
+    "type": "photo",
+    "src": "/media/jeju-white-horse-graze-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/jeju-white-horse-graze-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/jeju-white-horse-graze-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/jeju-white-horse-graze-2400.webp"
+      }
+    ],
+    "blur": "/media/jeju-white-horse-graze-blur.webp",
+    "width": 4608,
+    "height": 3072,
+    "palette": [
       "#cecece",
       "#f8f8f8",
       "#ffffff"
@@ -1065,235 +3611,158 @@
       "focalLength": "70 mm",
       "aperture": "f/4.0",
       "shutter": "1/60 s",
-      "iso": "ISO 125"
+      "iso": "ISO 100"
     }
   },
   {
-    "id": "jeju-last-light",
-    "title": "最后一班夕阳",
-    "date": "2026-03-21",
+    "id": "jeju-wooden-steps",
+    "title": "木阶通往海风深处",
     "album": "济州岛",
+    "categories": [
+      "旅行",
+      "建筑",
+      "自然"
+    ],
+    "moods": [
+      "宁静",
+      "自然"
+    ],
     "place": "济州岛",
     "coordinates": [
       126.5312,
       33.4996
     ],
-    "categories": [
-      "自然",
-      "旅行",
-      "夜色"
-    ],
-    "moods": [
-      "热烈",
-      "孤独"
-    ],
+    "date": "2026-03-22",
     "type": "photo",
-    "src": "/media/jeju-last-light-2400.webp",
+    "src": "/media/jeju-wooden-steps-2400.webp",
     "srcSet": [
       {
         "width": 640,
-        "src": "/media/jeju-last-light-640.webp"
+        "src": "/media/jeju-wooden-steps-640.webp"
       },
       {
         "width": 1280,
-        "src": "/media/jeju-last-light-1280.webp"
+        "src": "/media/jeju-wooden-steps-1280.webp"
       },
       {
         "width": 2400,
-        "src": "/media/jeju-last-light-2400.webp"
+        "src": "/media/jeju-wooden-steps-2400.webp"
       }
     ],
-    "blur": "/media/jeju-last-light-blur.webp",
-    "width": 7008,
-    "height": 4672,
+    "blur": "/media/jeju-wooden-steps-blur.webp",
+    "width": 4672,
+    "height": 7008,
     "palette": [
-      "#cebeae",
-      "#f8e8d8",
+      "#aeaebe",
+      "#d8d8e8",
       "#ffffff"
     ],
     "exif": {
       "camera": "SONY ILCE-7CM2",
       "lens": "FE 20-70mm F4 G",
-      "focalLength": "41 mm",
+      "focalLength": "20 mm",
       "aperture": "f/4.0",
       "shutter": "1/60 s",
-      "iso": "ISO 1600"
+      "iso": "ISO 125"
     }
   },
   {
-    "id": "misc-short",
-    "title": "城市碎片",
-    "date": "2025-07-02",
-    "album": "城市碎片",
-    "place": "上海",
-    "coordinates": [
-      121.4737,
-      31.2304
-    ],
+    "id": "xunyang-stage-figure",
+    "title": "舞台光停在衣褶之间",
+    "album": "九江浔阳区",
     "categories": [
-      "城市"
-    ],
-    "moods": [
-      "城市",
-      "孤独"
-    ],
-    "type": "video",
-    "src": "/media/misc-short.m4v",
-    "poster": "/media/misc-short-poster.webp",
-    "width": 1600,
-    "height": 899,
-    "palette": [
-      "#6e6e6e",
-      "#989898",
-      "#c6c6c6"
-    ],
-    "exif": {
-      "camera": "Sony Cinema Line",
-      "lens": "—",
-      "focalLength": "—",
-      "aperture": "—",
-      "shutter": "—",
-      "iso": "—"
-    }
-  },
-  {
-    "id": "hukou-river",
-    "title": "湖口，风从江面来",
-    "date": "2025-07-10",
-    "album": "湖口，风从江面来",
-    "place": "湖口",
-    "coordinates": [
-      116.244,
-      29.732
-    ],
-    "categories": [
-      "自然",
-      "旅行"
-    ],
-    "moods": [
-      "宁静"
-    ],
-    "type": "video",
-    "src": "/media/hukou-river.m4v",
-    "poster": "/media/hukou-river-poster.webp",
-    "width": 1600,
-    "height": 899,
-    "palette": [
-      "#6e6e6e",
-      "#989898",
-      "#c6c6c6"
-    ],
-    "exif": {
-      "camera": "Sony Cinema Line",
-      "lens": "—",
-      "focalLength": "—",
-      "aperture": "—",
-      "shutter": "—",
-      "iso": "—"
-    }
-  },
-  {
-    "id": "jiujiang-summer",
-    "title": "九江盛夏片段",
-    "date": "2025-07-20",
-    "album": "九江盛夏片段",
-    "place": "九江",
-    "coordinates": [
-      115.9928,
-      29.712
-    ],
-    "categories": [
-      "城市",
-      "旅行"
-    ],
-    "moods": [
-      "城市"
-    ],
-    "type": "video",
-    "src": "/media/jiujiang-summer.m4v",
-    "poster": "/media/jiujiang-summer-poster.webp",
-    "width": 1600,
-    "height": 899,
-    "palette": [
-      "#5e5e6e",
-      "#888898",
-      "#b6b6c6"
-    ],
-    "exif": {
-      "camera": "Sony Cinema Line",
-      "lens": "—",
-      "focalLength": "—",
-      "aperture": "—",
-      "shutter": "—",
-      "iso": "—"
-    }
-  },
-  {
-    "id": "timelapse-sky",
-    "title": "天空开始加速",
-    "date": "2025-06-29",
-    "album": "天空开始加速",
-    "place": "九江",
-    "coordinates": [
-      115.9928,
-      29.712
-    ],
-    "categories": [
-      "自然",
+      "人文",
       "夜色"
     ],
     "moods": [
-      "热烈"
+      "热烈",
+      "孤独"
     ],
-    "type": "video",
-    "src": "/media/timelapse-sky.m4v",
-    "poster": "/media/timelapse-sky-poster.webp",
-    "width": 1600,
-    "height": 899,
-    "palette": [
-      "#2e2e3e",
-      "#585868",
-      "#868696"
-    ],
-    "exif": {
-      "camera": "Sony Cinema Line",
-      "lens": "—",
-      "focalLength": "—",
-      "aperture": "—",
-      "shutter": "—",
-      "iso": "—"
-    }
-  },
-  {
-    "id": "aquarium-blue",
-    "title": "水族馆的蓝色走廊",
-    "date": "2025-09-10",
-    "album": "水族馆的蓝色走廊",
-    "place": "上海海洋水族馆",
+    "place": "九江浔阳区",
     "coordinates": [
-      121.497,
-      31.24
+      115.9928,
+      29.712
     ],
-    "categories": [
-      "自然",
-      "城市"
+    "date": "2026-05-01",
+    "type": "photo",
+    "src": "/media/xunyang-stage-figure-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/xunyang-stage-figure-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/xunyang-stage-figure-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/xunyang-stage-figure-2400.webp"
+      }
     ],
-    "moods": [
-      "宁静",
-      "霓虹"
-    ],
-    "type": "video",
-    "src": "/media/aquarium-blue.m4v",
-    "poster": "/media/aquarium-blue-poster.webp",
-    "width": 1600,
-    "height": 899,
+    "blur": "/media/xunyang-stage-figure-blur.webp",
+    "width": 3072,
+    "height": 4608,
     "palette": [
       "#000000",
-      "#282828",
-      "#565656"
+      "#080808",
+      "#363636"
     ],
     "exif": {
-      "camera": "Sony Cinema Line",
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "58 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/160 s",
+      "iso": "ISO 160"
+    }
+  },
+  {
+    "id": "beijing-eaves",
+    "title": "檐角排开北京的天空",
+    "album": "北京夏日",
+    "categories": [
+      "旅行",
+      "建筑",
+      "人文"
+    ],
+    "moods": [
+      "城市",
+      "宁静"
+    ],
+    "place": "北京",
+    "coordinates": [
+      116.3975,
+      39.9087
+    ],
+    "date": "2026-07-02",
+    "dateLabel": "2026.07.02—07.05",
+    "type": "photo",
+    "src": "/media/beijing-eaves-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/beijing-eaves-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/beijing-eaves-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/beijing-eaves-2400.webp"
+      }
+    ],
+    "blur": "/media/beijing-eaves-blur.webp",
+    "width": 3500,
+    "height": 2334,
+    "palette": [
+      "#9ebebe",
+      "#c8e8e8",
+      "#f6ffff"
+    ],
+    "exif": {
+      "camera": "MIZUSAWA ARCHIVE",
       "lens": "—",
       "focalLength": "—",
       "aperture": "—",
@@ -1302,34 +3771,51 @@
     }
   },
   {
-    "id": "xingzi-road",
-    "title": "去往星子的路",
-    "date": "2025-08-29",
-    "album": "去往星子的路",
-    "place": "星子",
-    "coordinates": [
-      116.045,
-      29.457
-    ],
+    "id": "beijing-magpie",
+    "title": "一只喜鹊走过青砖",
+    "album": "北京夏日",
     "categories": [
       "旅行",
+      "人文",
       "自然"
     ],
     "moods": [
+      "城市",
       "宁静"
     ],
-    "type": "video",
-    "src": "/media/xingzi-road.m4v",
-    "poster": "/media/xingzi-road-poster.webp",
-    "width": 1600,
-    "height": 899,
+    "place": "北京",
+    "coordinates": [
+      116.3975,
+      39.9087
+    ],
+    "date": "2026-07-02",
+    "dateLabel": "2026.07.02—07.05",
+    "type": "photo",
+    "src": "/media/beijing-magpie-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/beijing-magpie-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/beijing-magpie-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/beijing-magpie-2400.webp"
+      }
+    ],
+    "blur": "/media/beijing-magpie-blur.webp",
+    "width": 3338,
+    "height": 2226,
     "palette": [
-      "#0e0e0e",
-      "#383838",
-      "#666666"
+      "#9e9e8e",
+      "#c8c8b8",
+      "#f6f6e6"
     ],
     "exif": {
-      "camera": "Sony Cinema Line",
+      "camera": "MIZUSAWA ARCHIVE",
       "lens": "—",
       "focalLength": "—",
       "aperture": "—",
@@ -1338,34 +3824,51 @@
     }
   },
   {
-    "id": "zoo-observation",
-    "title": "动物园观察记录",
-    "date": "2025-09-11",
-    "album": "动物园观察记录",
-    "place": "上海动物园",
-    "coordinates": [
-      121.369,
-      31.193
-    ],
+    "id": "beijing-temple",
+    "title": "天坛越过松林",
+    "album": "北京夏日",
     "categories": [
-      "自然",
-      "城市"
+      "旅行",
+      "建筑",
+      "人文"
     ],
     "moods": [
+      "城市",
       "宁静"
     ],
-    "type": "video",
-    "src": "/media/zoo-observation.m4v",
-    "poster": "/media/zoo-observation-poster.webp",
-    "width": 899,
-    "height": 1600,
+    "place": "北京",
+    "coordinates": [
+      116.3975,
+      39.9087
+    ],
+    "date": "2026-07-02",
+    "dateLabel": "2026.07.02—07.05",
+    "type": "photo",
+    "src": "/media/beijing-temple-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/beijing-temple-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/beijing-temple-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/beijing-temple-2400.webp"
+      }
+    ],
+    "blur": "/media/beijing-temple-blur.webp",
+    "width": 2852,
+    "height": 4278,
     "palette": [
-      "#5e6e5e",
-      "#889888",
-      "#b6c6b6"
+      "#9eaeae",
+      "#c8d8d8",
+      "#f6ffff"
     ],
     "exif": {
-      "camera": "Sony Cinema Line",
+      "camera": "MIZUSAWA ARCHIVE",
       "lens": "—",
       "focalLength": "—",
       "aperture": "—",
@@ -1374,40 +3877,55 @@
     }
   },
   {
-    "id": "liuyang-fireworks",
-    "title": "浏阳花火",
-    "date": "2025-10-02",
-    "album": "浏阳花火",
-    "place": "浏阳",
-    "coordinates": [
-      113.643,
-      28.163
-    ],
+    "id": "beijing-roof-figures",
+    "title": "檐兽排向北方蓝天",
+    "album": "北京夏日",
     "categories": [
-      "夜色",
-      "旅行"
+      "旅行",
+      "建筑",
+      "人文"
     ],
     "moods": [
-      "热烈",
-      "霓虹"
+      "城市",
+      "宁静"
     ],
-    "type": "video",
-    "src": "/media/liuyang-fireworks.m4v",
-    "poster": "/media/liuyang-fireworks-poster.webp",
-    "width": 1600,
-    "height": 899,
+    "place": "北京",
+    "coordinates": [
+      116.3975,
+      39.9087
+    ],
+    "date": "2026-07-04",
+    "type": "photo",
+    "src": "/media/beijing-roof-figures-2400.webp",
+    "srcSet": [
+      {
+        "width": 640,
+        "src": "/media/beijing-roof-figures-640.webp"
+      },
+      {
+        "width": 1280,
+        "src": "/media/beijing-roof-figures-1280.webp"
+      },
+      {
+        "width": 2400,
+        "src": "/media/beijing-roof-figures-2400.webp"
+      }
+    ],
+    "blur": "/media/beijing-roof-figures-blur.webp",
+    "width": 4608,
+    "height": 3072,
     "palette": [
-      "#4e3e2e",
-      "#786858",
-      "#a69686"
+      "#000000",
+      "#080808",
+      "#363636"
     ],
     "exif": {
-      "camera": "Sony Cinema Line",
-      "lens": "—",
-      "focalLength": "—",
-      "aperture": "—",
-      "shutter": "—",
-      "iso": "—"
+      "camera": "SONY ILCE-7CM2",
+      "lens": "FE 20-70mm F4 G",
+      "focalLength": "70 mm",
+      "aperture": "f/4.0",
+      "shutter": "1/60 s",
+      "iso": "ISO 100"
     }
   }
 ]

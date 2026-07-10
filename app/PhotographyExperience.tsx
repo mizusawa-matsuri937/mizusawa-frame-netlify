@@ -5,8 +5,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as
 import { chapters, getMediaById, homeEntries, media, photoMedia, places, type MediaItem, type ViewId } from "./data/media";
 
 const VIEW_LABELS: Record<Exclude<ViewId, "home">, { eyebrow: string; title: string; note: string }> = {
-  gallery: { eyebrow: "02 / GALLERY", title: "摄影展厅", note: "被选择的三十个瞬间" },
-  timeline: { eyebrow: "01 / YEAR IN FRAMES", title: "年度胶片", note: "2025.06 — 2026.03" },
+  gallery: { eyebrow: "02 / GALLERY", title: "摄影展厅", note: "被保留下来的七十六个瞬间" },
+  timeline: { eyebrow: "01 / YEAR IN FRAMES", title: "年度胶片", note: "2025.08 — 2026.07" },
   atlas: { eyebrow: "03 / PHOTO ATLAS", title: "摄影足迹", note: "从地点重新打开记忆" },
   spectrum: { eyebrow: "04 / SPECTRUM", title: "色彩漫游", note: "按色彩与情绪探索" },
   postcard: { eyebrow: "05 / POSTCARD", title: "今日明信片", note: "一天，一张照片" },
@@ -18,23 +18,17 @@ function viewFromHash(): ViewId {
   return ["gallery", "timeline", "atlas", "spectrum", "postcard"].includes(value) ? value : "home";
 }
 
-function MediaVisual({ item, eager = false, className = "" }: { item: MediaItem; eager?: boolean; className?: string }) {
-  if (item.type === "video") {
+function displayDate(item: MediaItem) {
+  return item.dateLabel ?? item.date.replaceAll("-", ".");
+}
+
+function MediaVisual({ item, eager = false, cover = false, className = "" }: { item: MediaItem; eager?: boolean; cover?: boolean; className?: string }) {
+  if (cover && item.hero) {
     return (
-      <video
-        className={className}
-        src={item.src}
-        poster={item.poster}
-        muted
-        loop
-        playsInline
-        preload="none"
-        onMouseEnter={(event) => void event.currentTarget.play().catch(() => undefined)}
-        onMouseLeave={(event) => {
-          event.currentTarget.pause();
-          event.currentTarget.currentTime = 0;
-        }}
-      />
+      <picture>
+        <source media="(max-width: 720px)" srcSet={item.hero.mobileSrc} />
+        <img className={className} src={item.hero.desktopSrc} width={2400} height={1350} alt={`${item.title}，${item.place}`} loading="eager" fetchPriority="high" draggable={false} />
+      </picture>
     );
   }
 
@@ -73,9 +67,8 @@ function MediaCard({ item, onOpen, index = 0 }: { item: MediaItem; onOpen: (item
       <span className="media-card__veil" />
       <span className="media-card__meta">
         <span>{item.place}</span>
-        <span>{item.type === "video" ? "PLAY 10s" : item.date.replaceAll("-", ".")}</span>
+        <span>{displayDate(item)}</span>
       </span>
-      {item.type === "video" && <span className="play-mark" aria-hidden="true">▶</span>}
     </motion.button>
   );
 }
@@ -120,7 +113,7 @@ function Home({ onNavigate }: { onNavigate: (view: Exclude<ViewId, "home">) => v
           exit={{ opacity: 0, scale: 1.025 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
-          <MediaVisual item={hero} eager />
+          <MediaVisual item={hero} eager cover />
         </motion.div>
       </AnimatePresence>
       <div className="home__scrim" />
@@ -132,7 +125,7 @@ function Home({ onNavigate }: { onNavigate: (view: Exclude<ViewId, "home">) => v
         </a>
         <div className="home__edition">
           <span>PHOTO ARCHIVE</span>
-          <span>2025—2026 / CN</span>
+          <span>2025—2026 / 76 FRAMES</span>
         </div>
       </header>
 
@@ -161,7 +154,7 @@ function Home({ onNavigate }: { onNavigate: (view: Exclude<ViewId, "home">) => v
       </nav>
 
       <footer className="home__footer">
-        <span>SHANGHAI · JIUJIANG · TOKYO · JEJU</span>
+        <span>TOKYO · OSAKA · SHANGHAI · JIUJIANG · JEJU · BEIJING</span>
         <span className="scroll-cue"><i /> SELECT A CHAPTER</span>
       </footer>
     </motion.main>
@@ -195,12 +188,10 @@ function ViewShell({ view, onBack, children }: { view: Exclude<ViewId, "home">; 
 }
 
 function GalleryView({ onOpen }: { onOpen: (item: MediaItem, collection: MediaItem[]) => void }) {
-  const filters = ["全部", "照片", "视频", "城市", "自然", "夜色", "旅行"];
+  const filters = ["全部", "城市", "自然", "夜色", "旅行", "建筑", "人文"];
   const [filter, setFilter] = useState("全部");
   const filtered = useMemo(() => {
     if (filter === "全部") return media;
-    if (filter === "照片") return media.filter((item) => item.type === "photo");
-    if (filter === "视频") return media.filter((item) => item.type === "video");
     return media.filter((item) => item.categories.includes(filter));
   }, [filter]);
 
@@ -209,7 +200,7 @@ function GalleryView({ onOpen }: { onOpen: (item: MediaItem, collection: MediaIt
       <div className="filter-row" aria-label="作品筛选">
         {filters.map((item) => (
           <button type="button" key={item} className={filter === item ? "is-active" : ""} onClick={() => setFilter(item)}>
-            {item}<sup>{item === "全部" ? media.length : item === "照片" ? photoMedia.length : item === "视频" ? media.length - photoMedia.length : media.filter((entry) => entry.categories.includes(item)).length}</sup>
+            {item}<sup>{item === "全部" ? media.length : media.filter((entry) => entry.categories.includes(item)).length}</sup>
           </button>
         ))}
       </div>
@@ -226,6 +217,12 @@ function TimelineView({ onOpen }: { onOpen: (item: MediaItem, collection: MediaI
   const timelineRef = useRef<HTMLDivElement>(null);
   const handleWheel = (event: WheelEvent<HTMLDivElement>) => {
     if (!timelineRef.current || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+    const frameStrip = (event.target as HTMLElement).closest<HTMLElement>(".timeline-chapter__frames");
+    if (frameStrip && frameStrip.scrollWidth > frameStrip.clientWidth) {
+      const previous = frameStrip.scrollLeft;
+      frameStrip.scrollLeft += event.deltaY;
+      if (frameStrip.scrollLeft !== previous) return;
+    }
     timelineRef.current.scrollLeft += event.deltaY;
   };
 
@@ -237,7 +234,7 @@ function TimelineView({ onOpen }: { onOpen: (item: MediaItem, collection: MediaI
       </div>
       <div className="timeline-strip" ref={timelineRef} onWheel={handleWheel} tabIndex={0} aria-label="年度照片时间线">
         {chapters.map((chapter) => (
-          <article className="timeline-chapter" key={chapter.key}>
+          <article className="timeline-chapter" key={chapter.key} style={{ "--frame-count": chapter.media.length } as React.CSSProperties}>
             <div className="timeline-chapter__head">
               <span>{chapter.number}</span>
               <strong>{chapter.label}</strong>
@@ -248,7 +245,6 @@ function TimelineView({ onOpen }: { onOpen: (item: MediaItem, collection: MediaI
                 <button type="button" key={item.id} onClick={() => onOpen(item, chapter.media)} aria-label={`打开${item.title}`}>
                   <span className={index % 3 === 1 ? "frame is-tall" : "frame"}>
                     <MediaVisual item={item} />
-                    {item.type === "video" && <i className="play-mark">▶</i>}
                   </span>
                   <small>{item.place} · {item.date.slice(5).replace("-", ".")}</small>
                 </button>
@@ -472,7 +468,7 @@ function PostcardView() {
           <span className="postcard__face postcard__back">
             <span className="postcard__line">MIZUSAWA / FRAME — DAILY ARCHIVE</span>
             <strong>{item.title}</strong>
-            <p>{item.place}<br />{item.date.replaceAll("-", ".")}</p>
+            <p>{item.place}<br />{displayDate(item)}</p>
             <dl>
               <div><dt>CAMERA</dt><dd>{item.exif.camera}</dd></div>
               <div><dt>LENS</dt><dd>{item.exif.lens}</dd></div>
@@ -523,7 +519,7 @@ function Lightbox({ item, items, onClose, onChange }: { item: MediaItem; items: 
       <div className="lightbox__stage" onClick={(event) => event.stopPropagation()} onPointerDown={(event) => { touchStart.current = event.clientX; }} onPointerUp={endSwipe}>
         <AnimatePresence mode="wait">
           <motion.div key={item.id} className="lightbox__visual" initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.01 }}>
-            {item.type === "video" ? <video src={item.src} poster={item.poster} controls autoPlay playsInline /> : <img src={item.src} width={item.width} height={item.height} alt={item.title} />}
+            <img src={item.src} width={item.width} height={item.height} alt={item.title} />
           </motion.div>
         </AnimatePresence>
         <button type="button" className="lightbox__prev" onClick={() => move(-1)} aria-label="上一张">←</button>
@@ -532,7 +528,7 @@ function Lightbox({ item, items, onClose, onChange }: { item: MediaItem; items: 
       <aside className="lightbox__info" onClick={(event) => event.stopPropagation()}>
         <span>{String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span>
         <h2>{item.title}</h2>
-        <p>{item.place}<br />{item.date.replaceAll("-", ".")}</p>
+        <p>{item.place}<br />{displayDate(item)}</p>
         <dl>
           <div><dt>CAMERA</dt><dd>{item.exif.camera}</dd></div>
           <div><dt>LENS</dt><dd>{item.exif.lens}</dd></div>
