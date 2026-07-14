@@ -173,6 +173,19 @@ test("rejects cross-origin writes and expires stale upload sessions", () => {
     method: "POST",
     headers: { Origin: "https://archive.example" },
   })), null);
+  process.env.DEPLOY_PRIME_URL = "https://b2-migration--mizusawa-frame.netlify.app";
+  try {
+    assert.equal(verifyWriteRequest(new Request("https://deploy-id--mizusawa-frame.netlify.app/api/media", {
+      method: "POST",
+      headers: { Origin: "https://b2-migration--mizusawa-frame.netlify.app" },
+    })), null);
+    assert.equal(verifyWriteRequest(new Request("https://deploy-id--mizusawa-frame.netlify.app/api/media", {
+      method: "POST",
+      headers: { Origin: "https://attacker.example" },
+    }))?.status, 403);
+  } finally {
+    delete process.env.DEPLOY_PRIME_URL;
+  }
   assert.equal(uploadSessionExpired({ expires_at: "2026-01-01T00:00:00.000Z" }, Date.parse("2026-01-02T00:00:00.000Z")), true);
 });
 
