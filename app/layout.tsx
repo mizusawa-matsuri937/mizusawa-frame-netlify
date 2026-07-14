@@ -29,18 +29,18 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase,
     title: "MIZUSAWA / FRAME — Photography Archive",
-    description: "从东京、大阪、上海、九江、济州岛到北京，收录 2025.08—2026.07 的 76 个摄影瞬间。",
+    description: "从东京、大阪、上海、九江、济州岛到北京，一册持续生长的摄影档案。",
     icons: { icon: "/favicon.png", shortcut: "/favicon.png" },
     openGraph: {
       title: "MIZUSAWA / FRAME",
-      description: "Photography Archive · 2025.08—2026.07 · 76 Frames",
+      description: "Photography Archive · 2025—2026 · New frames added over time",
       type: "website",
       images: [{ url: socialImage, width: 1200, height: 630, alt: "济州岛暮色中的 MIZUSAWA / FRAME 摄影档案" }],
     },
     twitter: {
       card: "summary_large_image",
       title: "MIZUSAWA / FRAME",
-      description: "Photography Archive · 2025.08—2026.07 · 76 Frames",
+      description: "Photography Archive · 2025—2026 · New frames added over time",
       images: [socialImage],
     },
   };

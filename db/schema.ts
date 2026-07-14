@@ -1,4 +1,54 @@
-// Intentionally empty by default.
-// Add Drizzle tables here when the site actually needs a database.
-// See examples/d1/db/schema.ts for an opt-in example.
-export {};
+import { sql } from "drizzle-orm";
+import { check, index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+
+export const mediaAssets = sqliteTable("media_assets", {
+  id: text("id").primaryKey(),
+  createdBy: text("created_by").notNull(),
+  type: text("type", { enum: ["photo", "video"] }).notNull(),
+  status: text("status", { enum: ["draft", "published"] }).notNull().default("draft"),
+  title: text("title").notNull(),
+  date: text("date").notNull(),
+  album: text("album").notNull().default("新作"),
+  place: text("place").notNull(),
+  longitude: real("longitude").notNull(),
+  latitude: real("latitude").notNull(),
+  categories: text("categories", { mode: "json" }).$type<string[]>().notNull(),
+  moods: text("moods", { mode: "json" }).$type<string[]>().notNull(),
+  objectKey: text("object_key").notNull(),
+  preview640Key: text("preview_640_key").notNull(),
+  preview1280Key: text("preview_1280_key").notNull(),
+  blurKey: text("blur_key").notNull(),
+  posterKey: text("poster_key"),
+  mimeType: text("mime_type").notNull(),
+  originalName: text("original_name").notNull(),
+  width: integer("width").notNull(),
+  height: integer("height").notNull(),
+  duration: real("duration"),
+  palette: text("palette", { mode: "json" }).$type<string[]>().notNull(),
+  exif: text("exif", { mode: "json" }).$type<Record<string, string>>().notNull(),
+  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  publishedAt: text("published_at"),
+}, (table) => [
+  index("media_assets_status_date_idx").on(table.status, table.date),
+  uniqueIndex("media_assets_object_key_idx").on(table.objectKey),
+  check("media_assets_type_check", sql`${table.type} in ('photo', 'video')`),
+  check("media_assets_status_check", sql`${table.status} in ('draft', 'published')`),
+]);
+
+export const mediaReactions = sqliteTable("media_reactions", {
+  mediaId: text("media_id").notNull(),
+  userKey: text("user_key").notNull(),
+  rating: integer("rating"),
+  favorite: integer("favorite", { mode: "boolean" }).notNull().default(false),
+  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+}, (table) => [
+  primaryKey({ columns: [table.mediaId, table.userKey] }),
+  index("media_reactions_media_idx").on(table.mediaId),
+  index("media_reactions_user_favorite_idx").on(table.userKey, table.favorite),
+  check("media_reactions_rating_check", sql`${table.rating} is null or (${table.rating} >= 1 and ${table.rating} <= 5)`),
+]);
+
+export type MediaAsset = typeof mediaAssets.$inferSelect;
+export type NewMediaAsset = typeof mediaAssets.$inferInsert;

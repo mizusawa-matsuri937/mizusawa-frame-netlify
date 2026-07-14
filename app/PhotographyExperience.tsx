@@ -1,11 +1,13 @@
 "use client";
 
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent } from "react";
-import { chapters, getMediaById, homeEntries, media, photoMedia, places, type MediaItem, type ViewId } from "./data/media";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type WheelEvent } from "react";
+import ArchiveManager from "./ArchiveManager";
+import LiquidAtmosphere from "./LiquidAtmosphere";
+import { buildChapters, buildPlaces, homeEntries, media as fallbackMedia, type ArchivePayload, type ArchiveViewer, type InteractionSummary, type MediaItem, type ViewId } from "./data/media";
 
 const VIEW_LABELS: Record<Exclude<ViewId, "home">, { eyebrow: string; title: string; note: string }> = {
-  gallery: { eyebrow: "02 / GALLERY", title: "摄影展厅", note: "被保留下来的七十六个瞬间" },
+  gallery: { eyebrow: "02 / GALLERY", title: "摄影展厅", note: "持续生长的光与时间" },
   timeline: { eyebrow: "01 / YEAR IN FRAMES", title: "年度胶片", note: "2025.08 — 2026.07" },
   atlas: { eyebrow: "03 / PHOTO ATLAS", title: "摄影足迹", note: "从地点重新打开记忆" },
   spectrum: { eyebrow: "04 / SPECTRUM", title: "色彩漫游", note: "按色彩与情绪探索" },
@@ -22,13 +24,38 @@ function displayDate(item: MediaItem) {
   return item.dateLabel ?? item.date.replaceAll("-", ".");
 }
 
-function MediaVisual({ item, eager = false, cover = false, className = "" }: { item: MediaItem; eager?: boolean; cover?: boolean; className?: string }) {
+function MediaVisual({ item, eager = false, cover = false, className = "", controls = false }: { item: MediaItem; eager?: boolean; cover?: boolean; className?: string; controls?: boolean }) {
   if (cover && item.hero) {
     return (
       <picture>
         <source media="(max-width: 720px)" srcSet={item.hero.mobileSrc} />
         <img className={className} src={item.hero.desktopSrc} width={2400} height={1350} alt={`${item.title}，${item.place}`} loading="eager" fetchPriority="high" draggable={false} />
       </picture>
+    );
+  }
+
+  if (item.type === "video") {
+    return (
+      <video
+        className={className}
+        src={item.src}
+        poster={item.poster}
+        controls={controls}
+        muted={!controls}
+        loop={!controls}
+        playsInline
+        preload={controls ? "metadata" : "none"}
+        onMouseEnter={(event) => {
+          if (controls || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+          if (!connection?.saveData && window.matchMedia("(hover: hover)").matches) void event.currentTarget.play();
+        }}
+        onMouseLeave={(event) => {
+          if (controls) return;
+          event.currentTarget.pause();
+          event.currentTarget.currentTime = 0;
+        }}
+      />
     );
   }
 
@@ -51,59 +78,59 @@ function MediaVisual({ item, eager = false, cover = false, className = "" }: { i
 function MediaCard({ item, onOpen, index = 0 }: { item: MediaItem; onOpen: (item: MediaItem) => void; index?: number }) {
   return (
     <motion.button
-      layout
       type="button"
       className="media-card"
       onClick={() => onOpen(item)}
       aria-label={`打开作品：${item.title}`}
       data-testid={`media-${item.id}`}
-      initial={{ opacity: 0, y: 22 }}
+      initial={index < 8 ? { opacity: 0, y: 22 } : false}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: Math.min(index, 8) * 0.035, duration: 0.55 }}
+      transition={{ delay: index * 0.035, duration: 0.55 }}
     >
       <span className="media-card__visual" style={{ backgroundImage: item.blur ? `url(${item.blur})` : undefined }}>
         <MediaVisual item={item} />
+        {item.type === "video" && <i className="media-card__play">PLAY</i>}
       </span>
       <span className="media-card__veil" />
       <span className="media-card__meta">
         <span>{item.place}</span>
-        <span>{displayDate(item)}</span>
+        <span>{item.interaction.average ? `★ ${item.interaction.average}` : displayDate(item)}{item.interaction.viewerFavorite ? " · ♥" : ""}</span>
       </span>
     </motion.button>
   );
 }
 
-function TransitionCurtain({ visible, label }: { visible: boolean; label: string }) {
+type TransitionPoint = { x: number; y: number; size: number };
+
+function WaterTransition({ visible, point }: { visible: boolean; point: TransitionPoint }) {
+  const style = {
+    "--drop-x": point.x + "px",
+    "--drop-y": point.y + "px",
+    "--ripple-size": point.size + "px",
+  } as CSSProperties;
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div className="transition-curtain" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <div className="transition-curtain__bars" aria-hidden="true">
-            {[0, 1, 2, 3, 4].map((bar) => (
-              <motion.span
-                key={bar}
-                initial={{ scaleY: 0 }}
-                animate={{ scaleY: 1 }}
-                exit={{ scaleY: 0 }}
-                transition={{ duration: 0.46, delay: bar * 0.035, ease: [0.76, 0, 0.24, 1] }}
-              />
-            ))}
-          </div>
-          <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18 }}>
-            {label}
-          </motion.p>
+        <motion.div className="water-transition" style={style} aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
+          <i className="water-transition__lens" />
+          <i className="water-transition__ring water-transition__ring--one" />
+          <i className="water-transition__ring water-transition__ring--two" />
+          <i className="water-transition__ring water-transition__ring--three" />
+          <i className="water-transition__drop" />
         </motion.div>
       )}
     </AnimatePresence>
   );
 }
 
-function Home({ onNavigate }: { onNavigate: (view: Exclude<ViewId, "home">) => void }) {
+function Home({ onNavigate, items }: { onNavigate: (view: Exclude<ViewId, "home">) => void; items: MediaItem[] }) {
   const [active, setActive] = useState(homeEntries[0]);
-  const hero = getMediaById(active.mediaId);
+  const hero = items.find((item) => item.id === active.mediaId) ?? fallbackMedia[0];
+  const photoCount = items.filter((item) => item.type === "photo").length;
+  const videoCount = items.filter((item) => item.type === "video").length;
 
   return (
-    <motion.main className="home" key="home" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+    <motion.main className="home" key="home" initial={false} animate={{ opacity: 1 }} exit={{ opacity: 1 }}>
       <AnimatePresence mode="popLayout">
         <motion.div
           key={hero.id}
@@ -125,7 +152,7 @@ function Home({ onNavigate }: { onNavigate: (view: Exclude<ViewId, "home">) => v
         </a>
         <div className="home__edition">
           <span>PHOTO ARCHIVE</span>
-          <span>2025—2026 / 76 FRAMES</span>
+          <span>{photoCount} FRAMES{videoCount ? ` / ${videoCount} MOTION` : ""}</span>
         </div>
       </header>
 
@@ -167,9 +194,9 @@ function ViewShell({ view, onBack, children }: { view: Exclude<ViewId, "home">; 
     <motion.main
       className={`view view--${view}`}
       key={view}
-      initial={{ opacity: 0, scale: 1.018 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.99 }}
+      initial={false}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 1 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
     >
       <header className="view-header">
@@ -187,20 +214,34 @@ function ViewShell({ view, onBack, children }: { view: Exclude<ViewId, "home">; 
   );
 }
 
-function GalleryView({ onOpen }: { onOpen: (item: MediaItem, collection: MediaItem[]) => void }) {
-  const filters = ["全部", "城市", "自然", "夜色", "旅行", "建筑", "人文"];
+function GalleryView({ items, viewer, onOpen }: { items: MediaItem[]; viewer: ArchiveViewer; onOpen: (item: MediaItem, collection: MediaItem[]) => void }) {
+  const filters = ["全部", "照片", "视频", "我的收藏", "城市", "自然", "夜色", "旅行", "建筑", "人文"];
   const [filter, setFilter] = useState("全部");
   const filtered = useMemo(() => {
-    if (filter === "全部") return media;
-    return media.filter((item) => item.categories.includes(filter));
-  }, [filter]);
+    if (filter === "全部") return items;
+    if (filter === "照片") return items.filter((item) => item.type === "photo");
+    if (filter === "视频") return items.filter((item) => item.type === "video");
+    if (filter === "我的收藏") return items.filter((item) => item.interaction.viewerFavorite);
+    return items.filter((item) => item.categories.includes(filter));
+  }, [filter, items]);
+
+  const countFor = (value: string) => {
+    if (value === "全部") return items.length;
+    if (value === "照片") return items.filter((item) => item.type === "photo").length;
+    if (value === "视频") return items.filter((item) => item.type === "video").length;
+    if (value === "我的收藏") return items.filter((item) => item.interaction.viewerFavorite).length;
+    return items.filter((item) => item.categories.includes(value)).length;
+  };
 
   return (
     <section className="gallery-content">
       <div className="filter-row" aria-label="作品筛选">
         {filters.map((item) => (
-          <button type="button" key={item} className={filter === item ? "is-active" : ""} onClick={() => setFilter(item)}>
-            {item}<sup>{item === "全部" ? media.length : media.filter((entry) => entry.categories.includes(item)).length}</sup>
+          <button type="button" key={item} className={filter === item ? "is-active" : ""} onClick={() => {
+            if (item === "我的收藏" && !viewer.signedIn) window.location.assign(viewer.signInPath);
+            else setFilter(item);
+          }}>
+            {item}<sup>{countFor(item)}</sup>
           </button>
         ))}
       </div>
@@ -213,8 +254,9 @@ function GalleryView({ onOpen }: { onOpen: (item: MediaItem, collection: MediaIt
   );
 }
 
-function TimelineView({ onOpen }: { onOpen: (item: MediaItem, collection: MediaItem[]) => void }) {
+function TimelineView({ items, onOpen }: { items: MediaItem[]; onOpen: (item: MediaItem, collection: MediaItem[]) => void }) {
   const timelineRef = useRef<HTMLDivElement>(null);
+  const chapters = useMemo(() => buildChapters(items), [items]);
   const handleWheel = (event: WheelEvent<HTMLDivElement>) => {
     if (!timelineRef.current || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
     const frameStrip = (event.target as HTMLElement).closest<HTMLElement>(".timeline-chapter__frames");
@@ -260,8 +302,9 @@ function TimelineView({ onOpen }: { onOpen: (item: MediaItem, collection: MediaI
   );
 }
 
-function AtlasView({ onOpen }: { onOpen: (item: MediaItem, collection: MediaItem[]) => void }) {
+function AtlasView({ items, onOpen }: { items: MediaItem[]; onOpen: (item: MediaItem, collection: MediaItem[]) => void }) {
   const mapNode = useRef<HTMLDivElement>(null);
+  const places = useMemo(() => buildPlaces(items), [items]);
   const [selectedName, setSelectedName] = useState(places[0]?.name ?? "");
   const [mapError, setMapError] = useState(false);
   const selected = places.find((place) => place.name === selectedName) ?? places[0];
@@ -324,7 +367,7 @@ function AtlasView({ onOpen }: { onOpen: (item: MediaItem, collection: MediaItem
       disposed = true;
       map?.remove();
     };
-  }, []);
+  }, [places]);
 
   return (
     <section className="atlas-content">
@@ -377,19 +420,20 @@ function hexToHue(hex: string) {
   return hue < 0 ? hue + 360 : hue;
 }
 
-function SpectrumView({ onOpen }: { onOpen: (item: MediaItem, collection: MediaItem[]) => void }) {
+function SpectrumView({ items, onOpen }: { items: MediaItem[]; onOpen: (item: MediaItem, collection: MediaItem[]) => void }) {
   const moods = ["全部", "宁静", "城市", "自然", "霓虹", "孤独", "热烈"];
   const [mood, setMood] = useState("全部");
   const [hue, setHue] = useState(205);
   const [colorActive, setColorActive] = useState(false);
-  const filtered = useMemo(() => media.filter((item) => {
+  const photos = useMemo(() => items.filter((item) => item.type === "photo"), [items]);
+  const filtered = useMemo(() => photos.filter((item) => {
     const moodMatch = mood === "全部" || item.moods.includes(mood);
     if (!colorActive) return moodMatch;
     const itemHue = hexToHue(item.palette[1]);
     const distance = Math.min(Math.abs(itemHue - hue), 360 - Math.abs(itemHue - hue));
     return moodMatch && distance < 70;
-  }), [mood, hue, colorActive]);
-  const visible = filtered.length ? filtered : media.filter((item) => mood === "全部" || item.moods.includes(mood));
+  }), [mood, hue, colorActive, photos]);
+  const visible = filtered.length ? filtered : photos.filter((item) => mood === "全部" || item.moods.includes(mood));
 
   return (
     <section className="spectrum-content" style={{ "--spectrum-hue": hue } as React.CSSProperties}>
@@ -434,13 +478,11 @@ function dateHash(value: string) {
   return result;
 }
 
-function PostcardView() {
-  const [index, setIndex] = useState(0);
+function PostcardView({ items }: { items: MediaItem[] }) {
+  const photoMedia = useMemo(() => items.filter((item) => item.type === "photo"), [items]);
+  const [index, setIndex] = useState(() => dateHash(new Date().toLocaleDateString("zh-CN")) % Math.max(1, photoMedia.length));
   const [flipped, setFlipped] = useState(false);
-  useEffect(() => {
-    setIndex(dateHash(new Date().toLocaleDateString("zh-CN")) % photoMedia.length);
-  }, []);
-  const item = photoMedia[index % photoMedia.length];
+  const item = photoMedia[index % Math.max(1, photoMedia.length)] ?? fallbackMedia[0];
 
   const shuffle = () => {
     setFlipped(false);
@@ -484,7 +526,7 @@ function PostcardView() {
   );
 }
 
-function Lightbox({ item, items, onClose, onChange }: { item: MediaItem; items: MediaItem[]; onClose: () => void; onChange: (item: MediaItem) => void }) {
+function Lightbox({ item, items, viewer, databaseAvailable, onClose, onChange, onReact }: { item: MediaItem; items: MediaItem[]; viewer: ArchiveViewer; databaseAvailable: boolean; onClose: () => void; onChange: (item: MediaItem) => void; onReact: (item: MediaItem, patch: { rating?: number | null; favorite?: boolean }) => void }) {
   const touchStart = useRef<number | null>(null);
   const index = items.findIndex((entry) => entry.id === item.id);
   const move = useCallback((direction: number) => {
@@ -518,8 +560,8 @@ function Lightbox({ item, items, onClose, onChange }: { item: MediaItem; items: 
       <button type="button" className="lightbox__close" onClick={onClose} aria-label="关闭作品">CLOSE ×</button>
       <div className="lightbox__stage" onClick={(event) => event.stopPropagation()} onPointerDown={(event) => { touchStart.current = event.clientX; }} onPointerUp={endSwipe}>
         <AnimatePresence mode="wait">
-          <motion.div key={item.id} className="lightbox__visual" initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.01 }}>
-            <img src={item.src} width={item.width} height={item.height} alt={item.title} />
+          <motion.div key={item.id} className="lightbox__visual" initial={{ opacity: 0, scale: 0.94, filter: "blur(8px)" }} animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }} exit={{ opacity: 0, scale: 1.025, filter: "blur(5px)" }} transition={{ type: "spring", stiffness: 170, damping: 22 }}>
+            {item.type === "video" ? <MediaVisual item={item} controls /> : <img src={item.src} width={item.width} height={item.height} alt={item.title} />}
           </motion.div>
         </AnimatePresence>
         <button type="button" className="lightbox__prev" onClick={() => move(-1)} aria-label="上一张">←</button>
@@ -529,6 +571,20 @@ function Lightbox({ item, items, onClose, onChange }: { item: MediaItem; items: 
         <span>{String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span>
         <h2>{item.title}</h2>
         <p>{item.place}<br />{displayDate(item)}</p>
+        <div className="lightbox__reaction">
+          <span>{item.interaction.average ? `${item.interaction.average} / 5` : "尚无评分"} · {item.interaction.ratingCount} 人</span>
+          <div className="star-rating" aria-label="为作品评分">
+            {[1, 2, 3, 4, 5].map((rating) => <button type="button" key={rating} aria-label={`${rating} 星`} className={(item.interaction.viewerRating ?? 0) >= rating ? "is-active" : ""} onClick={() => {
+              if (!viewer.signedIn) window.location.assign(viewer.signInPath);
+              else onReact(item, { rating: item.interaction.viewerRating === rating ? null : rating });
+            }}>★</button>)}
+          </div>
+          <button type="button" className={item.interaction.viewerFavorite ? "favorite-button is-active" : "favorite-button"} onClick={() => {
+            if (!viewer.signedIn) window.location.assign(viewer.signInPath);
+            else onReact(item, { favorite: !item.interaction.viewerFavorite });
+          }}>{item.interaction.viewerFavorite ? "♥ 已收藏" : "♡ 收藏作品"}<small>{item.interaction.favoriteCount}</small></button>
+          {!databaseAvailable && <em>互动存储暂时离线</em>}
+        </div>
         <dl>
           <div><dt>CAMERA</dt><dd>{item.exif.camera}</dd></div>
           <div><dt>LENS</dt><dd>{item.exif.lens}</dd></div>
@@ -542,34 +598,101 @@ function Lightbox({ item, items, onClose, onChange }: { item: MediaItem; items: 
   );
 }
 
-export default function PhotographyExperience() {
+function optimisticInteraction(current: InteractionSummary, patch: { rating?: number | null; favorite?: boolean }): InteractionSummary {
+  let sum = (current.average ?? 0) * current.ratingCount;
+  let ratingCount = current.ratingCount;
+  let viewerRating = current.viewerRating;
+  if (patch.rating !== undefined && patch.rating !== current.viewerRating) {
+    if (current.viewerRating !== null) { sum -= current.viewerRating; ratingCount -= 1; }
+    if (patch.rating !== null) { sum += patch.rating; ratingCount += 1; }
+    viewerRating = patch.rating;
+  }
+  let favoriteCount = current.favoriteCount;
+  let viewerFavorite = current.viewerFavorite;
+  if (patch.favorite !== undefined && patch.favorite !== current.viewerFavorite) {
+    favoriteCount = Math.max(0, favoriteCount + (patch.favorite ? 1 : -1));
+    viewerFavorite = patch.favorite;
+  }
+  return {
+    average: ratingCount ? Number((sum / ratingCount).toFixed(1)) : null,
+    ratingCount,
+    favoriteCount,
+    viewerRating,
+    viewerFavorite,
+  };
+}
+
+export default function PhotographyExperience({ initialArchive }: { initialArchive: ArchivePayload }) {
+  const [archive, setArchive] = useState(initialArchive);
   const [view, setView] = useState<ViewId>("home");
   const [transitioning, setTransitioning] = useState(false);
-  const [transitionLabel, setTransitionLabel] = useState("ENTER ARCHIVE");
+  const [transitionPoint, setTransitionPoint] = useState<TransitionPoint>({ x: 0, y: 0, size: 0 });
+  const [revealingView, setRevealingView] = useState<ViewId | null>(null);
+  const [transitionHeight, setTransitionHeight] = useState(0);
   const [activeMedia, setActiveMedia] = useState<MediaItem | null>(null);
-  const [lightboxItems, setLightboxItems] = useState<MediaItem[]>(media);
+  const [lightboxItems, setLightboxItems] = useState<MediaItem[]>(initialArchive.items.filter((item) => item.status === "published"));
+  const [managerOpen, setManagerOpen] = useState(false);
+  const [notice, setNotice] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
+  const lastPointerRef = useRef({ x: 0, y: 0, at: 0 });
+  const publicItems = useMemo(() => archive.items.filter((item) => item.origin === "bundled" || item.status === "published"), [archive.items]);
+  const activeResolved = activeMedia ? archive.items.find((item) => item.id === activeMedia.id) ?? activeMedia : null;
+  const resolvedLightboxItems = useMemo(() => lightboxItems.map((item) => archive.items.find((entry) => entry.id === item.id) ?? item).filter((item) => item.origin === "bundled" || item.status === "published"), [archive.items, lightboxItems]);
 
   useEffect(() => {
-    setView(viewFromHash());
     const onHash = () => setView(viewFromHash());
+    const initial = window.setTimeout(onHash, 0);
     window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    return () => {
+      window.clearTimeout(initial);
+      window.removeEventListener("hashchange", onHash);
+    };
   }, []);
 
   const navigate = (next: ViewId) => {
     if (next === view || transitioning) return;
-    const label = next === "home" ? "RETURN TO INDEX" : VIEW_LABELS[next].eyebrow;
-    setTransitionLabel(label);
-    setTransitioning(true);
-    window.setTimeout(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setView(next);
       if (next === "home") history.pushState(null, "", window.location.pathname);
       else history.pushState(null, "", `#${next}`);
-      window.scrollTo({ top: 0 });
-    }, 360);
-    window.setTimeout(() => setTransitioning(false), 820);
+      const root = document.documentElement;
+      const previousScrollBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      window.requestAnimationFrame(() => { root.style.scrollBehavior = previousScrollBehavior; });
+      return;
+    }
+    const recentPointer = Date.now() - lastPointerRef.current.at < 1400;
+    const origin = recentPointer
+      ? { x: lastPointerRef.current.x, y: lastPointerRef.current.y }
+      : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+    const farthestX = Math.max(origin.x, window.innerWidth - origin.x);
+    const farthestY = Math.max(origin.y, window.innerHeight - origin.y);
+    setTransitionPoint({
+      ...origin,
+      size: Math.hypot(farthestX, farthestY) * 2.08,
+    });
+    setTransitionHeight(Math.max(document.documentElement.scrollHeight, window.innerHeight));
+    setTransitioning(true);
+    window.setTimeout(() => {
+      setRevealingView(next);
+      setView(next);
+      if (next === "home") history.pushState(null, "", window.location.pathname);
+      else history.pushState(null, "", `#${next}`);
+    }, 180);
+    window.setTimeout(() => {
+      const root = document.documentElement;
+      const previousScrollBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      window.requestAnimationFrame(() => {
+        setRevealingView(null);
+        setTransitioning(false);
+        setTransitionHeight(0);
+        window.requestAnimationFrame(() => { root.style.scrollBehavior = previousScrollBehavior; });
+      });
+    }, 3820);
   };
 
   const openMedia = (item: MediaItem, collection: MediaItem[]) => {
@@ -577,7 +700,42 @@ export default function PhotographyExperience() {
     setActiveMedia(item);
   };
 
+  const refreshArchive = useCallback(async () => {
+    const response = await fetch("/api/archive", { cache: "no-store" });
+    if (!response.ok) throw new Error("无法刷新作品目录");
+    setArchive(await response.json() as ArchivePayload);
+  }, []);
+
+  const reactToMedia = useCallback(async (item: MediaItem, patch: { rating?: number | null; favorite?: boolean }) => {
+    const previous = item.interaction;
+    const optimistic = optimisticInteraction(previous, patch);
+    const update = (interaction: InteractionSummary) => {
+      setArchive((current) => ({ ...current, items: current.items.map((entry) => entry.id === item.id ? { ...entry, interaction } : entry) }));
+      setActiveMedia((current) => current?.id === item.id ? { ...current, interaction } : current);
+    };
+    update(optimistic);
+    try {
+      const response = await fetch("/api/media/" + encodeURIComponent(item.id) + "/reaction", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(patch),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "互动保存失败");
+      update(result.interaction as InteractionSummary);
+    } catch (error) {
+      update(previous);
+      setNotice(error instanceof Error ? error.message : "互动保存失败");
+      window.setTimeout(() => setNotice(""), 2600);
+    }
+  }, []);
+
+  const rememberPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
+    lastPointerRef.current = { x: event.clientX, y: event.clientY, at: Date.now() };
+  };
+
   const moveCursor = (event: ReactPointerEvent<HTMLDivElement>) => {
+    rememberPointer(event);
     if (!cursorRef.current || event.pointerType === "touch") return;
     cursorRef.current.style.transform = `translate3d(${event.clientX - 21}px, ${event.clientY - 21}px, 0)`;
     cursorRef.current.dataset.visible = "true";
@@ -585,25 +743,56 @@ export default function PhotographyExperience() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div ref={rootRef} className="archive" onPointerMove={moveCursor} onPointerLeave={() => { if (cursorRef.current) cursorRef.current.dataset.visible = "false"; }}>
+      <div ref={rootRef} className="archive" onPointerDown={rememberPointer} onPointerMove={moveCursor} onPointerLeave={() => { if (cursorRef.current) cursorRef.current.dataset.visible = "false"; }}>
+        <LiquidAtmosphere />
         <div className="cursor-orbit" ref={cursorRef} aria-hidden="true"><i /></div>
-        <AnimatePresence mode="wait">
-          {view === "home" ? (
-            <Home onNavigate={(next) => navigate(next)} />
-          ) : (
-            <ViewShell view={view} onBack={() => navigate("home")}>
-              {view === "gallery" && <GalleryView onOpen={openMedia} />}
-              {view === "timeline" && <TimelineView onOpen={openMedia} />}
-              {view === "atlas" && <AtlasView onOpen={openMedia} />}
-              {view === "spectrum" && <SpectrumView onOpen={openMedia} />}
-              {view === "postcard" && <PostcardView />}
-            </ViewShell>
-          )}
-        </AnimatePresence>
-        <TransitionCurtain visible={transitioning} label={transitionLabel} />
+        <div
+          className={`archive__surface${transitioning ? " is-transitioning" : ""}`}
+          style={{
+            "--drop-x": transitionPoint.x + "px",
+            "--drop-y": transitionPoint.y + "px",
+            "--reveal-radius": transitionPoint.size / 2 + 2 + "px",
+            "--transition-height": transitionHeight + "px",
+          } as CSSProperties}
+        >
+          <AnimatePresence mode="popLayout">
+            {view === "home" ? (
+              <motion.div
+                key="home"
+                className={`archive__page${revealingView === "home" ? " archive__page--incoming" : ""}`}
+                initial={revealingView === "home" ? { opacity: 1 } : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: transitioning ? { delay: 3.25, duration: 0.12 } : { duration: 0.3 } }}
+              >
+                <Home items={publicItems} onNavigate={(next) => navigate(next)} />
+              </motion.div>
+            ) : (
+              <motion.div
+                key={view}
+                className={`archive__page${revealingView === view ? " archive__page--incoming" : ""}`}
+                initial={revealingView === view ? { opacity: 1 } : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: transitioning ? { delay: 3.25, duration: 0.12 } : { duration: 0.3 } }}
+              >
+                <ViewShell view={view} onBack={() => navigate("home")}>
+                  {view === "gallery" && <GalleryView items={publicItems} viewer={archive.viewer} onOpen={openMedia} />}
+                  {view === "timeline" && <TimelineView items={publicItems} onOpen={openMedia} />}
+                  {view === "atlas" && <AtlasView items={publicItems} onOpen={openMedia} />}
+                  {view === "spectrum" && <SpectrumView items={publicItems} onOpen={openMedia} />}
+                  {view === "postcard" && <PostcardView items={publicItems} />}
+                </ViewShell>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+        <WaterTransition visible={transitioning} point={transitionPoint} />
+        {archive.viewer.isOwner && <button type="button" className="studio-dock" onClick={() => setManagerOpen(true)}><span>＋</span> ADD FRAME</button>}
+        {!archive.databaseAvailable && <div className="database-notice">ARCHIVE READ-ONLY · 数据库暂时离线</div>}
+        {notice && <div className="toast" role="status">{notice}</div>}
         <AnimatePresence>
-          {activeMedia && <Lightbox item={activeMedia} items={lightboxItems} onClose={() => setActiveMedia(null)} onChange={setActiveMedia} />}
+          {activeResolved && <Lightbox item={activeResolved} items={resolvedLightboxItems} viewer={archive.viewer} databaseAvailable={archive.databaseAvailable} onClose={() => setActiveMedia(null)} onChange={setActiveMedia} onReact={reactToMedia} />}
         </AnimatePresence>
+        <ArchiveManager open={managerOpen} items={archive.items} onClose={() => setManagerOpen(false)} onChanged={refreshArchive} />
       </div>
     </MotionConfig>
   );

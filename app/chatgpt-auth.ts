@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { emailIsAllowed, hashEmail } from "./lib/auth-core";
 
 export type ChatGPTUser = {
   displayName: string;
@@ -16,9 +17,24 @@ const SIGN_IN_PATH = "/signin-with-chatgpt";
 const SIGN_OUT_PATH = "/signout-with-chatgpt";
 const CALLBACK_PATH = "/callback";
 
+async function runtimeValue(name: string): Promise<string | undefined> {
+  const nodeValue = process.env[name]?.trim();
+  if (nodeValue) return nodeValue;
+  try {
+    const runtime = await import("cloudflare:workers");
+    const value = (runtime.env as unknown as Record<string, unknown>)[name];
+    return typeof value === "string" && value.trim() ? value.trim() : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
   const requestHeaders = await headers();
-  const email = requestHeaders.get(USER_EMAIL_HEADER);
+  const developmentEmail = (import.meta as ImportMeta & { env?: { DEV?: boolean } }).env?.DEV
+    ? await runtimeValue("LOCAL_AUTH_EMAIL")
+    : undefined;
+  const email = requestHeaders.get(USER_EMAIL_HEADER) ?? developmentEmail;
   if (!email) return null;
 
   const encodedFullName = requestHeaders.get(USER_FULL_NAME_HEADER);
@@ -33,6 +49,15 @@ export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
     email,
     fullName,
   };
+}
+
+export async function getUserKey(user: ChatGPTUser): Promise<string> {
+  return hashEmail(user.email);
+}
+
+export async function isSiteOwner(user: ChatGPTUser | null): Promise<boolean> {
+  if (!user) return false;
+  return emailIsAllowed(user.email, await runtimeValue("SITE_OWNER_EMAILS") ?? "");
 }
 
 export async function requireChatGPTUser(
