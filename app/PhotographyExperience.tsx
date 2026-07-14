@@ -833,9 +833,15 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
         <WaterTransition visible={transitioning} point={transitionPoint} />
         {archive.viewer.isOwner ? (
           <button type="button" className="studio-dock" onClick={() => setManagerOpen(true)}><span>＋</span> ADD FRAME</button>
-        ) : !archive.viewer.signedIn ? (
-          <button type="button" className="studio-dock studio-dock--signin" onClick={() => window.location.assign(archive.viewer.signInPath)}><span>↗</span> OWNER LOGIN</button>
-        ) : null}
+        ) : (
+          <button
+            type="button"
+            className="studio-dock studio-dock--signin"
+            onClick={() => window.location.assign(archive.viewer.signedIn ? archive.viewer.signOutPath : archive.viewer.signInPath)}
+          >
+            <span>↗</span> {archive.viewer.signedIn ? "SWITCH OWNER" : "OWNER LOGIN"}
+          </button>
+        )}
         {!archive.databaseAvailable && <div className="database-notice">ARCHIVE READ-ONLY · 数据库暂时离线</div>}
         {notice && <div className="toast" role="status">{notice}</div>}
         <AnimatePresence>

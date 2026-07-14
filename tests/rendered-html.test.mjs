@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-async function render(path = "/") {
+async function render(path = "/", requestHeaders = {}) {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request(`http://localhost${path}`, { headers: { accept: "text/html" } }),
+    new Request(`http://localhost${path}`, { headers: { accept: "text/html", ...requestHeaders } }),
     { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
     { waitUntil() {}, passThroughOnException() {} },
   );
@@ -27,6 +27,10 @@ test("server-renders the MIZUSAWA / FRAME experience", async () => {
   assert.match(html, /OWNER LOGIN/);
   assert.match(html, /signin-with-chatgpt/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Your site is taking shape/i);
+
+  const signedInNonOwner = await render("/", { "oai-authenticated-user-email": "viewer@example.com" });
+  assert.equal(signedInNonOwner.status, 200);
+  assert.match(await signedInNonOwner.text(), /SWITCH OWNER/);
 });
 
 test("server-renders public work and curated series permalinks", async () => {

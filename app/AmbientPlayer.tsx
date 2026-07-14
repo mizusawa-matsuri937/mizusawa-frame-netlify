@@ -49,10 +49,11 @@ export default function AmbientPlayer() {
     if (!audio) return;
     if (fadeRef.current !== null) cancelAnimationFrame(fadeRef.current);
     const start = audio.volume;
+    const targetVolume = Math.max(0, Math.min(1, target));
     const started = performance.now();
     const frame = (now: number) => {
-      const progress = Math.min(1, (now - started) / duration);
-      audio.volume = start + (target - start) * progress;
+      const progress = Math.max(0, Math.min(1, (now - started) / duration));
+      audio.volume = Math.max(0, Math.min(1, start + (targetVolume - start) * progress));
       if (progress < 1) fadeRef.current = requestAnimationFrame(frame);
       else { fadeRef.current = null; onDone?.(); }
     };
