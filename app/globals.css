@@ -532,6 +532,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 1px solid 
 .studio-dock { position: fixed; z-index: 95; right: 24px; bottom: 22px; display: flex; align-items: center; gap: 12px; border: 1px solid rgba(240,236,228,.5); border-radius: 99px; background: rgba(8,8,8,.72); backdrop-filter: blur(18px); padding: 9px 15px 9px 9px; color: var(--paper); font-family: var(--font-geist-mono); font-size: 8px; letter-spacing: .14em; cursor: pointer; box-shadow: 0 16px 50px rgba(0,0,0,.3); }
 .studio-dock span { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 15px; }
 .studio-dock:hover { border-color: var(--accent); }
+.studio-dock--signin { border-color: rgba(240,236,228,.24); color: rgba(240,236,228,.62); }
+.studio-dock--signin:hover, .studio-dock--signin:focus-visible { border-color: var(--accent); color: var(--accent); }
 .database-notice { position: fixed; z-index: 90; left: 20px; bottom: 18px; padding: 8px 10px; border: 1px solid rgba(213,154,121,.25); background: rgba(20,12,8,.76); color: #d9a181; font-family: var(--font-geist-mono); font-size: 7px; letter-spacing: .12em; backdrop-filter: blur(12px); }
 .toast { position: fixed; z-index: 240; left: 50%; bottom: 30px; transform: translateX(-50%); border: 1px solid var(--line); background: rgba(8,8,8,.92); padding: 11px 16px; font-size: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
 

@@ -24,6 +24,8 @@ test("server-renders the MIZUSAWA / FRAME experience", async () => {
   assert.match(html, /MIZUSAWA/);
   assert.match(html, /YEAR IN FRAMES/);
   assert.match(html, /摄影展厅/);
+  assert.match(html, /OWNER LOGIN/);
+  assert.match(html, /signin-with-chatgpt/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Your site is taking shape/i);
 });
 
