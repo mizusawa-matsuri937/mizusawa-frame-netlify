@@ -30,6 +30,7 @@ export default function AmbientPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const fadeRef = useRef<number | null>(null);
   const resumeAfterVideo = useRef(false);
+  const playingRef = useRef(false);
   const mutedRef = useRef(false);
   const volumeRef = useRef(DEFAULT_VOLUME);
   const preferenceRef = useRef<Preference>({ enabled: true, muted: false, volume: DEFAULT_VOLUME, track: 0 });
@@ -38,6 +39,7 @@ export default function AmbientPlayer() {
   const [muted, setMuted] = useState(false);
   const [volume, setVolume] = useState(DEFAULT_VOLUME);
   const [ready, setReady] = useState(false);
+  const [playbackError, setPlaybackError] = useState(false);
 
   const persist = useCallback((patch: Partial<Preference>) => {
     preferenceRef.current = { ...preferenceRef.current, ...patch };
@@ -64,12 +66,17 @@ export default function AmbientPlayer() {
     const audio = audioRef.current;
     if (!audio || mutedRef.current) return;
     try {
+      if (audio.error) audio.load();
       audio.volume = 0;
       await audio.play();
+      playingRef.current = true;
       setPlaying(true);
+      setPlaybackError(false);
       fadeTo(volumeRef.current);
     } catch {
+      playingRef.current = false;
       setPlaying(false);
+      setPlaybackError(true);
     }
   }, [fadeTo]);
 
@@ -77,6 +84,7 @@ export default function AmbientPlayer() {
     const audio = audioRef.current;
     if (!audio) return;
     fadeTo(0, 300, () => audio.pause());
+    playingRef.current = false;
     setPlaying(false);
     if (remember) persist({ enabled: false });
   }, [fadeTo, persist]);
@@ -92,13 +100,14 @@ export default function AmbientPlayer() {
       setVolume(preference.volume);
       setReady(true);
     }, 0);
-    const begin = () => {
+    const begin = (event: Event) => {
+      if (event.target instanceof Element && event.target.closest(".ambient-player")) return;
       if (preferenceRef.current.enabled && !preferenceRef.current.muted) void start();
       window.removeEventListener("pointerdown", begin);
       window.removeEventListener("keydown", begin);
     };
-    window.addEventListener("pointerdown", begin, { once: true });
-    window.addEventListener("keydown", begin, { once: true });
+    window.addEventListener("pointerdown", begin);
+    window.addEventListener("keydown", begin);
     return () => {
       window.clearTimeout(hydrate);
       window.removeEventListener("pointerdown", begin);
@@ -110,20 +119,20 @@ export default function AmbientPlayer() {
     if (!ready) return;
     persist({ track });
     const audio = audioRef.current;
-    if (audio && playing) {
+    if (audio) {
       audio.load();
-      void start();
+      if (playingRef.current && !mutedRef.current) void start();
     }
-  }, [track, ready, persist, playing, start]);
+  }, [track, ready, persist, start]);
 
   useEffect(() => {
     const onVideoPlay = () => {
       const audio = audioRef.current;
-      resumeAfterVideo.current = Boolean(audio && !audio.paused && playing);
+      resumeAfterVideo.current = Boolean(audio && !audio.paused && playingRef.current);
       if (resumeAfterVideo.current && audio) fadeTo(0, 280, () => audio.pause());
     };
     const onVideoStop = () => {
-      if (!resumeAfterVideo.current || !playing || mutedRef.current) return;
+      if (!resumeAfterVideo.current || !playingRef.current || mutedRef.current) return;
       resumeAfterVideo.current = false;
       void start();
     };
@@ -133,14 +142,14 @@ export default function AmbientPlayer() {
       window.removeEventListener("archive-video-play", onVideoPlay);
       window.removeEventListener("archive-video-stop", onVideoStop);
     };
-  }, [fadeTo, playing, start]);
+  }, [fadeTo, start]);
 
   useEffect(() => () => {
     if (fadeRef.current !== null) cancelAnimationFrame(fadeRef.current);
   }, []);
 
   const toggle = () => {
-    if (playing) pause();
+    if (playingRef.current) pause();
     else {
       persist({ enabled: true, muted: false });
       mutedRef.current = false;
@@ -151,6 +160,7 @@ export default function AmbientPlayer() {
 
   const move = (direction: number) => {
     const next = (track + direction + TRACKS.length) % TRACKS.length;
+    playingRef.current = true;
     setTrack(next);
     persist({ track: next, enabled: true });
     setPlaying(true);
@@ -175,8 +185,10 @@ export default function AmbientPlayer() {
   const current = TRACKS[track];
   return (
     <aside className="ambient-player" aria-label="背景音乐播放器" data-playing={playing}>
-      <audio ref={audioRef} src={current.src} preload="metadata" muted={muted} onEnded={() => move(1)} />
-      <button type="button" className="ambient-player__sound" onClick={toggle} aria-label={playing ? "暂停背景音乐" : "播放背景音乐"}>{playing ? "SOUND ON" : "SOUND OFF"}<i /></button>
+      <audio ref={audioRef} preload="auto" muted={muted} onEnded={() => move(1)} onError={() => setPlaybackError(true)}>
+        <source src={current.src} type="audio/mp4" />
+      </audio>
+      <button type="button" className="ambient-player__sound" onClick={toggle} aria-label={playing ? "暂停背景音乐" : playbackError ? "重试播放背景音乐" : "播放背景音乐"}>{playing ? "SOUND ON" : playbackError ? "SOUND RETRY" : "SOUND OFF"}<i /></button>
       <div className="ambient-player__track" aria-live="polite"><span>{String(track + 1).padStart(2, "0")} / {String(TRACKS.length).padStart(2, "0")}</span><strong>{current.title}</strong><small>{current.artist}</small></div>
       <div className="ambient-player__controls">
         <button type="button" onClick={() => move(-1)} aria-label="上一首">←</button>
