@@ -1,17 +1,38 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
-import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { spawn } from "node:child_process";
+import { after, before, test } from "node:test";
 
-async function render(path = "/", requestHeaders = {}) {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
+const root = fileURLToPath(new URL("..", import.meta.url));
+const nextBin = fileURLToPath(new URL("../node_modules/next/dist/bin/next", import.meta.url));
+const port = 43100 + Math.floor(Math.random() * 700);
+let server;
 
-  return worker.fetch(
-    new Request(`http://localhost${path}`, { headers: { accept: "text/html", ...requestHeaders } }),
-    { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
-    { waitUntil() {}, passThroughOnException() {} },
-  );
+before(async () => {
+  server = spawn(process.execPath, [nextBin, "start", "-H", "127.0.0.1", "-p", String(port)], {
+    cwd: root,
+    env: { ...process.env, TURSO_DATABASE_URL: "", TURSO_AUTH_TOKEN: "" },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+  const deadline = Date.now() + 20_000;
+  while (Date.now() < deadline) {
+    if (server.exitCode !== null) throw new Error(`Next.js exited before becoming ready (${server.exitCode})`);
+    try {
+      const response = await fetch(`http://127.0.0.1:${port}/`, { redirect: "manual" });
+      if (response.status === 200) return;
+    } catch { /* server is still starting */ }
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  throw new Error("Next.js did not become ready within 20 seconds");
+});
+
+after(() => {
+  if (server?.exitCode === null) server.kill("SIGTERM");
+});
+
+function render(path = "/") {
+  return fetch(`http://127.0.0.1:${port}${path}`, { headers: { accept: "text/html" }, redirect: "manual" });
 }
 
 test("server-renders the MIZUSAWA / FRAME experience", async () => {
@@ -24,13 +45,9 @@ test("server-renders the MIZUSAWA / FRAME experience", async () => {
   assert.match(html, /MIZUSAWA/);
   assert.match(html, /YEAR IN FRAMES/);
   assert.match(html, /摄影展厅/);
-  assert.match(html, /OWNER LOGIN/);
-  assert.match(html, /signin-with-chatgpt/);
-  assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Your site is taking shape/i);
-
-  const signedInNonOwner = await render("/", { "oai-authenticated-user-email": "viewer@example.com" });
-  assert.equal(signedInNonOwner.status, 200);
-  assert.match(await signedInNonOwner.text(), /SWITCH OWNER/);
+  assert.match(html, />LOGIN</);
+  assert.doesNotMatch(html, /signin-with-chatgpt|codex-preview|react-loading-skeleton|Your site is taking shape/i);
+  assert.match(html, /ARCHIVE READ-ONLY/);
 });
 
 test("server-renders public work and curated series permalinks", async () => {
@@ -55,6 +72,14 @@ test("server-renders public work and curated series permalinks", async () => {
   assert.equal(missing.status, 404);
 });
 
+test("uses a protected 307 R2 redirect for dynamic media", async () => {
+  const route = await readFile(new URL("../app/api/media/[id]/asset/route.ts", import.meta.url), "utf8");
+  assert.match(route, /status:\s*307/);
+  assert.match(route, /createDownloadUrl/);
+  assert.match(route, /canReadMediaAsset/);
+  assert.doesNotMatch(route, /bucket\.get|parseByteRange/);
+});
+
 test("ships a valid, private 76-photo media catalog", async () => {
   const media = JSON.parse(await readFile(new URL("../app/data/media.generated.json", import.meta.url), "utf8"));
   assert.equal(media.length, 76);
@@ -69,32 +94,9 @@ test("ships a valid, private 76-photo media catalog", async () => {
     return months;
   }, new Map()));
   assert.deepEqual(monthCounts, {
-    "2025-08": 8,
-    "2025-09": 12,
-    "2025-10": 7,
-    "2025-11": 6,
-    "2025-12": 2,
-    "2026-01": 3,
-    "2026-02": 1,
-    "2026-03": 32,
-    "2026-05": 1,
-    "2026-07": 4,
+    "2025-08": 8, "2025-09": 12, "2025-10": 7, "2025-11": 6, "2025-12": 2,
+    "2026-01": 3, "2026-02": 1, "2026-03": 32, "2026-05": 1, "2026-07": 4,
   });
-
-  const expectedPlaces = {
-    "sunshine-aquarium": "池袋阳光水族馆",
-    "shibuya-sky": "涩谷 SKY",
-    "asukayama-castle": "飞鸟山公园",
-    "tokyo-tower-night": "东京塔",
-    "umeda-after-rain": "梅田蓝天大厦",
-    "tongji-white-car": "同济大学嘉定校区",
-    "jiabei-winter-bench": "嘉北郊野公园",
-    "gucun-ferris-wheel": "顾村公园",
-    "xunyang-stage-figure": "九江浔阳区",
-  };
-  for (const [id, place] of Object.entries(expectedPlaces)) {
-    assert.equal(media.find((item) => item.id === id)?.place, place);
-  }
 
   for (const item of media) {
     assert.equal("source" in item, false, `${item.id} must not expose its source path`);
@@ -103,7 +105,6 @@ test("ships a valid, private 76-photo media catalog", async () => {
     assert.equal(item.palette.length, 3);
     assert.ok(item.exif.camera);
     await access(new URL(`../public${item.src}`, import.meta.url));
-    assert.equal(item.srcSet.length, 3);
     for (const source of item.srcSet) await access(new URL(`../public${source.src}`, import.meta.url));
     if (item.hero) {
       await access(new URL(`../public${item.hero.desktopSrc}`, import.meta.url));

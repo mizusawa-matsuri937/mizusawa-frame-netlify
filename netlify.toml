@@ -1,0 +1,29 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22.13.0"
+
+[functions]
+  node_bundler = "esbuild"
+
+[context.production.environment]
+  MEDIA_PREFIX = "production"
+
+[context.deploy-preview.environment]
+  MEDIA_PREFIX = "preview"
+
+[context.branch-deploy.environment]
+  MEDIA_PREFIX = "branch"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,116 +1,73 @@
-# MIZUSAWA / FRAME
+# MIZUSAWA / FRAME — Netlify edition
 
-A cinematic personal photography archive spanning 2025–2026. This repository
-is the public, Netlify-focused continuation of the original private project.
+A public photography archive built with the Next.js App Router and deployed on Netlify. The repository contains 76 bundled photographs, 10 curated series, two ambient audio tracks, responsive motion, share metadata, account-based favorites and ratings, and an owner-only studio for dynamic uploads.
 
 ## Media rights
 
-The photographs, audio, visual identity, and written archive content remain
-the property of their respective rights holders. Public access to this source
-repository does not grant permission to copy, redistribute, remix, train on,
-or commercially reuse those media assets.
+The photographs, video stills, audio, titles, captions, and other creative media in `public/` remain the property of their respective owner. Publishing this source repository does **not** grant permission to copy, redistribute, train on, remix, or commercially reuse those media files. Source-code licensing, if added separately, does not override these media rights.
 
-## Source media preparation
+## Runtime architecture
 
-The optional media preparation script reads original photographs from a local
-directory supplied at runtime. Set `MEDIA_SOURCE_ROOT` in your local environment
-before running `npm run media:prepare`; never commit an absolute local path.
+- **Hosting:** Netlify runs the standard `next build` output through its OpenNext adapter, including SSR, App Router API routes, metadata, and image-compatible infrastructure.
+- **Authentication:** `@netlify/identity` provides email signup, confirmation, login, logout, and password recovery. Anonymous visitors can browse; signed-in visitors can favorite and rate; owner operations require an email present in `SITE_OWNER_EMAILS`.
+- **Database:** Turso/libSQL stores media records, series, reactions, and upload sessions. Drizzle defines and migrates the SQLite-compatible schema in `db/` and `drizzle/`.
+- **Dynamic media:** A private Cloudflare R2 bucket stores owner uploads. The browser uploads directly with 15-minute signed PUT URLs. The server validates object type and byte size before creating a draft. Reads pass through an authorization check and return a five-minute signed GET redirect, so R2 handles video range requests.
+- **Bundled archive:** Existing photographs and audio remain versioned in `public/`. `scripts/prepare-media.mjs` reads an optional local source folder only from `MEDIA_SOURCE_ROOT`; no machine-specific source path is stored in Git.
 
-## Current runtime
+## Environment variables
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+Copy `.env.example` to `.env.local` for local development and provide real values outside Git. Never commit credentials.
 
-## Prerequisites
+| Variable | Purpose |
+| --- | --- |
+| `SITE_OWNER_EMAILS` | Comma-separated owner allowlist; production should contain exactly one address |
+| `TURSO_DATABASE_URL` | libSQL database URL |
+| `TURSO_AUTH_TOKEN` | Turso token for that database |
+| `R2_ACCOUNT_ID` | Cloudflare account ID |
+| `R2_ACCESS_KEY_ID` | R2 S3 API access key |
+| `R2_SECRET_ACCESS_KEY` | R2 S3 API secret |
+| `R2_BUCKET_NAME` | Private R2 bucket name |
+| `MEDIA_PREFIX` | Object namespace; Netlify sets different production, preview, and branch prefixes |
+| `LOCAL_AUTH_EMAIL` | Optional owner simulation in `next dev`; ignored by production builds |
+| `MEDIA_SOURCE_ROOT` | Optional local source directory used only by media preparation scripts |
 
-- Node.js `>=22.13.0`
+Production and Deploy Preview must use separate Turso databases. Netlify environment-variable contexts are the source of truth for all credentials and owner configuration; neither GitHub repository should contain them.
 
-## Quick Start
+## Local development
+
+Requires Node.js 22.13 or newer.
 
 ```bash
 npm install
-npm run dev
+npx netlify dev
+```
+
+`netlify dev` is preferred when testing Identity. `npm run dev` is sufficient for anonymous UI work. Useful checks:
+
+```bash
+npm run lint
 npm run build
+npm test
+npm run db:generate
+npm run db:migrate
 ```
 
-This starter does not use `wrangler.jsonc`.
+Without Turso or R2 variables, the site intentionally falls back to a read-only bundled archive.
 
-## Included Shape
+## Upload lifecycle
 
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
+1. `POST /api/media` validates metadata and file descriptors, creates a short-lived upload session, and returns signed R2 PUT targets.
+2. The browser uploads the original plus 640 px, 1280 px, and blur WebP derivatives directly to R2. Photos are limited to 25 MB and videos to 90 MB.
+3. `POST /api/media/:id/complete` verifies every R2 object's type and exact size, then atomically stores a draft and completes the session.
+4. `DELETE /api/media/:id/upload` cancels a pending upload. A scheduled Netlify Function removes expired or cancelled session objects hourly.
+5. `GET /api/media/:id/asset` returns `404` for unauthorized drafts or a `307` signed R2 redirect for permitted media.
 
-## Workspace Auth Headers
+All write routes require a same-origin request and a current Identity user. Series and media administration additionally require the configured owner email.
 
-OpenAI workspace sites can read the current user's email from
-`oai-authenticated-user-email`.
+## R2 CORS
 
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
+Apply `docs/r2-cors.example.json` to the private bucket after replacing the site name if a fallback Netlify subdomain is used. Cloudflare matches origins exactly, so add each Draft Deploy or Deploy Preview origin explicitly rather than using a partial wildcard. Keep the list limited to local Netlify development, the active preview, and the production site. Only `PUT`, `GET`, and `HEAD` are required.
 
-Treat the full name as optional and fall back to email when it is absent:
+## Deployment
 
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
-```
-
-## Optional Dispatch-Owned ChatGPT Sign-In
-
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
-
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
-
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
-
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
-
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
-
-## Useful Commands
-
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
-
-## Learn More
-
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+The repository's `main` branch is the production source. `netlify.toml` uses the normal Next.js build and separates media prefixes by deploy context. The first release should be a Draft Deploy; connect GitHub and enable production auto-publishing only after anonymous browsing, account flows, owner administration, uploads, draft isolation, publishing, deletion, ratings, and video seeking have been verified.

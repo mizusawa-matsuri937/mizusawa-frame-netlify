@@ -34,6 +34,12 @@ type ProcessedMedia = {
   exif: Record<string, string>;
 };
 
+type UploadTarget = {
+  url: string;
+  method: "PUT";
+  headers: Record<string, string>;
+};
+
 const initialForm = (album = "霓虹以东"): FormState => ({
   title: "",
   date: new Date().toISOString().slice(0, 10),
@@ -427,17 +433,44 @@ export default function ArchiveManager({ open, items, series, onClose, onChanged
         if (!file) throw new Error("请先选择照片或视频");
         setProgress("正在生成响应式预览…");
         const assets = await derivedAssets(file, type, coverTime, frame);
-        setProgress("正在保存作品草稿…");
-        const data = new FormData();
-        data.set("metadata", JSON.stringify(metadata(assets)));
-        data.set("original", file, file.name);
-        data.set("preview640", new File([assets.preview640], "preview-640.webp", { type: "image/webp" }));
-        data.set("preview1280", new File([assets.preview1280], "preview-1280.webp", { type: "image/webp" }));
-        data.set("blur", new File([assets.blur], "blur.webp", { type: "image/webp" }));
-        const response = await fetch("/api/media", { method: "POST", body: data });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error || "上传失败");
-        setCreatedId(result.id);
+        const uploadFiles = {
+          original: file,
+          preview640: new File([assets.preview640], "preview-640.webp", { type: "image/webp" }),
+          preview1280: new File([assets.preview1280], "preview-1280.webp", { type: "image/webp" }),
+          blur: new File([assets.blur], "blur.webp", { type: "image/webp" }),
+        };
+        setProgress("正在创建安全上传会话…");
+        const response = await fetch("/api/media", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            metadata: metadata(assets),
+            files: Object.fromEntries(Object.entries(uploadFiles).map(([kind, upload]) => [kind, {
+              type: upload.type,
+              size: upload.size,
+              name: upload.name,
+            }])),
+          }),
+        });
+        const session = await response.json() as { id?: string; error?: string; uploads?: Record<string, UploadTarget> };
+        if (!response.ok || !session.id || !session.uploads) throw new Error(session.error || "无法创建上传会话");
+        try {
+          const entries = Object.entries(uploadFiles) as Array<[keyof typeof uploadFiles, File]>;
+          for (const [index, [kind, upload]] of entries.entries()) {
+            setProgress(`正在直传媒体 ${index + 1} / ${entries.length}…`);
+            const target = session.uploads[kind];
+            const uploaded = await fetch(target.url, { method: target.method, headers: target.headers, body: upload });
+            if (!uploaded.ok) throw new Error(`媒体直传失败（${uploaded.status}）`);
+          }
+          setProgress("正在校验并保存草稿…");
+          const completed = await fetch(`/api/media/${session.id}/complete`, { method: "POST" });
+          const result = await completed.json();
+          if (!completed.ok) throw new Error(result.error || "上传校验失败");
+        } catch (caught) {
+          await fetch(`/api/media/${session.id}/upload`, { method: "DELETE" }).catch(() => undefined);
+          throw caught;
+        }
+        setCreatedId(session.id);
         await onChanged();
         setProgress("草稿已保存，请确认预览后发布");
       }

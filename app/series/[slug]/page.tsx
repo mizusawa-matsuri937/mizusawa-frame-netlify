@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 type PageProps = { params: Promise<{ slug: string }> };
 
 async function publishedSeries(slug: string) {
-  const archive = await loadArchive(`/series/${encodeURIComponent(slug)}`);
+  const archive = await loadArchive();
   const series = archive.series.find((entry) => entry.slug === slug && entry.status === "published" && entry.mediaCount > 0);
   return { archive, series };
 }

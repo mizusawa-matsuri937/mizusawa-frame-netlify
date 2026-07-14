@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Lightbox } from "./PhotographyExperience";
+import IdentityDialog from "./IdentityDialog";
 import type { ArchivePayload, InteractionSummary, MediaItem } from "./data/media";
 import { optimisticInteraction } from "./lib/reactions";
 
@@ -9,6 +10,7 @@ export default function WorkDetail({ initialArchive, initialId }: { initialArchi
   const [archive, setArchive] = useState(initialArchive);
   const [activeId, setActiveId] = useState(initialId);
   const [notice, setNotice] = useState("");
+  const [identityOpen, setIdentityOpen] = useState(false);
   const items = useMemo(() => archive.items.filter((item) => item.origin === "bundled" || item.status === "published"), [archive.items]);
   const item = items.find((entry) => entry.id === activeId) ?? items[0];
 
@@ -65,7 +67,9 @@ export default function WorkDetail({ initialArchive, initialId }: { initialArchi
         onClose={() => window.location.assign("/#gallery")}
         onChange={change}
         onReact={reactToMedia}
+        onLogin={() => setIdentityOpen(true)}
       />
+      <IdentityDialog open={identityOpen} viewer={archive.viewer} onClose={() => setIdentityOpen(false)} />
       {notice && <div className="toast" role="status">{notice}</div>}
     </div>
   );
