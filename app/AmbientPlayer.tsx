@@ -30,6 +30,8 @@ export default function AmbientPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const fadeRef = useRef<number | null>(null);
   const resumeAfterVideo = useRef(false);
+  const loadedTrackRef = useRef(0);
+  const playAttemptRef = useRef(0);
   const playingRef = useRef(false);
   const mutedRef = useRef(false);
   const volumeRef = useRef(DEFAULT_VOLUME);
@@ -65,15 +67,18 @@ export default function AmbientPlayer() {
   const start = useCallback(async () => {
     const audio = audioRef.current;
     if (!audio || mutedRef.current) return;
+    const attempt = ++playAttemptRef.current;
+    playingRef.current = true;
     try {
       if (audio.error) audio.load();
       audio.volume = 0;
       await audio.play();
-      playingRef.current = true;
+      if (attempt !== playAttemptRef.current) return;
       setPlaying(true);
       setPlaybackError(false);
       fadeTo(volumeRef.current);
     } catch {
+      if (attempt !== playAttemptRef.current) return;
       playingRef.current = false;
       setPlaying(false);
       setPlaybackError(true);
@@ -83,6 +88,7 @@ export default function AmbientPlayer() {
   const pause = useCallback((remember = true) => {
     const audio = audioRef.current;
     if (!audio) return;
+    playAttemptRef.current += 1;
     fadeTo(0, 300, () => audio.pause());
     playingRef.current = false;
     setPlaying(false);
@@ -118,6 +124,8 @@ export default function AmbientPlayer() {
   useEffect(() => {
     if (!ready) return;
     persist({ track });
+    if (loadedTrackRef.current === track) return;
+    loadedTrackRef.current = track;
     const audio = audioRef.current;
     if (audio) {
       audio.load();
