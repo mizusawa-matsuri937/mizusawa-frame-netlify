@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import type { MediaItem } from "./data/media";
+import type { MediaItem, SeriesItem } from "./data/media";
 import { CATEGORIES, MOODS, PHOTO_MAX_BYTES, PHOTO_TYPES, VIDEO_MAX_BYTES, VIDEO_TYPES } from "./lib/media-validation";
 
 type Props = {
   open: boolean;
   items: MediaItem[];
+  series: SeriesItem[];
   onClose: () => void;
   onChanged: () => Promise<void>;
 };
@@ -33,10 +34,10 @@ type ProcessedMedia = {
   exif: Record<string, string>;
 };
 
-const initialForm = (): FormState => ({
+const initialForm = (album = "霓虹以东"): FormState => ({
   title: "",
   date: new Date().toISOString().slice(0, 10),
-  album: "新作",
+  album,
   place: "",
   longitude: "121.4737",
   latitude: "31.2304",
@@ -296,10 +297,28 @@ function toggle(values: string[], value: string) {
   return values.includes(value) ? values.filter((item) => item !== value) : [...values, value];
 }
 
-export default function ArchiveManager({ open, items, onClose, onChanged }: Props) {
+type SeriesFormState = {
+  title: string;
+  slug: string;
+  description: string;
+  coverMediaId: string;
+  sortOrder: string;
+  status: "draft" | "published";
+};
+
+const emptySeriesForm = (order: number): SeriesFormState => ({
+  title: "",
+  slug: `new-series-${order}`,
+  description: "",
+  coverMediaId: "",
+  sortOrder: String(order * 10),
+  status: "draft",
+});
+
+export default function ArchiveManager({ open, items, series, onClose, onChanged }: Props) {
   const uploaded = useMemo(() => items.filter((item) => item.origin === "upload"), [items]);
-  const [tab, setTab] = useState<"add" | "manage">("add");
-  const [form, setForm] = useState<FormState>(initialForm);
+  const [tab, setTab] = useState<"add" | "manage" | "series">("add");
+  const [form, setForm] = useState<FormState>(() => initialForm(series[0]?.albumKey));
   const [file, setFile] = useState<File | null>(null);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
   const [frame, setFrame] = useState<Blob | null>(null);
@@ -312,6 +331,8 @@ export default function ArchiveManager({ open, items, onClose, onChanged }: Prop
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState("");
   const [error, setError] = useState("");
+  const [editingSeries, setEditingSeries] = useState<SeriesItem | null>(null);
+  const [seriesForm, setSeriesForm] = useState<SeriesFormState>(() => emptySeriesForm(series.length + 1));
 
   const type = file?.type.startsWith("video/") ? "video" : "photo";
 
@@ -325,7 +346,7 @@ export default function ArchiveManager({ open, items, onClose, onChanged }: Prop
   const reset = () => {
     if (fileUrl) URL.revokeObjectURL(fileUrl);
     if (frameUrl) URL.revokeObjectURL(frameUrl);
-    setForm(initialForm()); setFile(null); setFileUrl(null); setFrame(null); setFrameUrl(null);
+    setForm(initialForm(series[0]?.albumKey)); setFile(null); setFileUrl(null); setFrame(null); setFrameUrl(null);
     setVideoDuration(0); setCoverTime(0.25); setEditing(null); setCreatedId(null); setMapPickerOpen(false); setError(""); setProgress("");
   };
 
@@ -467,6 +488,44 @@ export default function ArchiveManager({ open, items, onClose, onChanged }: Prop
     finally { setBusy(false); }
   };
 
+  const startSeries = (entry?: SeriesItem) => {
+    setEditingSeries(entry ?? null);
+    setSeriesForm(entry ? {
+      title: entry.title,
+      slug: entry.slug,
+      description: entry.description,
+      coverMediaId: entry.coverMediaId ?? "",
+      sortOrder: String(entry.sortOrder),
+      status: entry.status,
+    } : emptySeriesForm(series.length + 1));
+    setError(""); setProgress("");
+  };
+
+  const saveSeries = async (event: FormEvent) => {
+    event.preventDefault();
+    setBusy(true); setError(""); setProgress("正在保存系列…");
+    try {
+      const response = await fetch(editingSeries ? `/api/series/${editingSeries.id}` : "/api/series", {
+        method: editingSeries ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...seriesForm,
+          coverMediaId: seriesForm.coverMediaId || null,
+          sortOrder: Number(seriesForm.sortOrder),
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "系列保存失败");
+      await onChanged();
+      startSeries();
+      setProgress("系列已保存");
+      window.setTimeout(() => setProgress(""), 1800);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "系列保存失败");
+      setProgress("");
+    } finally { setBusy(false); }
+  };
+
   return (
     <div className="manager" role="dialog" aria-modal="true" aria-label="作品管理">
       <button className="manager__backdrop" type="button" onClick={() => { setMapPickerOpen(false); onClose(); }} aria-label="关闭作品管理" />
@@ -478,6 +537,7 @@ export default function ArchiveManager({ open, items, onClose, onChanged }: Prop
         <nav className="manager__tabs" aria-label="作品管理方式">
           <button type="button" className={tab === "add" ? "is-active" : ""} onClick={() => { setTab("add"); if (!editing) reset(); }}>{editing ? "编辑作品" : "添加作品"}</button>
           <button type="button" className={tab === "manage" ? "is-active" : ""} onClick={() => { setTab("manage"); setEditing(null); }}>管理新作 <sup>{uploaded.length}</sup></button>
+          <button type="button" className={tab === "series" ? "is-active" : ""} onClick={() => { setTab("series"); setEditing(null); startSeries(); }}>作品系列 <sup>{series.length}</sup></button>
         </nav>
 
         {tab === "add" ? (
@@ -497,7 +557,7 @@ export default function ArchiveManager({ open, items, onClose, onChanged }: Prop
             </div>
             <div className="manager-form__fields">
               <label>作品标题<input required maxLength={80} value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} placeholder="为这一帧命名" /></label>
-              <div className="field-pair"><label>拍摄日期<input required type="date" value={form.date} onChange={(event) => setForm({ ...form, date: event.target.value })} /></label><label>相册<input required maxLength={60} value={form.album} onChange={(event) => setForm({ ...form, album: event.target.value })} /></label></div>
+              <div className="field-pair"><label>拍摄日期<input required type="date" value={form.date} onChange={(event) => setForm({ ...form, date: event.target.value })} /></label><label>作品系列<select required value={form.album} onChange={(event) => setForm({ ...form, album: event.target.value })}>{!series.some((entry) => entry.albumKey === form.album) && <option value={form.album}>{form.album}</option>}{series.map((entry) => <option key={entry.id} value={entry.albumKey}>{entry.title}{entry.status === "draft" ? "（未公开）" : ""}</option>)}</select></label></div>
               <label>地点<input required maxLength={60} value={form.place} onChange={(event) => setForm({ ...form, place: event.target.value })} placeholder="例如：济州岛" /></label>
               <div className="location-coordinate">
                 <div className="location-coordinate__head">
@@ -523,7 +583,7 @@ export default function ArchiveManager({ open, items, onClose, onChanged }: Prop
               </div>
             </div>
           </form>
-        ) : (
+        ) : tab === "manage" ? (
           <div className="manager-list">
             {!uploaded.length && <p>还没有新上传的作品。</p>}
             {uploaded.map((item) => (
@@ -534,6 +594,28 @@ export default function ArchiveManager({ open, items, onClose, onChanged }: Prop
               </article>
             ))}
             {error && <p className="manager-error" role="alert">{error}</p>}
+          </div>
+        ) : (
+          <div className="series-manager">
+            <form className="series-editor" onSubmit={saveSeries}>
+              <div className="series-editor__heading"><div><span>{editingSeries ? "EDIT SERIES" : "NEW SERIES"}</span><h3>{editingSeries ? editingSeries.title : "创建作品系列"}</h3></div>{editingSeries && <button type="button" onClick={() => startSeries()}>新建系列 ＋</button>}</div>
+              <div className="field-pair">
+                <label>系列标题<input required maxLength={80} value={seriesForm.title} onChange={(event) => setSeriesForm({ ...seriesForm, title: event.target.value })} /></label>
+                <label>公开链接<input required disabled={editingSeries?.status === "published"} value={seriesForm.slug} onChange={(event) => setSeriesForm({ ...seriesForm, slug: event.target.value.toLowerCase() })} pattern="[a-z][a-z0-9]*(?:-[a-z0-9]+)*" /></label>
+              </div>
+              <label>系列简介<textarea required maxLength={360} rows={4} value={seriesForm.description} onChange={(event) => setSeriesForm({ ...seriesForm, description: event.target.value })} /></label>
+              <div className="field-pair">
+                <label>封面作品<select value={seriesForm.coverMediaId} onChange={(event) => setSeriesForm({ ...seriesForm, coverMediaId: event.target.value })}><option value="">自动选择第一张</option>{items.filter((item) => item.origin === "bundled" || item.status === "published").map((item) => <option key={item.id} value={item.id}>{item.title} · {item.place}</option>)}</select></label>
+                <label>排序<input required type="number" min="0" max="9999" value={seriesForm.sortOrder} onChange={(event) => setSeriesForm({ ...seriesForm, sortOrder: event.target.value })} /></label>
+              </div>
+              <label>公开状态<select value={seriesForm.status} onChange={(event) => setSeriesForm({ ...seriesForm, status: event.target.value as "draft" | "published" })}><option value="draft">暂不公开</option><option value="published">公开系列</option></select></label>
+              {error && <p className="manager-error" role="alert">{error}</p>}
+              {progress && <p className="manager-progress" role="status">{progress}</p>}
+              <div className="manager-actions"><button type="submit" disabled={busy}>{editingSeries ? "保存系列" : "创建系列"} ↗</button>{editingSeries?.status === "published" && <a href={`/series/${editingSeries.slug}`} target="_blank" rel="noreferrer">查看公开页面 ↗</a>}</div>
+            </form>
+            <div className="series-manager__list">
+              {series.map((entry) => <button type="button" key={entry.id} className={editingSeries?.id === entry.id ? "is-active" : ""} onClick={() => startSeries(entry)}><span>{String(entry.sortOrder).padStart(3, "0")} · {entry.status.toUpperCase()}</span><strong>{entry.title}</strong><small>{entry.mediaCount} FRAMES · /{entry.slug}</small></button>)}
+            </div>
           </div>
         )}
       </section>

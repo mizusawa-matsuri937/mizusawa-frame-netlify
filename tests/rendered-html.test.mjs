@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-async function render() {
+async function render(path = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request("http://localhost/", { headers: { accept: "text/html" } }),
+    new Request(`http://localhost${path}`, { headers: { accept: "text/html" } }),
     { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
     { waitUntil() {}, passThroughOnException() {} },
   );
@@ -25,6 +25,28 @@ test("server-renders the MIZUSAWA / FRAME experience", async () => {
   assert.match(html, /YEAR IN FRAMES/);
   assert.match(html, /摄影展厅/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Your site is taking shape/i);
+});
+
+test("server-renders public work and curated series permalinks", async () => {
+  const work = await render("/work/jeju-copper-sea");
+  assert.equal(work.status, 200);
+  const workHtml = await work.text();
+  assert.match(workHtml, /暮色把海面染成铜色/);
+  assert.match(workHtml, /SHARE/);
+  assert.match(workHtml, /og:image/);
+
+  const index = await render("/series");
+  assert.equal(index.status, 200);
+  assert.match(await index.text(), /作品系列/);
+
+  const series = await render("/series/jeju-island");
+  assert.equal(series.status, 200);
+  const seriesHtml = await series.text();
+  assert.match(seriesHtml, /济州岛/);
+  assert.match(seriesHtml, /三天的海岸记录/);
+
+  const missing = await render("/work/not-a-real-frame");
+  assert.equal(missing.status, 404);
 });
 
 test("ships a valid, private 76-photo media catalog", async () => {
@@ -82,4 +104,9 @@ test("ships a valid, private 76-photo media catalog", async () => {
       await access(new URL(`../public${item.hero.mobileSrc}`, import.meta.url));
     }
   }
+});
+
+test("ships two public audio-only BGM assets", async () => {
+  await access(new URL("../public/audio/senjougahara-tore.m4a", import.meta.url));
+  await access(new URL("../public/audio/bokutachi-no-tatakai.m4a", import.meta.url));
 });

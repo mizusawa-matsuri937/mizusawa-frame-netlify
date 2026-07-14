@@ -2,6 +2,7 @@ import { chatGPTSignInPath, chatGPTSignOutPath, getChatGPTUser, getUserKey, isSi
 import { media as bundledMedia, type ArchivePayload, type InteractionSummary, type MediaItem } from "../data/media";
 import { ensureDatabaseSchema, getD1Optional } from "../../db";
 import { archiveAssetsQuery } from "./media-access";
+import { ensureSeriesCatalog, fallbackSeries, loadSeriesRows, materializeSeries } from "./series-server";
 
 export type MediaAssetRow = {
   id: string;
@@ -116,7 +117,7 @@ function uploadedMedia(row: MediaAssetRow, interaction: InteractionSummary, edit
   };
 }
 
-export async function loadArchive(): Promise<ArchivePayload> {
+export async function loadArchive(returnTo = "/"): Promise<ArchivePayload> {
   const user = await getChatGPTUser();
   const owner = await isSiteOwner(user);
   const viewerKey = user ? await getUserKey(user) : null;
@@ -124,11 +125,11 @@ export async function loadArchive(): Promise<ArchivePayload> {
     signedIn: Boolean(user),
     isOwner: owner,
     displayName: user?.displayName ?? null,
-    signInPath: chatGPTSignInPath("/"),
-    signOutPath: chatGPTSignOutPath("/"),
+    signInPath: chatGPTSignInPath(returnTo),
+    signOutPath: chatGPTSignOutPath(returnTo),
   };
   const d1 = await getD1Optional();
-  if (!d1) return { items: bundledMedia, viewer, databaseAvailable: false };
+  if (!d1) return { items: bundledMedia, series: fallbackSeries(bundledMedia), viewer, databaseAvailable: false };
 
   try {
     await ensureDatabaseSchema(d1);
@@ -161,10 +162,13 @@ export async function loadArchive(): Promise<ArchivePayload> {
 
     const base = bundledMedia.map((item) => ({ ...item, interaction: interactionFor(item.id) }));
     const uploaded = (assets.results ?? []).map((row: MediaAssetRow) => uploadedMedia(row, interactionFor(row.id), owner));
-    return { items: [...base, ...uploaded], viewer, databaseAvailable: true };
+    const items = [...base, ...uploaded];
+    await ensureSeriesCatalog(d1, items.map((item) => item.album));
+    const series = materializeSeries(await loadSeriesRows(d1, owner), items, owner);
+    return { items, series, viewer, databaseAvailable: true };
   } catch (error) {
     console.error("Archive database unavailable", error);
-    return { items: bundledMedia, viewer, databaseAvailable: false };
+    return { items: bundledMedia, series: fallbackSeries(bundledMedia), viewer, databaseAvailable: false };
   }
 }
 
@@ -188,4 +192,10 @@ export async function getInteractionSummary(d1: D1Database, mediaId: string, use
 
 export function isBundledMedia(id: string): boolean {
   return bundledMedia.some((item) => item.id === id);
+}
+
+export async function isPublishedMedia(d1: D1Database, id: string): Promise<boolean> {
+  if (isBundledMedia(id)) return true;
+  const published = await d1.prepare("SELECT id FROM media_assets WHERE id = ? AND status = 'published'").bind(id).first();
+  return Boolean(published);
 }

@@ -1,6 +1,6 @@
 import { getChatGPTUser, getUserKey } from "../../../../chatgpt-auth";
 import { ensureDatabaseSchema, getD1 } from "../../../../../db";
-import { getInteractionSummary, isBundledMedia } from "../../../../lib/archive-server";
+import { getInteractionSummary, isPublishedMedia } from "../../../../lib/archive-server";
 import { normalizeReactionInput } from "../../../../lib/media-validation";
 
 export const dynamic = "force-dynamic";
@@ -14,10 +14,7 @@ export async function PUT(request: Request, context: RouteContext) {
     const { id } = await context.params;
     const d1 = await getD1();
     await ensureDatabaseSchema(d1);
-    if (!isBundledMedia(id)) {
-      const published = await d1.prepare("SELECT id FROM media_assets WHERE id = ? AND status = 'published'").bind(id).first();
-      if (!published) return Response.json({ error: "作品不存在或尚未发布" }, { status: 404 });
-    }
+    if (!(await isPublishedMedia(d1, id))) return Response.json({ error: "作品不存在或尚未发布" }, { status: 404 });
     const userKey = await getUserKey(user);
     const current = await d1.prepare(
       "SELECT rating, favorite FROM media_reactions WHERE media_id = ? AND user_key = ?",

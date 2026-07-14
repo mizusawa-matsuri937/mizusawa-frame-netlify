@@ -4,6 +4,9 @@ import test from "node:test";
 import { emailIsAllowed, hashEmail } from "../app/lib/auth-core.ts";
 import { archiveAssetsQuery, canReadMediaAsset } from "../app/lib/media-access.ts";
 import { deleteMediaObjects, mediaObjectKeys, rollbackUploadedObjects } from "../app/lib/media-storage.ts";
+import { optimisticInteraction } from "../app/lib/reactions.ts";
+import { materializeSeries } from "../app/lib/series-server.ts";
+import { validateSeriesInput } from "../app/lib/series-validation.ts";
 import {
   normalizeReactionInput,
   parseByteRange,
@@ -45,6 +48,44 @@ test("normalizes one reaction per viewer and enforces five-star bounds", () => {
   assert.throws(() => normalizeReactionInput({ rating: 0 }), /1—5/);
   assert.throws(() => normalizeReactionInput({ rating: 6 }), /1—5/);
   assert.throws(() => normalizeReactionInput({ rating: 3.5 }), /整数/);
+});
+
+test("calculates optimistic rating and favorite aggregates without double counting", () => {
+  const current = { average: 4, ratingCount: 2, favoriteCount: 3, viewerRating: 3, viewerFavorite: false };
+  assert.deepEqual(optimisticInteraction(current, { rating: 5 }), {
+    average: 5,
+    ratingCount: 2,
+    favoriteCount: 3,
+    viewerRating: 5,
+    viewerFavorite: false,
+  });
+  assert.deepEqual(optimisticInteraction(current, { rating: null, favorite: true }), {
+    average: 5,
+    ratingCount: 1,
+    favoriteCount: 4,
+    viewerRating: null,
+    viewerFavorite: true,
+  });
+});
+
+test("validates curated series and materializes their public work counts", () => {
+  assert.deepEqual(validateSeriesInput({ title: "济州岛", slug: "jeju-island", description: "海岸记录", coverMediaId: null, sortOrder: 10, status: "published" }), {
+    title: "济州岛", slug: "jeju-island", description: "海岸记录", coverMediaId: null, sortOrder: 10, status: "published",
+  });
+  assert.throws(() => validateSeriesInput({ title: "无效", slug: "中文 链接", sortOrder: 0 }), /系列链接/);
+  const sample = [{
+    id: "wuzhen-sign", type: "photo", origin: "bundled", status: "published", editable: false,
+    title: "乌镇的灯在藤蔓间亮起", date: "2026-02-27", album: "乌镇", place: "乌镇",
+    coordinates: [120.48, 30.74], categories: ["旅行"], moods: ["宁静"], src: "/wuzhen.webp",
+    width: 4608, height: 3072, palette: ["#111111", "#777777", "#eeeeee"],
+    exif: { camera: "", lens: "", focalLength: "", aperture: "", shutter: "", iso: "" },
+    interaction: { average: null, ratingCount: 0, favoriteCount: 0, viewerRating: null, viewerFavorite: false },
+  }];
+  const rows = [{ id: "series-wuzhen", album_key: "乌镇", slug: "wuzhen-lights", title: "乌镇", description: "灯与藤蔓", cover_media_id: "wuzhen-sign", sort_order: 1, status: "published", created_by: null, created_at: "", updated_at: "" }];
+  const result = materializeSeries(rows, sample, false);
+  assert.equal(result[0].mediaCount, 1);
+  assert.equal(result[0].coverMediaId, "wuzhen-sign");
+  assert.equal(result[0].dateStart, "2026-02-27");
 });
 
 test("normalizes and hashes identities before owner and reaction checks", async () => {
@@ -93,4 +134,12 @@ test("migration contains durable media and reaction constraints", async () => {
   assert.match(sql, /PRIMARY KEY\(`media_id`, `user_key`\)/);
   assert.match(sql, /rating.*>= 1.*<= 5/s);
   assert.match(sql, /media_assets_status_date_idx/);
+});
+
+test("series migration contains durable catalog and public ordering constraints", async () => {
+  const sql = await readFile(new URL("../drizzle/0001_same_vindicator.sql", import.meta.url), "utf8");
+  assert.match(sql, /CREATE TABLE `media_series`/);
+  assert.match(sql, /media_series_album_key_idx/);
+  assert.match(sql, /media_series_slug_idx/);
+  assert.match(sql, /media_series_status_sort_idx/);
 });

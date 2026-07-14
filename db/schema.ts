@@ -1,6 +1,25 @@
 import { sql } from "drizzle-orm";
 import { check, index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
+export const mediaSeries = sqliteTable("media_series", {
+  id: text("id").primaryKey(),
+  albumKey: text("album_key").notNull(),
+  slug: text("slug").notNull(),
+  title: text("title").notNull(),
+  description: text("description").notNull().default(""),
+  coverMediaId: text("cover_media_id"),
+  sortOrder: integer("sort_order").notNull().default(0),
+  status: text("status", { enum: ["draft", "published"] }).notNull().default("draft"),
+  createdBy: text("created_by"),
+  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+}, (table) => [
+  uniqueIndex("media_series_album_key_idx").on(table.albumKey),
+  uniqueIndex("media_series_slug_idx").on(table.slug),
+  index("media_series_status_sort_idx").on(table.status, table.sortOrder),
+  check("media_series_status_check", sql`${table.status} in ('draft', 'published')`),
+]);
+
 export const mediaAssets = sqliteTable("media_assets", {
   id: text("id").primaryKey(),
   createdBy: text("created_by").notNull(),
@@ -52,3 +71,4 @@ export const mediaReactions = sqliteTable("media_reactions", {
 
 export type MediaAsset = typeof mediaAssets.$inferSelect;
 export type NewMediaAsset = typeof mediaAssets.$inferInsert;
+export type MediaSeries = typeof mediaSeries.$inferSelect;

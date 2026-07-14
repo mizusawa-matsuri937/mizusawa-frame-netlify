@@ -50,6 +50,20 @@ export type Place = {
   media: MediaItem[];
 };
 
+export type SeriesItem = {
+  id: string;
+  albumKey: string;
+  slug: string;
+  title: string;
+  description: string;
+  coverMediaId: string | null;
+  sortOrder: number;
+  status: "draft" | "published";
+  mediaCount: number;
+  dateStart: string | null;
+  dateEnd: string | null;
+};
+
 const emptyInteraction: InteractionSummary = {
   average: null,
   ratingCount: 0,
@@ -127,6 +141,7 @@ export type ArchiveViewer = {
 
 export type ArchivePayload = {
   items: MediaItem[];
+  series: SeriesItem[];
   viewer: ArchiveViewer;
   databaseAvailable: boolean;
 };

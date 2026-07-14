@@ -90,6 +90,22 @@ export function ensureDatabaseSchema(d1: D1Database): Promise<void> {
       )`),
       d1.prepare("CREATE INDEX IF NOT EXISTS media_reactions_media_idx ON media_reactions (media_id)"),
       d1.prepare("CREATE INDEX IF NOT EXISTS media_reactions_user_favorite_idx ON media_reactions (user_key, favorite)"),
+      d1.prepare(`CREATE TABLE IF NOT EXISTS media_series (
+        id TEXT PRIMARY KEY NOT NULL,
+        album_key TEXT NOT NULL,
+        slug TEXT NOT NULL,
+        title TEXT NOT NULL,
+        description TEXT NOT NULL DEFAULT '',
+        cover_media_id TEXT,
+        sort_order INTEGER NOT NULL DEFAULT 0,
+        status TEXT NOT NULL DEFAULT 'draft' CHECK (status in ('draft', 'published')),
+        created_by TEXT,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+      )`),
+      d1.prepare("CREATE UNIQUE INDEX IF NOT EXISTS media_series_album_key_idx ON media_series (album_key)"),
+      d1.prepare("CREATE UNIQUE INDEX IF NOT EXISTS media_series_slug_idx ON media_series (slug)"),
+      d1.prepare("CREATE INDEX IF NOT EXISTS media_series_status_sort_idx ON media_series (status, sort_order)"),
     ]);
   })().catch((error) => {
     schemaReady = null;
