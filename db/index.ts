@@ -1,4 +1,4 @@
-import { createClient, type Client, type InValue, type ResultSet } from "@libsql/client";
+import { createClient as createWebClient, type Client, type InValue, type ResultSet } from "@libsql/client/web";
 import { drizzle } from "drizzle-orm/libsql";
 import { runtimeEnv } from "../app/lib/runtime-env.ts";
 import * as schema from "./schema.ts";
@@ -73,6 +73,14 @@ class LibsqlDatabase implements SqlDatabase {
 
 let cached: { key: string; database: LibsqlDatabase } | null = null;
 let schemaReady: Promise<void> | null = null;
+let createDatabaseClient: typeof createWebClient = createWebClient;
+
+export function setDatabaseClientFactoryForTests(factory: typeof createWebClient): void {
+  cached?.database.client.close();
+  cached = null;
+  schemaReady = null;
+  createDatabaseClient = factory;
+}
 
 function databaseConfig(): { url: string; authToken?: string } | null {
   const url = runtimeEnv("TURSO_DATABASE_URL")?.trim();
@@ -87,7 +95,7 @@ function databaseFor(config: { url: string; authToken?: string }): LibsqlDatabas
   cached?.database.client.close();
   cached = {
     key,
-    database: new LibsqlDatabase(createClient({ ...config, intMode: "number" })),
+    database: new LibsqlDatabase(createDatabaseClient({ ...config, intMode: "number" })),
   };
   schemaReady = null;
   return cached.database;

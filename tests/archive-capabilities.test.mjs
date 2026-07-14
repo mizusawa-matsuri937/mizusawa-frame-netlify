@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { ensureDatabaseSchema, getDatabase } from "../db/index.ts";
+import { createClient as createNodeClient } from "@libsql/client";
+import { ensureDatabaseSchema, getDatabase, setDatabaseClientFactoryForTests } from "../db/index.ts";
 import { emailIsAllowed, hashEmail } from "../app/lib/auth-core.ts";
 import { archiveAssetsQuery, canReadMediaAsset } from "../app/lib/media-access.ts";
 import { mediaObjectKeys, storedKeysFromUpload, uploadObjectKeys } from "../app/lib/media-storage.ts";
@@ -18,6 +19,8 @@ import {
   validateUploadDescriptors,
 } from "../app/lib/media-validation.ts";
 import { uploadSessionExpired } from "../app/lib/upload-session.ts";
+
+setDatabaseClientFactoryForTests(createNodeClient);
 
 const validMetadata = {
   type: "photo",
@@ -191,6 +194,12 @@ test("persists one reaction per user and aggregates ratings in libSQL", async ()
   assert.equal(aggregate.average, 3.5);
   assert.equal(aggregate.rating_count, 2);
   assert.equal(aggregate.favorite_count, 1);
+});
+
+test("uses the platform-neutral libSQL client in the Netlify runtime bundle", async () => {
+  const source = await readFile(new URL("../db/index.ts", import.meta.url), "utf8");
+  assert.match(source, /@libsql\/client\/web/);
+  assert.doesNotMatch(source, /from ["']@libsql\/client["']/);
 });
 
 test("parses byte ranges used for video seeking", () => {
