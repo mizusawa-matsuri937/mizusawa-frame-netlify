@@ -5,7 +5,7 @@ import { ensureDatabaseSchema, getDatabase } from "../db/index.ts";
 import { emailIsAllowed, hashEmail } from "../app/lib/auth-core.ts";
 import { archiveAssetsQuery, canReadMediaAsset } from "../app/lib/media-access.ts";
 import { mediaObjectKeys, storedKeysFromUpload, uploadObjectKeys } from "../app/lib/media-storage.ts";
-import { buildUploadObjects } from "../app/lib/r2.ts";
+import { buildUploadObjects, createUploadManifest } from "../app/lib/object-storage.ts";
 import { verifyWriteRequest } from "../app/lib/request-security.ts";
 import { optimisticInteraction } from "../app/lib/reactions.ts";
 import { materializeSeries } from "../app/lib/series-server.ts";
@@ -114,8 +114,13 @@ test("keeps drafts private while owners can preview and manage them", () => {
   assert.equal(canReadMediaAsset("published", false), true);
 });
 
-test("builds isolated R2 upload manifests and deduplicates stored objects", () => {
+test("builds isolated B2 object keys and signed PUT manifests", async () => {
   process.env.MEDIA_PREFIX = "preview-test";
+  process.env.B2_ENDPOINT = "https://s3.us-west-004.backblazeb2.com";
+  process.env.B2_REGION = "us-west-004";
+  process.env.B2_KEY_ID = "test-key-id";
+  process.env.B2_APPLICATION_KEY = "test-application-key";
+  process.env.B2_BUCKET_NAME = "mizusawa-frame-test";
   const descriptors = validateUploadDescriptors({
     original: { type: "image/jpeg", size: 1024, name: "frame.jpg" },
     preview640: { type: "image/webp", size: 512 },
@@ -125,6 +130,13 @@ test("builds isolated R2 upload manifests and deduplicates stored objects", () =
   const files = buildUploadObjects("media-id", descriptors);
   assert.match(files.original.key, /^preview-test\/media\/media-id\/original\.jpg$/);
   assert.equal(uploadObjectKeys(files).length, 4);
+  const uploads = await createUploadManifest(files);
+  const originalUpload = new URL(uploads.original.url);
+  assert.equal(originalUpload.host, "s3.us-west-004.backblazeb2.com");
+  assert.equal(originalUpload.pathname, "/mizusawa-frame-test/preview-test/media/media-id/original.jpg");
+  assert.equal(originalUpload.searchParams.get("X-Amz-Algorithm"), "AWS4-HMAC-SHA256");
+  assert.equal(uploads.original.method, "PUT");
+  assert.deepEqual(uploads.original.headers, { "Content-Type": "image/jpeg" });
   assert.deepEqual(storedKeysFromUpload(files, false), {
     object_key: files.original.key,
     preview_640_key: files.preview640.key,

@@ -2,7 +2,7 @@ import { getArchiveUser, isSiteOwner } from "../../../../auth";
 import { ensureDatabaseSchema, getDatabase } from "../../../../../db";
 import type { MediaAssetRow } from "../../../../lib/archive-server";
 import { canReadMediaAsset } from "../../../../lib/media-access";
-import { createDownloadUrl } from "../../../../lib/r2";
+import { createDownloadUrl } from "../../../../lib/object-storage";
 
 export const dynamic = "force-dynamic";
 

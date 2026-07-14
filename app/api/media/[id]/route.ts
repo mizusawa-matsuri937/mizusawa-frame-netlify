@@ -3,7 +3,7 @@ import { ensureDatabaseSchema, getDatabase } from "../../../../db";
 import type { MediaAssetRow } from "../../../lib/archive-server";
 import { mediaObjectKeys } from "../../../lib/media-storage";
 import { validateMetadata } from "../../../lib/media-validation";
-import { deleteObjects } from "../../../lib/r2";
+import { deleteObjects } from "../../../lib/object-storage";
 import { verifyWriteRequest } from "../../../lib/request-security";
 
 export const dynamic = "force-dynamic";

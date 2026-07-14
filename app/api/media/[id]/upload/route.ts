@@ -1,7 +1,7 @@
 import { getArchiveUser, getUserKey, isSiteOwner } from "../../../../auth";
 import { ensureDatabaseSchema, getDatabase } from "../../../../../db";
 import { uploadObjectKeys } from "../../../../lib/media-storage";
-import { deleteObjects } from "../../../../lib/r2";
+import { deleteObjects } from "../../../../lib/object-storage";
 import { verifyWriteRequest } from "../../../../lib/request-security";
 import { parseUploadSession, type UploadSessionRow } from "../../../../lib/upload-session";
 

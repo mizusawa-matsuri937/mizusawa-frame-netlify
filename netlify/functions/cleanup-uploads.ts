@@ -1,7 +1,7 @@
 import type { Config } from "@netlify/functions";
 import { ensureDatabaseSchema, getDatabase } from "../../db";
 import { uploadObjectKeys } from "../../app/lib/media-storage";
-import { deleteObjects } from "../../app/lib/r2";
+import { deleteObjects } from "../../app/lib/object-storage";
 import { parseUploadSession, type UploadSessionRow } from "../../app/lib/upload-session";
 
 export default async function cleanupUploads() {

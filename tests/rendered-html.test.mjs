@@ -72,7 +72,7 @@ test("server-renders public work and curated series permalinks", async () => {
   assert.equal(missing.status, 404);
 });
 
-test("uses a protected 307 R2 redirect for dynamic media", async () => {
+test("uses a protected 307 object-storage redirect for dynamic media", async () => {
   const route = await readFile(new URL("../app/api/media/[id]/asset/route.ts", import.meta.url), "utf8");
   assert.match(route, /status:\s*307/);
   assert.match(route, /createDownloadUrl/);

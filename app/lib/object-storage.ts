@@ -10,9 +10,9 @@ import type { UploadDescriptorSet } from "./media-validation.ts";
 import type { UploadObjectKind, UploadObjects } from "./media-storage.ts";
 import { runtimeEnv } from "./runtime-env.ts";
 
-type R2Runtime = { client: S3Client; bucket: string; key: string };
+type ObjectStorageRuntime = { client: S3Client; bucket: string; key: string };
 
-let cached: R2Runtime | null = null;
+let cached: ObjectStorageRuntime | null = null;
 
 function required(name: string): string {
   const value = runtimeEnv(name)?.trim();
@@ -20,19 +20,30 @@ function required(name: string): string {
   return value;
 }
 
-function runtime(): R2Runtime {
-  const accountId = required("R2_ACCOUNT_ID");
-  const accessKeyId = required("R2_ACCESS_KEY_ID");
-  const secretAccessKey = required("R2_SECRET_ACCESS_KEY");
-  const bucket = required("R2_BUCKET_NAME");
-  const key = `${accountId}\u0000${accessKeyId}\u0000${secretAccessKey}\u0000${bucket}`;
+function normalizeEndpoint(value: string): string {
+  const endpoint = new URL(value);
+  if (endpoint.protocol !== "https:") throw new Error("B2_ENDPOINT 必须使用 HTTPS");
+  endpoint.pathname = endpoint.pathname.replace(/\/+$/, "");
+  endpoint.search = "";
+  endpoint.hash = "";
+  return endpoint.toString().replace(/\/$/, "");
+}
+
+function runtime(): ObjectStorageRuntime {
+  const endpoint = normalizeEndpoint(required("B2_ENDPOINT"));
+  const region = required("B2_REGION");
+  const accessKeyId = required("B2_KEY_ID");
+  const secretAccessKey = required("B2_APPLICATION_KEY");
+  const bucket = required("B2_BUCKET_NAME");
+  const key = `${endpoint}\u0000${region}\u0000${accessKeyId}\u0000${secretAccessKey}\u0000${bucket}`;
   if (cached?.key === key) return cached;
   cached = {
     key,
     bucket,
     client: new S3Client({
-      region: "auto",
-      endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
+      region,
+      endpoint,
+      forcePathStyle: true,
       credentials: { accessKeyId, secretAccessKey },
     }),
   };
@@ -60,9 +71,9 @@ export function buildUploadObjects(id: string, files: UploadDescriptorSet): Uplo
     preview1280: `${base}/preview-1280.webp`,
     blur: `${base}/blur.webp`,
   };
-  return Object.fromEntries(Object.entries(entries).map(([kind, key]) => [
+  return Object.fromEntries(Object.entries(entries).map(([kind, objectKey]) => [
     kind,
-    { key, ...files[kind as UploadObjectKind] },
+    { key: objectKey, ...files[kind as UploadObjectKind] },
   ])) as UploadObjects;
 }
 

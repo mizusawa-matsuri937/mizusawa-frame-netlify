@@ -1,7 +1,7 @@
 import { getArchiveUser, getUserKey, isSiteOwner } from "../../auth";
 import { ensureDatabaseSchema, getDatabase } from "../../../db";
 import { verifyWriteRequest } from "../../lib/request-security";
-import { buildUploadObjects, createUploadManifest } from "../../lib/r2";
+import { buildUploadObjects, createUploadManifest } from "../../lib/object-storage";
 import { validateMetadata, validateUploadDescriptors } from "../../lib/media-validation";
 
 export const dynamic = "force-dynamic";
