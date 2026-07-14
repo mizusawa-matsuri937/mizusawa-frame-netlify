@@ -1,4 +1,22 @@
-# vinext-starter
+# MIZUSAWA / FRAME
+
+A cinematic personal photography archive spanning 2025–2026. This repository
+is the public, Netlify-focused continuation of the original private project.
+
+## Media rights
+
+The photographs, audio, visual identity, and written archive content remain
+the property of their respective rights holders. Public access to this source
+repository does not grant permission to copy, redistribute, remix, train on,
+or commercially reuse those media assets.
+
+## Source media preparation
+
+The optional media preparation script reads original photographs from a local
+directory supplied at runtime. Set `MEDIA_SOURCE_ROOT` in your local environment
+before running `npm run media:prepare`; never commit an absolute local path.
+
+## Current runtime
 
 A clean full-stack starter running on
 [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
