@@ -19,6 +19,12 @@ import {
   validateUploadDescriptors,
 } from "../app/lib/media-validation.ts";
 import { uploadSessionExpired } from "../app/lib/upload-session.ts";
+import {
+  createTransitionPoint,
+  RIPPLE_MAX_DIAMETER,
+  VIEW_TRANSITION_SWAP_MS,
+  VIEW_TRANSITION_TOTAL_MS,
+} from "../app/lib/view-transition.ts";
 
 setDatabaseClientFactoryForTests(createNodeClient);
 
@@ -107,6 +113,20 @@ test("separates anonymous, signed-in viewer and sole-owner authorization", () =>
   assert.equal(emailIsAllowed("", owners), false);
   assert.equal(emailIsAllowed("viewer@example.com", owners), false);
   assert.equal(emailIsAllowed("owner@example.com", owners), true);
+});
+
+test("keeps page transitions bounded, sub-second and compositor friendly", async () => {
+  assert.ok(VIEW_TRANSITION_SWAP_MS > 0);
+  assert.ok(VIEW_TRANSITION_SWAP_MS < VIEW_TRANSITION_TOTAL_MS);
+  assert.ok(VIEW_TRANSITION_TOTAL_MS <= 800);
+  assert.deepEqual(createTransitionPoint({ width: 320, height: 200 }, null), { x: 160, y: 100, size: 360 });
+  assert.deepEqual(createTransitionPoint({ width: 1600, height: 900 }, { x: -20, y: 1200 }), { x: 0, y: 900, size: RIPPLE_MAX_DIAMETER });
+
+  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  const experience = await readFile(new URL("../app/PhotographyExperience.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(css, /radialPageReveal|clip-path:\s*circle/);
+  assert.doesNotMatch(experience, /archive__page--incoming|setTransitionHeight|3820/);
+  assert.match(experience, /<LiquidAtmosphere paused=\{transitioning\}/);
 });
 
 test("keeps drafts private while owners can preview and manage them", () => {

@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type WheelEvent } from "react";
 import ArchiveManager from "./ArchiveManager";
 import IdentityDialog from "./IdentityDialog";
@@ -8,6 +9,7 @@ import LiquidAtmosphere from "./LiquidAtmosphere";
 import ShareButton from "./ShareButton";
 import { buildChapters, buildPlaces, homeEntries, media as fallbackMedia, type ArchivePayload, type ArchiveViewer, type InteractionSummary, type MediaItem, type SeriesItem, type ViewId } from "./data/media";
 import { optimisticInteraction } from "./lib/reactions";
+import { createTransitionPoint, VIEW_TRANSITION_SWAP_MS, VIEW_TRANSITION_TOTAL_MS, type TransitionPoint } from "./lib/view-transition";
 
 const VIEW_LABELS: Record<Exclude<ViewId, "home">, { eyebrow: string; title: string; note: string }> = {
   gallery: { eyebrow: "02 / GALLERY", title: "摄影展厅", note: "持续生长的光与时间" },
@@ -110,8 +112,6 @@ function MediaCard({ item, onOpen, index = 0 }: { item: MediaItem; onOpen: (item
   );
 }
 
-type TransitionPoint = { x: number; y: number; size: number };
-
 function WaterTransition({ visible, point }: { visible: boolean; point: TransitionPoint }) {
   const style = {
     "--drop-x": point.x + "px",
@@ -121,7 +121,7 @@ function WaterTransition({ visible, point }: { visible: boolean; point: Transiti
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div className="water-transition" style={style} aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
+        <motion.div className="water-transition" style={style} aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}>
           <i className="water-transition__lens" />
           <i className="water-transition__ring water-transition__ring--one" />
           <i className="water-transition__ring water-transition__ring--two" />
@@ -141,14 +141,14 @@ function Home({ onNavigate, items }: { onNavigate: (view: Exclude<ViewId, "home"
 
   return (
     <motion.main className="home" key="home" initial={false} animate={{ opacity: 1 }} exit={{ opacity: 1 }}>
-      <AnimatePresence mode="popLayout">
+      <AnimatePresence mode="popLayout" initial={false}>
         <motion.div
           key={hero.id}
           className="home__image"
-          initial={{ opacity: 0, scale: 1.07, filter: "blur(10px)" }}
-          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-          exit={{ opacity: 0, scale: 1.025 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, scale: 1.025 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 1.01 }}
+          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
         >
           <MediaVisual item={hero} eager cover />
         </motion.div>
@@ -230,7 +230,7 @@ export function SeriesGrid({ series, items }: { series: SeriesItem[]; items: Med
       {series.filter((entry) => entry.status === "published" && entry.mediaCount > 0).map((entry, index) => {
         const cover = items.find((item) => item.id === entry.coverMediaId) ?? items.find((item) => item.album === entry.albumKey);
         return (
-          <a className="series-card" href={`/series/${entry.slug}`} key={entry.id}>
+          <Link className="series-card" href={`/series/${entry.slug}`} key={entry.id}>
             <span className="series-card__visual">{cover && <MediaVisual item={cover} eager={index < 2} />}</span>
             <span className="series-card__index">{String(index + 1).padStart(2, "0")}</span>
             <span className="series-card__copy">
@@ -239,7 +239,7 @@ export function SeriesGrid({ series, items }: { series: SeriesItem[]; items: Med
               <small>{entry.mediaCount} FRAMES · {entry.dateStart?.slice(0, 4) ?? "—"}{entry.dateEnd && entry.dateEnd.slice(0, 4) !== entry.dateStart?.slice(0, 4) ? `—${entry.dateEnd.slice(0, 4)}` : ""}</small>
             </span>
             <i>↗</i>
-          </a>
+          </Link>
         );
       })}
     </div>
@@ -646,8 +646,6 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
   const [view, setView] = useState<ViewId>("home");
   const [transitioning, setTransitioning] = useState(false);
   const [transitionPoint, setTransitionPoint] = useState<TransitionPoint>({ x: 0, y: 0, size: 0 });
-  const [revealingView, setRevealingView] = useState<ViewId | null>(null);
-  const [transitionHeight, setTransitionHeight] = useState(0);
   const [activeMedia, setActiveMedia] = useState<MediaItem | null>(null);
   const [lightboxItems, setLightboxItems] = useState<MediaItem[]>(initialArchive.items.filter((item) => item.status === "published"));
   const [managerOpen, setManagerOpen] = useState(false);
@@ -656,9 +654,14 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
   const rootRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
   const lastPointerRef = useRef({ x: 0, y: 0, at: 0 });
+  const transitionTimersRef = useRef<number[]>([]);
   const publicItems = useMemo(() => archive.items.filter((item) => item.origin === "bundled" || item.status === "published"), [archive.items]);
   const activeResolved = activeMedia ? archive.items.find((item) => item.id === activeMedia.id) ?? activeMedia : null;
   const resolvedLightboxItems = useMemo(() => lightboxItems.map((item) => archive.items.find((entry) => entry.id === item.id) ?? item).filter((item) => item.origin === "bundled" || item.status === "published"), [archive.items, lightboxItems]);
+
+  useEffect(() => () => {
+    transitionTimersRef.current.forEach((timer) => window.clearTimeout(timer));
+  }, []);
 
   useEffect(() => {
     const onLocation = () => {
@@ -695,35 +698,26 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
       return;
     }
     const recentPointer = Date.now() - lastPointerRef.current.at < 1400;
-    const origin = recentPointer
-      ? { x: lastPointerRef.current.x, y: lastPointerRef.current.y }
-      : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-    const farthestX = Math.max(origin.x, window.innerWidth - origin.x);
-    const farthestY = Math.max(origin.y, window.innerHeight - origin.y);
-    setTransitionPoint({
-      ...origin,
-      size: Math.hypot(farthestX, farthestY) * 2.08,
-    });
-    setTransitionHeight(Math.max(document.documentElement.scrollHeight, window.innerHeight));
+    setTransitionPoint(createTransitionPoint(
+      { width: window.innerWidth, height: window.innerHeight },
+      recentPointer ? lastPointerRef.current : null,
+    ));
     setTransitioning(true);
-    window.setTimeout(() => {
-      setRevealingView(next);
+    const swapTimer = window.setTimeout(() => {
       setView(next);
       if (next === "home") history.pushState(null, "", window.location.pathname);
       else history.pushState(null, "", `#${next}`);
-    }, 180);
-    window.setTimeout(() => {
       const root = document.documentElement;
       const previousScrollBehavior = root.style.scrollBehavior;
       root.style.scrollBehavior = "auto";
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-      window.requestAnimationFrame(() => {
-        setRevealingView(null);
-        setTransitioning(false);
-        setTransitionHeight(0);
-        window.requestAnimationFrame(() => { root.style.scrollBehavior = previousScrollBehavior; });
-      });
-    }, 3820);
+      window.requestAnimationFrame(() => { root.style.scrollBehavior = previousScrollBehavior; });
+    }, VIEW_TRANSITION_SWAP_MS);
+    const finishTimer = window.setTimeout(() => {
+      transitionTimersRef.current = [];
+      setTransitioning(false);
+    }, VIEW_TRANSITION_TOTAL_MS);
+    transitionTimersRef.current = [swapTimer, finishTimer];
   };
 
   const openMedia = (item: MediaItem, collection: MediaItem[]) => {
@@ -791,36 +785,22 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
   return (
     <MotionConfig reducedMotion="user">
       <div ref={rootRef} className="archive" onPointerDown={rememberPointer} onPointerMove={moveCursor} onPointerLeave={() => { if (cursorRef.current) cursorRef.current.dataset.visible = "false"; }}>
-        <LiquidAtmosphere />
+        <LiquidAtmosphere paused={transitioning} />
         <div className="cursor-orbit" ref={cursorRef} aria-hidden="true"><i /></div>
         <div
           className={`archive__surface${transitioning ? " is-transitioning" : ""}`}
-          style={{
-            "--drop-x": transitionPoint.x + "px",
-            "--drop-y": transitionPoint.y + "px",
-            "--reveal-radius": transitionPoint.size / 2 + 2 + "px",
-            "--transition-height": transitionHeight + "px",
-          } as CSSProperties}
+          aria-busy={transitioning}
         >
-          <AnimatePresence mode="popLayout">
+          <motion.div
+            key={view}
+            className="archive__page"
+            initial={transitioning ? { opacity: 0.62, y: 8 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          >
             {view === "home" ? (
-              <motion.div
-                key="home"
-                className={`archive__page${revealingView === "home" ? " archive__page--incoming" : ""}`}
-                initial={revealingView === "home" ? { opacity: 1 } : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0, transition: transitioning ? { delay: 3.25, duration: 0.12 } : { duration: 0.3 } }}
-              >
-                <Home items={publicItems} onNavigate={(next) => navigate(next)} />
-              </motion.div>
+              <Home items={publicItems} onNavigate={(next) => navigate(next)} />
             ) : (
-              <motion.div
-                key={view}
-                className={`archive__page${revealingView === view ? " archive__page--incoming" : ""}`}
-                initial={revealingView === view ? { opacity: 1 } : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0, transition: transitioning ? { delay: 3.25, duration: 0.12 } : { duration: 0.3 } }}
-              >
                 <ViewShell view={view} onBack={() => navigate("home")}>
                   {view === "gallery" && <GalleryView items={publicItems} series={archive.series} viewer={archive.viewer} onOpen={openMedia} onLogin={() => setIdentityOpen(true)} />}
                   {view === "timeline" && <TimelineView items={publicItems} onOpen={openMedia} />}
@@ -828,9 +808,8 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
                   {view === "spectrum" && <SpectrumView items={publicItems} onOpen={openMedia} />}
                   {view === "postcard" && <PostcardView items={publicItems} />}
                 </ViewShell>
-              </motion.div>
             )}
-          </AnimatePresence>
+          </motion.div>
         </div>
         <WaterTransition visible={transitioning} point={transitionPoint} />
         {archive.viewer.isOwner ? (
