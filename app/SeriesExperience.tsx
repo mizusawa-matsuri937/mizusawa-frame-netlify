@@ -1,13 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { MediaVisual, SeriesGrid } from "./PhotographyExperience";
 import type { ArchivePayload, SeriesItem } from "./data/media";
 
 function ArchiveHeader({ title, eyebrow, note, back = "/#gallery" }: { title: string; eyebrow: string; note: string; back?: string }) {
   return (
     <header className="view-header series-page__header">
-      <Link className="back-button" href={back}><span>←</span> M / F</Link>
+      <a className="back-button" href={back}><span>←</span> M / F</a>
       <div className="view-heading"><span>{eyebrow}</span><strong>{title}</strong></div>
       <p>{note}</p>
     </header>
@@ -45,10 +44,10 @@ export function SeriesDetailExperience({ archive, series }: { archive: ArchivePa
       </section>
       <section className="series-detail__works">
         {items.map((item, index) => (
-          <Link href={`/work/${encodeURIComponent(item.id)}`} className="series-work" key={item.id}>
+          <a href={`/work/${encodeURIComponent(item.id)}`} className="series-work" key={item.id}>
             <span><MediaVisual item={item} eager={index < 2} /></span>
             <div><small>{String(index + 1).padStart(2, "0")}</small><strong>{item.title}</strong><em>{item.place} · {item.date.replaceAll("-", ".")}</em></div>
-          </Link>
+          </a>
         ))}
       </section>
     </main>

@@ -14,15 +14,8 @@ function easeOutCubic(value: number) {
   return 1 - Math.pow(1 - value, 3);
 }
 
-export default function LiquidAtmosphere({ paused = false }: { paused?: boolean }) {
+export default function LiquidAtmosphere() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const pausedRef = useRef(paused);
-  const clearRef = useRef<() => void>(() => undefined);
-
-  useEffect(() => {
-    pausedRef.current = paused;
-    if (paused) clearRef.current();
-  }, [paused]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -89,7 +82,7 @@ export default function LiquidAtmosphere({ paused = false }: { paused?: boolean 
         context.restore();
       }
       context.globalCompositeOperation = "source-over";
-      if (visible && ripples.length && !pausedRef.current && !reducedQuery.matches) frame = requestAnimationFrame(draw);
+      if (visible && ripples.length && !reducedQuery.matches) frame = requestAnimationFrame(draw);
     };
 
     const addRipple = (x: number, y: number) => {
@@ -101,11 +94,11 @@ export default function LiquidAtmosphere({ paused = false }: { paused?: boolean 
         radius: Math.min(116, Math.max(76, window.innerWidth * 0.075)),
       });
       if (ripples.length > 28) ripples.shift();
-      if (!frame && visible && !pausedRef.current) frame = requestAnimationFrame(draw);
+      if (!frame && visible) frame = requestAnimationFrame(draw);
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      if (pausedRef.current || event.pointerType !== "mouse" || coarseQuery.matches || reducedQuery.matches) return;
+      if (event.pointerType !== "mouse" || coarseQuery.matches || reducedQuery.matches) return;
       const now = performance.now();
       const distance = Math.hypot(event.clientX - lastMoveX, event.clientY - lastMoveY);
       if (distance < 30 || now - lastMoveTime < 38) return;
@@ -117,28 +110,24 @@ export default function LiquidAtmosphere({ paused = false }: { paused?: boolean 
 
     const onVisibility = () => {
       visible = !document.hidden;
-      if (visible && ripples.length && !frame && !pausedRef.current && !reducedQuery.matches) frame = requestAnimationFrame(draw);
+      if (visible && ripples.length && !frame && !reducedQuery.matches) frame = requestAnimationFrame(draw);
     };
 
-    const clear = () => {
+    const onMotionChange = () => {
       ripples.length = 0;
       cancelAnimationFrame(frame);
       frame = 0;
       context.clearRect(0, 0, window.innerWidth, window.innerHeight);
     };
 
-    const onMotionChange = () => clear();
-
     resize();
-    clearRef.current = clear;
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
     reducedQuery.addEventListener("change", onMotionChange);
 
     return () => {
-      clear();
-      clearRef.current = () => undefined;
+      cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("visibilitychange", onVisibility);

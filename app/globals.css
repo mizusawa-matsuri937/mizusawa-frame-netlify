@@ -182,8 +182,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 1px solid 
 @keyframes scan { from { transform: translateX(-14px); } to { transform: translateX(38px); } }
 
 /* Water transition */
-.archive__surface { position: relative; min-height: 100svh; background: var(--ink); }
-.archive__surface.is-transitioning { overflow: clip; }
+.archive__surface { position: relative; min-height: 100svh; }
+.archive__surface.is-transitioning { min-height: max(100svh, var(--transition-height)); }
 .archive__surface.is-transitioning .grain { animation-play-state: paused; }
 .archive__surface.is-transitioning .home-link:hover,
 .archive__surface.is-transitioning .home-link:focus-visible {
@@ -197,13 +197,22 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 1px solid 
   transition: none;
 }
 .archive__surface.is-transitioning .home-link:hover .home-link__arrow { transform: none; }
-.archive__page {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  min-height: 100svh;
+.archive__page { position: relative; z-index: 1; width: 100%; min-height: 100svh; }
+.archive__page--incoming {
+  position: fixed !important;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  contain: layout paint;
   backface-visibility: hidden;
   transform: translateZ(0);
+  clip-path: circle(0 at var(--drop-x) var(--drop-y));
+  animation: radialPageReveal 3.24s linear forwards;
+  will-change: clip-path;
+}
+@keyframes radialPageReveal {
+  from { clip-path: circle(0 at var(--drop-x) var(--drop-y)); }
+  to { clip-path: circle(var(--reveal-radius) at var(--drop-x) var(--drop-y)); }
 }
 .water-transition {
   position: fixed;
@@ -213,11 +222,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 1px solid 
   touch-action: none;
   overscroll-behavior: contain;
   overflow: hidden;
-  contain: strict;
-  isolation: isolate;
-  background: rgba(10,10,10,.68);
-  transform: translateZ(0);
-  will-change: opacity;
+  background: transparent;
 }
 .water-transition__lens,
 .water-transition__ring,
@@ -228,20 +233,22 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 1px solid 
   border-radius: 50%;
   transform: translate(-50%,-50%) scale(.018);
   background: radial-gradient(circle at center,
-    transparent 0 43%,
-    rgba(210,247,252,.11) 47.8%,
-    rgba(6,26,34,.24) 50%,
-    rgba(162,224,238,.08) 52.2%,
-    transparent 57.5%);
-  animation: transitionLens .82s cubic-bezier(.22,1,.36,1) forwards;
-  animation-delay: .06s;
+    transparent 0 42%,
+    rgba(91,178,199,.025) 45%,
+    rgba(210,247,252,.12) 48.3%,
+    rgba(6,26,34,.2) 50%,
+    rgba(162,224,238,.09) 52%,
+    transparent 57%);
+  filter: blur(1.2px) saturate(1.16);
+  mix-blend-mode: soft-light;
+  animation: transitionLens 3.24s linear forwards;
+  animation-delay: .18s;
   will-change: transform, opacity;
-  backface-visibility: hidden;
 }
 @keyframes transitionLens {
-  0% { opacity: 0; transform: translate(-50%,-50%) scale(.04); }
-  18% { opacity: .82; }
-  62% { opacity: .42; }
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.018); }
+  12% { opacity: .9; }
+  60% { opacity: .54; }
   100% { opacity: 0; transform: translate(-50%,-50%) scale(1); }
 }
 .water-transition__ring {
@@ -257,17 +264,16 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 1px solid 
     transparent 50.65%);
   opacity: 0;
   transform: translate(-50%,-50%) scale(.012);
-  animation: transitionRipple .76s cubic-bezier(.22,1,.36,1) forwards;
-  animation-delay: .04s;
+  animation: transitionRipple 3.24s linear forwards;
+  animation-delay: .18s;
   will-change: transform, opacity;
-  backface-visibility: hidden;
 }
-.water-transition__ring--two { animation-delay: .1s; }
-.water-transition__ring--three { animation-delay: .16s; }
+.water-transition__ring--two { animation-delay: .28s; }
+.water-transition__ring--three { animation-delay: .38s; }
 @keyframes transitionRipple {
-  0% { opacity: 0; transform: translate(-50%,-50%) scale(.035); }
-  16% { opacity: .68; }
-  64% { opacity: .24; }
+  0% { opacity: 0; transform: translate(-50%,-50%) scale(.012); }
+  9% { opacity: .72; }
+  58% { opacity: .3; }
   100% { opacity: 0; transform: translate(-50%,-50%) scale(1); }
 }
 .water-transition__drop {

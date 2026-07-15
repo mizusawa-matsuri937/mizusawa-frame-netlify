@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Lightbox } from "./PhotographyExperience";
 import IdentityDialog from "./IdentityDialog";
@@ -8,7 +7,6 @@ import type { ArchivePayload, InteractionSummary, MediaItem } from "./data/media
 import { optimisticInteraction } from "./lib/reactions";
 
 export default function WorkDetail({ initialArchive, initialId }: { initialArchive: ArchivePayload; initialId: string }) {
-  const router = useRouter();
   const [archive, setArchive] = useState(initialArchive);
   const [activeId, setActiveId] = useState(initialId);
   const [notice, setNotice] = useState("");
@@ -19,12 +17,12 @@ export default function WorkDetail({ initialArchive, initialId }: { initialArchi
   useEffect(() => {
     const onPopState = () => {
       const match = /^\/work\/([^/]+)$/.exec(window.location.pathname);
-      if (!match) router.replace("/#gallery");
+      if (!match) window.location.assign("/#gallery");
       else setActiveId(decodeURIComponent(match[1]));
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, [router]);
+  }, []);
 
   const updateInteraction = useCallback((mediaId: string, interaction: InteractionSummary) => {
     setArchive((current) => ({
@@ -66,7 +64,7 @@ export default function WorkDetail({ initialArchive, initialId }: { initialArchi
         items={items}
         viewer={archive.viewer}
         databaseAvailable={archive.databaseAvailable}
-        onClose={() => router.push("/#gallery")}
+        onClose={() => window.location.assign("/#gallery")}
         onChange={change}
         onReact={reactToMedia}
         onLogin={() => setIdentityOpen(true)}
