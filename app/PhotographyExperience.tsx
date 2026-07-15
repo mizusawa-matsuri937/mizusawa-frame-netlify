@@ -31,12 +31,83 @@ function dispatchAudioEvent(name: "archive-video-play" | "archive-video-stop") {
   window.dispatchEvent(new CustomEvent(name));
 }
 
+type IdleCapableWindow = Window & {
+  requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+  cancelIdleCallback?: (handle: number) => void;
+};
+
+const warmedImageSources = new Set<string>();
+const activeImageWarmups = new Map<string, HTMLImageElement>();
+const warmedViews = new Set<Exclude<ViewId, "home">>();
+
+function dataSaverEnabled() {
+  if (typeof navigator === "undefined") return true;
+  return Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+}
+
+function mediaPreviewSource(item: MediaItem) {
+  if (item.type === "video") return item.poster;
+  return item.srcSet?.find((source) => source.width === 1280)?.src ?? item.src;
+}
+
+function warmImageSource(source: string | undefined) {
+  if (!source || typeof Image === "undefined" || warmedImageSources.has(source)) return;
+  warmedImageSources.add(source);
+  const image = new Image();
+  image.decoding = "async";
+  image.src = source;
+  activeImageWarmups.set(source, image);
+  const release = () => activeImageWarmups.delete(source);
+  image.addEventListener("load", () => {
+    if (typeof image.decode === "function") void image.decode().catch(() => undefined).finally(release);
+    else release();
+  }, { once: true });
+  image.addEventListener("error", release, { once: true });
+}
+
+function viewWarmupItems(view: Exclude<ViewId, "home">, items: MediaItem[]) {
+  if (view === "timeline") return buildChapters(items).slice(0, 4).flatMap((chapter) => chapter.media.slice(0, 2));
+  if (view === "atlas") return buildPlaces(items).slice(0, 2).flatMap((place) => place.media.slice(0, 3));
+  if (view === "spectrum") return items.filter((item) => item.type === "photo").slice(0, 8);
+  if (view === "postcard") {
+    const photos = items.filter((item) => item.type === "photo");
+    const index = dateHash(new Date().toLocaleDateString("zh-CN")) % Math.max(1, photos.length);
+    return photos[index] ? [photos[index]] : [];
+  }
+  return items.slice(0, 8);
+}
+
+function warmViewAssets(view: Exclude<ViewId, "home">, items: MediaItem[]) {
+  if (typeof window === "undefined" || dataSaverEnabled() || warmedViews.has(view)) return;
+  warmedViews.add(view);
+  if (view === "atlas") void import("maplibre-gl");
+  viewWarmupItems(view, items).forEach((item) => warmImageSource(mediaPreviewSource(item)));
+}
+
+function scheduleHeroWarmup(items: MediaItem[]) {
+  if (typeof window === "undefined" || dataSaverEnabled()) return () => undefined;
+  const warm = () => {
+    const mobile = window.matchMedia("(max-width: 720px)").matches;
+    homeEntries.forEach((entry) => {
+      const item = items.find((candidate) => candidate.id === entry.mediaId);
+      warmImageSource(item?.hero ? (mobile ? item.hero.mobileSrc : item.hero.desktopSrc) : mediaPreviewSource(item ?? fallbackMedia[0]));
+    });
+  };
+  const idleWindow = window as IdleCapableWindow;
+  if (idleWindow.requestIdleCallback) {
+    const handle = idleWindow.requestIdleCallback(warm, { timeout: 1400 });
+    return () => idleWindow.cancelIdleCallback?.(handle);
+  }
+  const handle = window.setTimeout(warm, 180);
+  return () => window.clearTimeout(handle);
+}
+
 export function MediaVisual({ item, eager = false, cover = false, className = "", controls = false }: { item: MediaItem; eager?: boolean; cover?: boolean; className?: string; controls?: boolean }) {
   if (cover && item.hero) {
     return (
       <picture>
         <source media="(max-width: 720px)" srcSet={item.hero.mobileSrc} />
-        <img className={className} src={item.hero.desktopSrc} width={2400} height={1350} alt={`${item.title}，${item.place}`} loading="eager" fetchPriority="high" draggable={false} />
+        <img className={className} src={item.hero.desktopSrc} width={2400} height={1350} alt={`${item.title}，${item.place}`} loading="eager" fetchPriority="high" decoding="async" draggable={false} />
       </picture>
     );
   }
@@ -80,6 +151,7 @@ export function MediaVisual({ item, eager = false, cover = false, className = ""
       alt={`${item.title}，${item.place}，${item.date}`}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : "auto"}
+      decoding="async"
       draggable={false}
     />
   );
@@ -98,7 +170,7 @@ function MediaCard({ item, onOpen, index = 0 }: { item: MediaItem; onOpen: (item
       transition={{ delay: index * 0.035, duration: 0.55 }}
     >
       <span className="media-card__visual" style={{ backgroundImage: item.blur ? `url(${item.blur})` : undefined }}>
-        <MediaVisual item={item} />
+        <MediaVisual item={item} eager={index < 4} />
         {item.type === "video" && <i className="media-card__play">PLAY</i>}
       </span>
       <span className="media-card__veil" />
@@ -139,6 +211,13 @@ function Home({ onNavigate, items }: { onNavigate: (view: Exclude<ViewId, "home"
   const photoCount = items.filter((item) => item.type === "photo").length;
   const videoCount = items.filter((item) => item.type === "video").length;
 
+  useEffect(() => scheduleHeroWarmup(items), [items]);
+
+  const preview = (entry: (typeof homeEntries)[number]) => {
+    warmViewAssets(entry.id, items);
+    setActive(entry);
+  };
+
   return (
     <motion.main className="home" key="home" initial={false} animate={{ opacity: 1 }} exit={{ opacity: 1 }}>
       <AnimatePresence mode="popLayout">
@@ -177,8 +256,8 @@ function Home({ onNavigate, items }: { onNavigate: (view: Exclude<ViewId, "home"
             key={entry.id}
             type="button"
             className={active.id === entry.id ? "home-link is-active" : "home-link"}
-            onMouseEnter={() => setActive(entry)}
-            onFocus={() => setActive(entry)}
+            onMouseEnter={() => preview(entry)}
+            onFocus={() => preview(entry)}
             onClick={() => onNavigate(entry.id)}
             data-testid={`nav-${entry.id}`}
           >
@@ -656,9 +735,14 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
   const rootRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
   const lastPointerRef = useRef({ x: 0, y: 0, at: 0 });
+  const transitionTimersRef = useRef<number[]>([]);
   const publicItems = useMemo(() => archive.items.filter((item) => item.origin === "bundled" || item.status === "published"), [archive.items]);
   const activeResolved = activeMedia ? archive.items.find((item) => item.id === activeMedia.id) ?? activeMedia : null;
   const resolvedLightboxItems = useMemo(() => lightboxItems.map((item) => archive.items.find((entry) => entry.id === item.id) ?? item).filter((item) => item.origin === "bundled" || item.status === "published"), [archive.items, lightboxItems]);
+
+  useEffect(() => () => {
+    transitionTimersRef.current.forEach((timer) => window.clearTimeout(timer));
+  }, []);
 
   useEffect(() => {
     const onLocation = () => {
@@ -683,6 +767,7 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
 
   const navigate = (next: ViewId) => {
     if (next === view || transitioning) return;
+    if (next !== "home") warmViewAssets(next, publicItems);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setView(next);
       if (next === "home") history.pushState(null, "", window.location.pathname);
@@ -706,13 +791,13 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
     });
     setTransitionHeight(Math.max(document.documentElement.scrollHeight, window.innerHeight));
     setTransitioning(true);
-    window.setTimeout(() => {
+    const revealTimer = window.setTimeout(() => {
       setRevealingView(next);
       setView(next);
       if (next === "home") history.pushState(null, "", window.location.pathname);
       else history.pushState(null, "", `#${next}`);
     }, 180);
-    window.setTimeout(() => {
+    const settleTimer = window.setTimeout(() => {
       const root = document.documentElement;
       const previousScrollBehavior = root.style.scrollBehavior;
       root.style.scrollBehavior = "auto";
@@ -721,9 +806,11 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
         setRevealingView(null);
         setTransitioning(false);
         setTransitionHeight(0);
+        transitionTimersRef.current = [];
         window.requestAnimationFrame(() => { root.style.scrollBehavior = previousScrollBehavior; });
       });
     }, 3820);
+    transitionTimersRef.current = [revealTimer, settleTimer];
   };
 
   const openMedia = (item: MediaItem, collection: MediaItem[]) => {

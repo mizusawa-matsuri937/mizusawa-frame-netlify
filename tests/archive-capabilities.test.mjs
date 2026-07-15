@@ -109,6 +109,25 @@ test("separates anonymous, signed-in viewer and sole-owner authorization", () =>
   assert.equal(emailIsAllowed("owner@example.com", owners), true);
 });
 
+test("preserves the original water transition choreography while warming assets", async () => {
+  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+  const experience = await readFile(new URL("../app/PhotographyExperience.tsx", import.meta.url), "utf8");
+
+  assert.match(css, /animation:\s*radialPageReveal 3\.24s linear forwards/);
+  assert.match(css, /animation:\s*transitionLens 3\.24s linear forwards/);
+  assert.match(css, /animation:\s*transitionRipple 3\.24s linear forwards/);
+  assert.match(css, /water-transition__ring--two \{ animation-delay: \.28s; \}/);
+  assert.match(css, /water-transition__ring--three \{ animation-delay: \.38s; \}/);
+  assert.match(experience, /filter:\s*"blur\(10px\)"/);
+  assert.match(experience, /transition=\{\{ duration: 0\.8, ease:/);
+  assert.match(experience, /\}, 180\);/);
+  assert.match(experience, /\}, 3820\);/);
+
+  assert.match(experience, /warmViewAssets/);
+  assert.match(experience, /decoding="async"/);
+  assert.doesNotMatch(experience, /VIEW_TRANSITION_TOTAL_MS|RIPPLE_MAX_DIAMETER/);
+});
+
 test("keeps drafts private while owners can preview and manage them", () => {
   assert.match(archiveAssetsQuery(false), /WHERE status = 'published'/);
   assert.doesNotMatch(archiveAssetsQuery(true), /WHERE status/);
