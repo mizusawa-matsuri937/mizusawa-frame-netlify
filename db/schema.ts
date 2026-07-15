@@ -69,6 +69,22 @@ export const mediaReactions = sqliteTable("media_reactions", {
   check("media_reactions_rating_check", sql`${table.rating} is null or (${table.rating} >= 1 and ${table.rating} <= 5)`),
 ]);
 
+export const uploadSessions = sqliteTable("upload_sessions", {
+  id: text("id").primaryKey(),
+  createdBy: text("created_by").notNull(),
+  state: text("state", { enum: ["pending", "completed", "cancelled"] }).notNull().default("pending"),
+  metadata: text("metadata", { mode: "json" }).$type<Record<string, unknown>>().notNull(),
+  files: text("files", { mode: "json" }).$type<Record<string, unknown>>().notNull(),
+  expiresAt: text("expires_at").notNull(),
+  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+}, (table) => [
+  index("upload_sessions_expiry_idx").on(table.state, table.expiresAt),
+  index("upload_sessions_owner_idx").on(table.createdBy, table.createdAt),
+  check("upload_sessions_state_check", sql`${table.state} in ('pending', 'completed', 'cancelled')`),
+]);
+
 export type MediaAsset = typeof mediaAssets.$inferSelect;
 export type NewMediaAsset = typeof mediaAssets.$inferInsert;
 export type MediaSeries = typeof mediaSeries.$inferSelect;
+export type UploadSession = typeof uploadSessions.$inferSelect;

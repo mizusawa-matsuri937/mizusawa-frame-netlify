@@ -1,6 +1,6 @@
-import { chatGPTSignInPath, chatGPTSignOutPath, getChatGPTUser, getUserKey, isSiteOwner } from "../chatgpt-auth";
+import { getArchiveUser, getUserKey, isSiteOwner } from "../auth";
 import { media as bundledMedia, type ArchivePayload, type InteractionSummary, type MediaItem } from "../data/media";
-import { ensureDatabaseSchema, getD1Optional } from "../../db";
+import { ensureDatabaseSchema, getDatabaseOptional, type SqlDatabase } from "../../db";
 import { archiveAssetsQuery } from "./media-access";
 import { ensureSeriesCatalog, fallbackSeries, loadSeriesRows, materializeSeries } from "./series-server";
 
@@ -117,31 +117,29 @@ function uploadedMedia(row: MediaAssetRow, interaction: InteractionSummary, edit
   };
 }
 
-export async function loadArchive(returnTo = "/"): Promise<ArchivePayload> {
-  const user = await getChatGPTUser();
+export async function loadArchive(): Promise<ArchivePayload> {
+  const user = await getArchiveUser();
   const owner = await isSiteOwner(user);
   const viewerKey = user ? await getUserKey(user) : null;
   const viewer = {
     signedIn: Boolean(user),
     isOwner: owner,
     displayName: user?.displayName ?? null,
-    signInPath: chatGPTSignInPath(returnTo),
-    signOutPath: chatGPTSignOutPath(returnTo),
   };
-  const d1 = await getD1Optional();
-  if (!d1) return { items: bundledMedia, series: fallbackSeries(bundledMedia), viewer, databaseAvailable: false };
+  const database = await getDatabaseOptional();
+  if (!database) return { items: bundledMedia, series: fallbackSeries(bundledMedia), viewer, databaseAvailable: false };
 
   try {
-    await ensureDatabaseSchema(d1);
-    const assets = await d1.prepare(archiveAssetsQuery(owner)).all<MediaAssetRow>();
-    const aggregates = await d1.prepare(`SELECT
+    await ensureDatabaseSchema(database);
+    const assets = await database.prepare(archiveAssetsQuery(owner)).all<MediaAssetRow>();
+    const aggregates = await database.prepare(`SELECT
       media_id,
       AVG(rating) AS average,
       COUNT(rating) AS rating_count,
       SUM(CASE WHEN favorite = 1 THEN 1 ELSE 0 END) AS favorite_count
       FROM media_reactions GROUP BY media_id`).all<AggregateRow>();
     const reactionRows: ViewerReactionRow[] = viewerKey
-      ? (await d1.prepare("SELECT media_id, rating, favorite FROM media_reactions WHERE user_key = ?")
+      ? (await database.prepare("SELECT media_id, rating, favorite FROM media_reactions WHERE user_key = ?")
         .bind(viewerKey).all<ViewerReactionRow>()).results ?? []
       : [];
 
@@ -163,8 +161,8 @@ export async function loadArchive(returnTo = "/"): Promise<ArchivePayload> {
     const base = bundledMedia.map((item) => ({ ...item, interaction: interactionFor(item.id) }));
     const uploaded = (assets.results ?? []).map((row: MediaAssetRow) => uploadedMedia(row, interactionFor(row.id), owner));
     const items = [...base, ...uploaded];
-    await ensureSeriesCatalog(d1, items.map((item) => item.album));
-    const series = materializeSeries(await loadSeriesRows(d1, owner), items, owner);
+    await ensureSeriesCatalog(database, items.map((item) => item.album));
+    const series = materializeSeries(await loadSeriesRows(database, owner), items, owner);
     return { items, series, viewer, databaseAvailable: true };
   } catch (error) {
     console.error("Archive database unavailable", error);
@@ -172,13 +170,13 @@ export async function loadArchive(returnTo = "/"): Promise<ArchivePayload> {
   }
 }
 
-export async function getInteractionSummary(d1: D1Database, mediaId: string, userKey: string): Promise<InteractionSummary> {
-  const aggregate = await d1.prepare(`SELECT
+export async function getInteractionSummary(database: SqlDatabase, mediaId: string, userKey: string): Promise<InteractionSummary> {
+  const aggregate = await database.prepare(`SELECT
     AVG(rating) AS average,
     COUNT(rating) AS rating_count,
     SUM(CASE WHEN favorite = 1 THEN 1 ELSE 0 END) AS favorite_count
     FROM media_reactions WHERE media_id = ?`).bind(mediaId).first<AggregateRow>();
-  const reaction = await d1.prepare(
+  const reaction = await database.prepare(
     "SELECT media_id, rating, favorite FROM media_reactions WHERE media_id = ? AND user_key = ?",
   ).bind(mediaId, userKey).first<ViewerReactionRow>();
   return {
@@ -194,8 +192,8 @@ export function isBundledMedia(id: string): boolean {
   return bundledMedia.some((item) => item.id === id);
 }
 
-export async function isPublishedMedia(d1: D1Database, id: string): Promise<boolean> {
+export async function isPublishedMedia(database: SqlDatabase, id: string): Promise<boolean> {
   if (isBundledMedia(id)) return true;
-  const published = await d1.prepare("SELECT id FROM media_assets WHERE id = ? AND status = 'published'").bind(id).first();
+  const published = await database.prepare("SELECT id FROM media_assets WHERE id = ? AND status = 'published'").bind(id).first();
   return Boolean(published);
 }

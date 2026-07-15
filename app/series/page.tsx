@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default async function SeriesPage() {
-  return <SeriesIndexExperience archive={await loadArchive("/series")} />;
+  return <SeriesIndexExperience archive={await loadArchive()} />;
 }

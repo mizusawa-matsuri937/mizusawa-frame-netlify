@@ -1,22 +1,25 @@
-import { getChatGPTUser, isSiteOwner } from "../../../chatgpt-auth";
-import { ensureDatabaseSchema, getD1 } from "../../../../db";
+import { getArchiveUser, isSiteOwner } from "../../../auth";
+import { ensureDatabaseSchema, getDatabase } from "../../../../db";
 import { isPublishedMedia } from "../../../lib/archive-server";
 import type { SeriesRow } from "../../../lib/series-server";
 import { validateSeriesInput } from "../../../lib/series-validation";
+import { verifyWriteRequest } from "../../../lib/request-security";
 
 export const dynamic = "force-dynamic";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
 export async function PATCH(request: Request, context: RouteContext) {
-  const user = await getChatGPTUser();
-  if (!user) return Response.json({ error: "请先使用 ChatGPT 登录" }, { status: 401 });
+  const originError = verifyWriteRequest(request);
+  if (originError) return originError;
+  const user = await getArchiveUser();
+  if (!user) return Response.json({ error: "请先登录" }, { status: 401 });
   if (!(await isSiteOwner(user))) return Response.json({ error: "只有站主可以编辑系列" }, { status: 403 });
   try {
     const { id } = await context.params;
-    const d1 = await getD1();
-    await ensureDatabaseSchema(d1);
-    const row = await d1.prepare("SELECT * FROM media_series WHERE id = ?").bind(id).first<SeriesRow>();
+    const database = await getDatabase();
+    await ensureDatabaseSchema(database);
+    const row = await database.prepare("SELECT * FROM media_series WHERE id = ?").bind(id).first<SeriesRow>();
     if (!row) return Response.json({ error: "系列不存在" }, { status: 404 });
     const input = validateSeriesInput(await request.json(), {
       title: row.title,
@@ -29,10 +32,10 @@ export async function PATCH(request: Request, context: RouteContext) {
     if (row.status === "published" && input.slug !== row.slug) {
       return Response.json({ error: "已公开系列的链接不能修改" }, { status: 400 });
     }
-    if (input.coverMediaId && !(await isPublishedMedia(d1, input.coverMediaId))) {
+    if (input.coverMediaId && !(await isPublishedMedia(database, input.coverMediaId))) {
       return Response.json({ error: "系列封面必须使用已发布作品" }, { status: 400 });
     }
-    await d1.prepare(`UPDATE media_series SET
+    await database.prepare(`UPDATE media_series SET
       slug = ?, title = ?, description = ?, cover_media_id = ?, sort_order = ?, status = ?, updated_at = CURRENT_TIMESTAMP
       WHERE id = ?`).bind(
       input.slug,

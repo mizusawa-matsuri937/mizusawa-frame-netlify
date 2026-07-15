@@ -15,6 +15,13 @@
       "when": 1784010733667,
       "tag": "0001_same_vindicator",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1784025835803,
+      "tag": "0002_condemned_hawkeye",
+      "breakpoints": true
     }
   ]
 }

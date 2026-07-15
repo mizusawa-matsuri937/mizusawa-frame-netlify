@@ -3,9 +3,10 @@
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type WheelEvent } from "react";
 import ArchiveManager from "./ArchiveManager";
+import IdentityDialog from "./IdentityDialog";
 import LiquidAtmosphere from "./LiquidAtmosphere";
 import ShareButton from "./ShareButton";
-import { buildChapters, buildPlaces, homeEntries, media as fallbackMedia, type ArchivePayload, type ArchiveViewer, type MediaItem, type SeriesItem, type ViewId } from "./data/media";
+import { buildChapters, buildPlaces, homeEntries, media as fallbackMedia, type ArchivePayload, type ArchiveViewer, type InteractionSummary, type MediaItem, type SeriesItem, type ViewId } from "./data/media";
 import { optimisticInteraction } from "./lib/reactions";
 
 const VIEW_LABELS: Record<Exclude<ViewId, "home">, { eyebrow: string; title: string; note: string }> = {
@@ -30,12 +31,83 @@ function dispatchAudioEvent(name: "archive-video-play" | "archive-video-stop") {
   window.dispatchEvent(new CustomEvent(name));
 }
 
+type IdleCapableWindow = Window & {
+  requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+  cancelIdleCallback?: (handle: number) => void;
+};
+
+const warmedImageSources = new Set<string>();
+const activeImageWarmups = new Map<string, HTMLImageElement>();
+const warmedViews = new Set<Exclude<ViewId, "home">>();
+
+function dataSaverEnabled() {
+  if (typeof navigator === "undefined") return true;
+  return Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+}
+
+function mediaPreviewSource(item: MediaItem) {
+  if (item.type === "video") return item.poster;
+  return item.srcSet?.find((source) => source.width === 1280)?.src ?? item.src;
+}
+
+function warmImageSource(source: string | undefined) {
+  if (!source || typeof Image === "undefined" || warmedImageSources.has(source)) return;
+  warmedImageSources.add(source);
+  const image = new Image();
+  image.decoding = "async";
+  image.src = source;
+  activeImageWarmups.set(source, image);
+  const release = () => activeImageWarmups.delete(source);
+  image.addEventListener("load", () => {
+    if (typeof image.decode === "function") void image.decode().catch(() => undefined).finally(release);
+    else release();
+  }, { once: true });
+  image.addEventListener("error", release, { once: true });
+}
+
+function viewWarmupItems(view: Exclude<ViewId, "home">, items: MediaItem[]) {
+  if (view === "timeline") return buildChapters(items).slice(0, 4).flatMap((chapter) => chapter.media.slice(0, 2));
+  if (view === "atlas") return buildPlaces(items).slice(0, 2).flatMap((place) => place.media.slice(0, 3));
+  if (view === "spectrum") return items.filter((item) => item.type === "photo").slice(0, 8);
+  if (view === "postcard") {
+    const photos = items.filter((item) => item.type === "photo");
+    const index = dateHash(new Date().toLocaleDateString("zh-CN")) % Math.max(1, photos.length);
+    return photos[index] ? [photos[index]] : [];
+  }
+  return items.slice(0, 8);
+}
+
+function warmViewAssets(view: Exclude<ViewId, "home">, items: MediaItem[]) {
+  if (typeof window === "undefined" || dataSaverEnabled() || warmedViews.has(view)) return;
+  warmedViews.add(view);
+  if (view === "atlas") void import("maplibre-gl");
+  viewWarmupItems(view, items).forEach((item) => warmImageSource(mediaPreviewSource(item)));
+}
+
+function scheduleHeroWarmup(items: MediaItem[]) {
+  if (typeof window === "undefined" || dataSaverEnabled()) return () => undefined;
+  const warm = () => {
+    const mobile = window.matchMedia("(max-width: 720px)").matches;
+    homeEntries.forEach((entry) => {
+      const item = items.find((candidate) => candidate.id === entry.mediaId);
+      warmImageSource(item?.hero ? (mobile ? item.hero.mobileSrc : item.hero.desktopSrc) : mediaPreviewSource(item ?? fallbackMedia[0]));
+    });
+  };
+  const idleWindow = window as IdleCapableWindow;
+  if (idleWindow.requestIdleCallback) {
+    const handle = idleWindow.requestIdleCallback(warm, { timeout: 1400 });
+    return () => idleWindow.cancelIdleCallback?.(handle);
+  }
+  const handle = window.setTimeout(warm, 180);
+  return () => window.clearTimeout(handle);
+}
+
 export function MediaVisual({ item, eager = false, cover = false, className = "", controls = false }: { item: MediaItem; eager?: boolean; cover?: boolean; className?: string; controls?: boolean }) {
   if (cover && item.hero) {
     return (
       <picture>
         <source media="(max-width: 720px)" srcSet={item.hero.mobileSrc} />
-        <img className={className} src={item.hero.desktopSrc} width={2400} height={1350} alt={`${item.title}，${item.place}`} loading="eager" fetchPriority="high" draggable={false} />
+        <img className={className} src={item.hero.desktopSrc} width={2400} height={1350} alt={`${item.title}，${item.place}`} loading="eager" fetchPriority="high" decoding="async" draggable={false} />
       </picture>
     );
   }
@@ -79,6 +151,7 @@ export function MediaVisual({ item, eager = false, cover = false, className = ""
       alt={`${item.title}，${item.place}，${item.date}`}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : "auto"}
+      decoding="async"
       draggable={false}
     />
   );
@@ -97,7 +170,7 @@ function MediaCard({ item, onOpen, index = 0 }: { item: MediaItem; onOpen: (item
       transition={{ delay: index * 0.035, duration: 0.55 }}
     >
       <span className="media-card__visual" style={{ backgroundImage: item.blur ? `url(${item.blur})` : undefined }}>
-        <MediaVisual item={item} />
+        <MediaVisual item={item} eager={index < 4} />
         {item.type === "video" && <i className="media-card__play">PLAY</i>}
       </span>
       <span className="media-card__veil" />
@@ -138,6 +211,13 @@ function Home({ onNavigate, items }: { onNavigate: (view: Exclude<ViewId, "home"
   const photoCount = items.filter((item) => item.type === "photo").length;
   const videoCount = items.filter((item) => item.type === "video").length;
 
+  useEffect(() => scheduleHeroWarmup(items), [items]);
+
+  const preview = (entry: (typeof homeEntries)[number]) => {
+    warmViewAssets(entry.id, items);
+    setActive(entry);
+  };
+
   return (
     <motion.main className="home" key="home" initial={false} animate={{ opacity: 1 }} exit={{ opacity: 1 }}>
       <AnimatePresence mode="popLayout">
@@ -176,8 +256,8 @@ function Home({ onNavigate, items }: { onNavigate: (view: Exclude<ViewId, "home"
             key={entry.id}
             type="button"
             className={active.id === entry.id ? "home-link is-active" : "home-link"}
-            onMouseEnter={() => setActive(entry)}
-            onFocus={() => setActive(entry)}
+            onMouseEnter={() => preview(entry)}
+            onFocus={() => preview(entry)}
             onClick={() => onNavigate(entry.id)}
             data-testid={`nav-${entry.id}`}
           >
@@ -245,7 +325,7 @@ export function SeriesGrid({ series, items }: { series: SeriesItem[]; items: Med
   );
 }
 
-function GalleryView({ items, series, viewer, onOpen }: { items: MediaItem[]; series: SeriesItem[]; viewer: ArchiveViewer; onOpen: (item: MediaItem, collection: MediaItem[]) => void }) {
+function GalleryView({ items, series, viewer, onOpen, onLogin }: { items: MediaItem[]; series: SeriesItem[]; viewer: ArchiveViewer; onOpen: (item: MediaItem, collection: MediaItem[]) => void; onLogin: () => void }) {
   const filters = ["全部", "照片", "视频", "我的收藏", "城市", "自然", "夜色", "旅行", "建筑", "人文"];
   const [filter, setFilter] = useState("全部");
   const [mode, setMode] = useState<"works" | "series">("works");
@@ -274,7 +354,7 @@ function GalleryView({ items, series, viewer, onOpen }: { items: MediaItem[]; se
       {mode === "works" && <><div className="filter-row" aria-label="作品筛选">
         {filters.map((item) => (
           <button type="button" key={item} aria-pressed={filter === item} className={filter === item ? "is-active" : ""} onClick={() => {
-            if (item === "我的收藏" && !viewer.signedIn) window.location.assign(viewer.signInPath);
+            if (item === "我的收藏" && !viewer.signedIn) onLogin();
             else setFilter(item);
           }}>
             {item}<sup>{countFor(item)}</sup>
@@ -563,7 +643,7 @@ function PostcardView({ items }: { items: MediaItem[] }) {
   );
 }
 
-export function Lightbox({ item, items, viewer, databaseAvailable, onClose, onChange, onReact }: { item: MediaItem; items: MediaItem[]; viewer: ArchiveViewer; databaseAvailable: boolean; onClose: () => void; onChange: (item: MediaItem) => void; onReact: (item: MediaItem, patch: { rating?: number | null; favorite?: boolean }) => void }) {
+export function Lightbox({ item, items, viewer, databaseAvailable, onClose, onChange, onReact, onLogin }: { item: MediaItem; items: MediaItem[]; viewer: ArchiveViewer; databaseAvailable: boolean; onClose: () => void; onChange: (item: MediaItem) => void; onReact: (item: MediaItem, patch: { rating?: number | null; favorite?: boolean }) => void; onLogin: () => void }) {
   const touchStart = useRef<number | null>(null);
   const index = items.findIndex((entry) => entry.id === item.id);
   const move = useCallback((direction: number) => {
@@ -617,12 +697,12 @@ export function Lightbox({ item, items, viewer, databaseAvailable, onClose, onCh
           <span>{item.interaction.average ? `${item.interaction.average} / 5` : "尚无评分"} · {item.interaction.ratingCount} 人</span>
           <div className="star-rating" aria-label="为作品评分">
             {[1, 2, 3, 4, 5].map((rating) => <button type="button" key={rating} disabled={!databaseAvailable} aria-label={`${rating} 星`} className={(item.interaction.viewerRating ?? 0) >= rating ? "is-active" : ""} onClick={() => {
-              if (!viewer.signedIn) window.location.assign(viewer.signInPath);
+              if (!viewer.signedIn) onLogin();
               else onReact(item, { rating: item.interaction.viewerRating === rating ? null : rating });
             }}>★</button>)}
           </div>
           <button type="button" disabled={!databaseAvailable} className={item.interaction.viewerFavorite ? "favorite-button is-active" : "favorite-button"} onClick={() => {
-            if (!viewer.signedIn) window.location.assign(viewer.signInPath);
+            if (!viewer.signedIn) onLogin();
             else onReact(item, { favorite: !item.interaction.viewerFavorite });
           }}>{item.interaction.viewerFavorite ? "♥ 已收藏" : "♡ 收藏作品"}<small>{item.interaction.favoriteCount}</small></button>
           {!databaseAvailable && <em>互动存储暂时离线</em>}
@@ -650,13 +730,19 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
   const [activeMedia, setActiveMedia] = useState<MediaItem | null>(null);
   const [lightboxItems, setLightboxItems] = useState<MediaItem[]>(initialArchive.items.filter((item) => item.status === "published"));
   const [managerOpen, setManagerOpen] = useState(false);
+  const [identityOpen, setIdentityOpen] = useState(false);
   const [notice, setNotice] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
   const lastPointerRef = useRef({ x: 0, y: 0, at: 0 });
+  const transitionTimersRef = useRef<number[]>([]);
   const publicItems = useMemo(() => archive.items.filter((item) => item.origin === "bundled" || item.status === "published"), [archive.items]);
   const activeResolved = activeMedia ? archive.items.find((item) => item.id === activeMedia.id) ?? activeMedia : null;
   const resolvedLightboxItems = useMemo(() => lightboxItems.map((item) => archive.items.find((entry) => entry.id === item.id) ?? item).filter((item) => item.origin === "bundled" || item.status === "published"), [archive.items, lightboxItems]);
+
+  useEffect(() => () => {
+    transitionTimersRef.current.forEach((timer) => window.clearTimeout(timer));
+  }, []);
 
   useEffect(() => {
     const onLocation = () => {
@@ -681,6 +767,7 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
 
   const navigate = (next: ViewId) => {
     if (next === view || transitioning) return;
+    if (next !== "home") warmViewAssets(next, publicItems);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setView(next);
       if (next === "home") history.pushState(null, "", window.location.pathname);
@@ -704,13 +791,13 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
     });
     setTransitionHeight(Math.max(document.documentElement.scrollHeight, window.innerHeight));
     setTransitioning(true);
-    window.setTimeout(() => {
+    const revealTimer = window.setTimeout(() => {
       setRevealingView(next);
       setView(next);
       if (next === "home") history.pushState(null, "", window.location.pathname);
       else history.pushState(null, "", `#${next}`);
     }, 180);
-    window.setTimeout(() => {
+    const settleTimer = window.setTimeout(() => {
       const root = document.documentElement;
       const previousScrollBehavior = root.style.scrollBehavior;
       root.style.scrollBehavior = "auto";
@@ -719,9 +806,11 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
         setRevealingView(null);
         setTransitioning(false);
         setTransitionHeight(0);
+        transitionTimersRef.current = [];
         window.requestAnimationFrame(() => { root.style.scrollBehavior = previousScrollBehavior; });
       });
     }, 3820);
+    transitionTimersRef.current = [revealTimer, settleTimer];
   };
 
   const openMedia = (item: MediaItem, collection: MediaItem[]) => {
@@ -820,7 +909,7 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
                 exit={{ opacity: 0, transition: transitioning ? { delay: 3.25, duration: 0.12 } : { duration: 0.3 } }}
               >
                 <ViewShell view={view} onBack={() => navigate("home")}>
-                  {view === "gallery" && <GalleryView items={publicItems} series={archive.series} viewer={archive.viewer} onOpen={openMedia} />}
+                  {view === "gallery" && <GalleryView items={publicItems} series={archive.series} viewer={archive.viewer} onOpen={openMedia} onLogin={() => setIdentityOpen(true)} />}
                   {view === "timeline" && <TimelineView items={publicItems} onOpen={openMedia} />}
                   {view === "atlas" && <AtlasView items={publicItems} onOpen={openMedia} />}
                   {view === "spectrum" && <SpectrumView items={publicItems} onOpen={openMedia} />}
@@ -837,17 +926,19 @@ export default function PhotographyExperience({ initialArchive }: { initialArchi
           <button
             type="button"
             className="studio-dock studio-dock--signin"
-            onClick={() => window.location.assign(archive.viewer.signedIn ? archive.viewer.signOutPath : archive.viewer.signInPath)}
+            onClick={() => setIdentityOpen(true)}
           >
-            <span>↗</span> {archive.viewer.signedIn ? "SWITCH OWNER" : "OWNER LOGIN"}
+            <span>↗</span> {archive.viewer.signedIn ? "ACCOUNT" : "LOGIN"}
           </button>
         )}
+        {archive.viewer.isOwner && <button type="button" className="account-dock" onClick={() => setIdentityOpen(true)}>ACCOUNT ↗</button>}
         {!archive.databaseAvailable && <div className="database-notice">ARCHIVE READ-ONLY · 数据库暂时离线</div>}
         {notice && <div className="toast" role="status">{notice}</div>}
         <AnimatePresence>
-          {activeResolved && <Lightbox item={activeResolved} items={resolvedLightboxItems} viewer={archive.viewer} databaseAvailable={archive.databaseAvailable} onClose={closeMedia} onChange={changeMedia} onReact={reactToMedia} />}
+          {activeResolved && <Lightbox item={activeResolved} items={resolvedLightboxItems} viewer={archive.viewer} databaseAvailable={archive.databaseAvailable} onClose={closeMedia} onChange={changeMedia} onReact={reactToMedia} onLogin={() => setIdentityOpen(true)} />}
         </AnimatePresence>
         <ArchiveManager open={managerOpen} items={archive.items} series={archive.series} onClose={() => setManagerOpen(false)} onChanged={refreshArchive} />
+        <IdentityDialog open={identityOpen} viewer={archive.viewer} onClose={() => setIdentityOpen(false)} />
       </div>
     </MotionConfig>
   );

@@ -4,6 +4,9 @@ export const CATEGORIES = ["城市", "自然", "夜色", "旅行", "建筑", "�
 export const MOODS = ["宁静", "城市", "自然", "霓虹", "孤独", "热烈"] as const;
 export const PHOTO_MAX_BYTES = 25 * 1024 * 1024;
 export const VIDEO_MAX_BYTES = 90 * 1024 * 1024;
+export const PREVIEW_640_MAX_BYTES = 2 * 1024 * 1024;
+export const PREVIEW_1280_MAX_BYTES = 4 * 1024 * 1024;
+export const BLUR_MAX_BYTES = 128 * 1024;
 
 export type MediaMetadataInput = {
   type: "photo" | "video";
@@ -64,11 +67,50 @@ export function validateMetadata(value: unknown): MediaMetadataInput {
   return { type, title, date, album, place, longitude, latitude, categories, moods, width, height, duration, palette, exif, originalName };
 }
 
-export function validateOriginalFile(file: File, type: "photo" | "video") {
+export type FileDescriptor = { type: string; size: number; name?: string };
+
+export function validateOriginalFile(file: FileDescriptor, type: "photo" | "video") {
   const allowed = type === "photo" ? PHOTO_TYPES : VIDEO_TYPES;
   const maximum = type === "photo" ? PHOTO_MAX_BYTES : VIDEO_MAX_BYTES;
   if (!allowed.includes(file.type as never)) throw new Error(type === "photo" ? "照片格式不受支持" : "视频格式不受支持");
   if (file.size <= 0 || file.size > maximum) throw new Error(type === "photo" ? "照片不能超过 25 MB" : "视频不能超过 90 MB");
+}
+
+function validatePreviewFile(file: FileDescriptor, label: string, maximum: number): FileDescriptor {
+  if (file.type !== "image/webp") throw new Error(`${label}必须是 WebP`);
+  if (!Number.isInteger(file.size) || file.size <= 0 || file.size > maximum) throw new Error(`${label}文件过大`);
+  return { type: file.type, size: file.size, ...(file.name ? { name: file.name.slice(0, 180) } : {}) };
+}
+
+function descriptor(value: unknown, label: string): FileDescriptor {
+  if (!value || typeof value !== "object") throw new Error(`缺少${label}`);
+  const candidate = value as Record<string, unknown>;
+  if (typeof candidate.type !== "string" || !Number.isInteger(candidate.size)) throw new Error(`${label}格式无效`);
+  return {
+    type: candidate.type,
+    size: Number(candidate.size),
+    ...(typeof candidate.name === "string" ? { name: candidate.name } : {}),
+  };
+}
+
+export type UploadDescriptorSet = {
+  original: FileDescriptor;
+  preview640: FileDescriptor;
+  preview1280: FileDescriptor;
+  blur: FileDescriptor;
+};
+
+export function validateUploadDescriptors(value: unknown, mediaType: "photo" | "video"): UploadDescriptorSet {
+  if (!value || typeof value !== "object") throw new Error("缺少上传文件清单");
+  const files = value as Record<string, unknown>;
+  const original = descriptor(files.original, "原始文件");
+  validateOriginalFile(original, mediaType);
+  return {
+    original: { ...original, name: original.name?.slice(0, 180) },
+    preview640: validatePreviewFile(descriptor(files.preview640, "640 预览图"), "640 预览图", PREVIEW_640_MAX_BYTES),
+    preview1280: validatePreviewFile(descriptor(files.preview1280, "1280 预览图"), "1280 预览图", PREVIEW_1280_MAX_BYTES),
+    blur: validatePreviewFile(descriptor(files.blur, "模糊占位图"), "模糊占位图", BLUR_MAX_BYTES),
+  };
 }
 
 export function parseByteRange(value: string | null, size: number): { offset: number; length: number } | null | "invalid" {

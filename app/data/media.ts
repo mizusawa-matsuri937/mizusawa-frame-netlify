@@ -135,8 +135,6 @@ export type ArchiveViewer = {
   signedIn: boolean;
   isOwner: boolean;
   displayName: string | null;
-  signInPath: string;
-  signOutPath: string;
 };
 
 export type ArchivePayload = {

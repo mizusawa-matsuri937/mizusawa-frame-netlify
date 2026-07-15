@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 type PageProps = { params: Promise<{ id: string }> };
 
 async function publishedWork(id: string) {
-  const archive = await loadArchive(`/work/${encodeURIComponent(id)}`);
+  const archive = await loadArchive();
   const item = archive.items.find((entry) => entry.id === id && (entry.origin === "bundled" || entry.status === "published"));
   return { archive, item };
 }

@@ -1,5 +1,6 @@
 import { BUILT_IN_SERIES, defaultSeriesSlug, stableSeriesToken } from "../data/series.ts";
 import type { MediaItem, SeriesItem } from "../data/media";
+import type { SqlDatabase } from "../../db";
 
 export type SeriesRow = {
   id: string;
@@ -15,7 +16,7 @@ export type SeriesRow = {
   updated_at: string;
 };
 
-export async function ensureSeriesCatalog(d1: D1Database, albumKeys: string[]): Promise<void> {
+export async function ensureSeriesCatalog(database: SqlDatabase, albumKeys: string[]): Promise<void> {
   const uniqueKeys = Array.from(new Set([
     ...BUILT_IN_SERIES.map((series) => series.albumKey),
     ...albumKeys.filter(Boolean),
@@ -23,7 +24,7 @@ export async function ensureSeriesCatalog(d1: D1Database, albumKeys: string[]): 
   const statements = uniqueKeys.map((albumKey, index) => {
     const builtIn = BUILT_IN_SERIES.find((series) => series.albumKey === albumKey);
     const id = builtIn?.id ?? `series-legacy-${stableSeriesToken(albumKey)}`;
-    return d1.prepare(`INSERT INTO media_series (
+    return database.prepare(`INSERT INTO media_series (
       id, album_key, slug, title, description, cover_media_id, sort_order, status, created_by
     ) VALUES (?, ?, ?, ?, ?, ?, ?, 'published', NULL)
     ON CONFLICT (album_key) DO NOTHING`).bind(
@@ -36,14 +37,14 @@ export async function ensureSeriesCatalog(d1: D1Database, albumKeys: string[]): 
       builtIn?.sortOrder ?? 1000 + index,
     );
   });
-  if (statements.length) await d1.batch(statements);
+  if (statements.length) await database.batch(statements);
 }
 
-export async function loadSeriesRows(d1: D1Database, owner: boolean): Promise<SeriesRow[]> {
+export async function loadSeriesRows(database: SqlDatabase, owner: boolean): Promise<SeriesRow[]> {
   const query = owner
     ? "SELECT * FROM media_series ORDER BY sort_order ASC, created_at ASC"
     : "SELECT * FROM media_series WHERE status = 'published' ORDER BY sort_order ASC, created_at ASC";
-  return (await d1.prepare(query).all<SeriesRow>()).results ?? [];
+  return (await database.prepare(query).all<SeriesRow>()).results ?? [];
 }
 
 export function materializeSeries(rows: SeriesRow[], items: MediaItem[], owner: boolean): SeriesItem[] {
